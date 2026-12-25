@@ -62,21 +62,21 @@
         <q-btn
           flat
           no-caps
-          label="Cancel upload"
+          :label="$t('Cancel upload')"
           color="primary"
           @click="choose('cancel')"
         />
         <q-btn
           flat
           no-caps
-          label="Skip existing"
+          :label="$t('Skip existing')"
           color="primary"
           @click="choose('skip')"
         />
         <q-btn
           unelevated
           no-caps
-          label="Replace existing"
+          :label="$t('Replace existing')"
           color="primary"
           @click="choose('replace')"
         />

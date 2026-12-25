@@ -84,7 +84,7 @@ For details, see: https://license.tacticalrmm.com/ee
       >
         <q-badge
           class="cursor-pointer"
-          label="for loop"
+          :label="$t('for loop')"
           @click="copy(prop.toString(), true)"
         />
       </q-item-section>

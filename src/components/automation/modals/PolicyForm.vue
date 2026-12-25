@@ -5,7 +5,7 @@
         {{ title }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
@@ -45,8 +45,8 @@
           </div>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
-          <q-btn flat label="Submit" color="primary" type="submit" />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
+          <q-btn flat :label="$t('Submit')" color="primary" type="submit" />
         </q-card-actions>
       </q-form>
     </q-card>

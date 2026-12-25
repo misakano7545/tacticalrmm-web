@@ -10,7 +10,7 @@
         no-caps
         color="primary"
         icon="upload"
-        label="Upload"
+        :label="$t('Upload')"
         class="toolbar-btn toolbar-primary-btn"
         :disable="!hasUploadPath"
         @click="emit('upload')"
@@ -20,7 +20,7 @@
         dense
         unelevated
         icon="create_new_folder"
-        label="New Folder"
+        :label="$t('New Folder')"
         class="toolbar-btn"
         :disable="!hasUploadPath"
         @click="emit('new-folder')"
@@ -29,7 +29,7 @@
         dense
         unelevated
         icon="download"
-        label="Download"
+        :label="$t('Download')"
         class="toolbar-btn"
         :disable="selectedCount === 0"
         @click="emit('download')"
@@ -38,7 +38,7 @@
         dense
         unelevated
         icon="delete"
-        label="Delete"
+        :label="$t('Delete')"
         class="toolbar-btn"
         :disable="selectedCount === 0"
         @click="emit('delete')"
@@ -47,7 +47,7 @@
         dense
         unelevated
         icon="edit"
-        label="Rename"
+        :label="$t('Rename')"
         class="toolbar-btn"
         :disable="selectedCount !== 1"
         @click="emit('rename')"
@@ -56,7 +56,7 @@
       <q-btn
         dense
         unelevated
-        label="More"
+        :label="$t('More')"
         icon-right="expand_more"
         class="toolbar-btn"
       >
@@ -71,7 +71,7 @@
               <q-item-section avatar>
                 <q-icon name="info" size="18px" />
               </q-item-section>
-              <q-item-section>Properties</q-item-section>
+              <q-item-section>{{ $t("Properties") }}</q-item-section>
             </q-item>
 
             <q-item
@@ -95,7 +95,7 @@
               <q-item-section avatar>
                 <q-icon name="content_copy" size="18px" />
               </q-item-section>
-              <q-item-section>Copy Path</q-item-section>
+              <q-item-section>{{ $t("Copy Path") }}</q-item-section>
             </q-item>
           </q-list>
         </q-menu>
@@ -149,7 +149,7 @@
           hide-bottom-space
           class="toolbar-search"
           :class="{ 'toolbar-search--active': filterActive }"
-          placeholder="Filter by name in this folder"
+          :placeholder="$t('Filter by name in this folder')"
           aria-label="Filter by name in this folder"
           :dark="$q.dark.isActive"
           @update:model-value="onSearchUpdate"

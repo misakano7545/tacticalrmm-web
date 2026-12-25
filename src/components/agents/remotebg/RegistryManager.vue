@@ -61,7 +61,7 @@
                 dense
                 size="sm"
                 color="primary"
-                label="Load More"
+                :label="$t('Load More')"
                 class="q-px-xs q-py-xs fontt-weight-medium"
                 :loading="
                   loadingMoreNodes[getParentIdFromLoadNode(prop.node.id)]
@@ -77,7 +77,7 @@
             >
               <q-list dense style="min-width: 180px">
                 <q-item clickable style="padding-right: 4px !important">
-                  <q-item-section>New</q-item-section>
+                  <q-item-section>{{ $t("New") }}</q-item-section>
                   <q-item-section side>
                     <q-icon name="chevron_right" />
                   </q-item-section>
@@ -109,13 +109,13 @@
                   v-close-popup
                   @click="refreshNode(prop.node.id)"
                 >
-                  <q-item-section>Refresh</q-item-section>
+                  <q-item-section>{{ $t("Refresh") }}</q-item-section>
                 </q-item>
                 <q-item clickable v-close-popup @click="renameKey(prop.node)">
-                  <q-item-section>Rename</q-item-section>
+                  <q-item-section>{{ $t("Rename") }}</q-item-section>
                 </q-item>
                 <q-item clickable v-close-popup @click="deleteKey(prop.node)">
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -137,7 +137,7 @@
                   clickable
                   style="padding-right: 3px; padding-left: 12px"
                 >
-                  <q-item-section>New</q-item-section>
+                  <q-item-section>{{ $t("New") }}</q-item-section>
                   <q-item-section side>
                     <q-icon name="chevron_right" />
                   </q-item-section>
@@ -219,21 +219,21 @@
                         v-close-popup
                         @click="openModifyDialog(props.row)"
                       >
-                        <q-item-section>Modify</q-item-section>
+                        <q-item-section>{{ $t("Modify") }}</q-item-section>
                       </q-item>
                       <q-item
                         clickable
                         v-close-popup
                         @click="renameValue(props.row)"
                       >
-                        <q-item-section>Rename</q-item-section>
+                        <q-item-section>{{ $t("Rename") }}</q-item-section>
                       </q-item>
                       <q-item
                         clickable
                         v-close-popup
                         @click="deleteValue(props.row)"
                       >
-                        <q-item-section>Delete</q-item-section>
+                        <q-item-section>{{ $t("Delete") }}</q-item-section>
                       </q-item>
                     </q-list>
                   </q-menu>

@@ -10,7 +10,7 @@
           </q-card-section>
           <q-card-section>
             <div class="text-center q-pt-lg">
-              <div class="col text-h4 ellipsis">Tactical RMM</div>
+              <div class="col text-h4 ellipsis">{{ $t("Tactical RMM") }}</div>
             </div>
           </q-card-section>
           <q-card-section>

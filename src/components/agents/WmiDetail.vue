@@ -16,7 +16,7 @@
             icon="content_copy"
             @click="copyValueToClip(v)"
           >
-            <q-tooltip>Copy to Clipboard</q-tooltip>
+            <q-tooltip>{{ $t("Copy to Clipboard") }}</q-tooltip>
           </q-btn>
         </div>
       </div>

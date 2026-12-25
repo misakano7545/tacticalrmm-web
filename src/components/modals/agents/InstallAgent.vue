@@ -2,7 +2,7 @@
   <q-card style="min-width: 35vw">
     <q-card-section class="row">
       <q-card-actions align="left">
-        <div class="text-h6">Add an agent</div>
+        <div class="text-h6">{{ $t("Add an agent") }}</div>
       </q-card-actions>
       <q-space />
       <q-card-actions align="right">
@@ -16,7 +16,7 @@
             outlined
             dense
             options-dense
-            label="Client"
+            :label="$t('Client')"
             v-model="client"
             :options="client_options"
             @update:model-value="site = sites[0]"
@@ -27,7 +27,7 @@
             dense
             options-dense
             outlined
-            label="Site"
+            :label="$t('Site')"
             v-model="site"
             :options="sites"
           />
@@ -37,7 +37,7 @@
             <q-radio
               v-model="agentOS"
               val="windows"
-              label="Windows"
+              :label="$t('Windows')"
               @update:model-value="
                 installMethod = 'manual';
                 goarch = GOARCH_AMD64;
@@ -46,7 +46,7 @@
             <q-radio
               v-model="agentOS"
               val="linux"
-              label="Linux"
+              :label="$t('Linux')"
               @update:model-value="
                 installMethod = 'bash';
                 goarch = GOARCH_AMD64;
@@ -55,7 +55,7 @@
             <q-radio
               v-model="agentOS"
               val="darwin"
-              label="macOS"
+              :label="$t('macOS')"
               @update:model-value="
                 installMethod = 'mac';
                 goarch = GOARCH_AMD64;
@@ -68,13 +68,13 @@
             <q-radio
               v-model="agenttype"
               val="server"
-              label="Server"
+              :label="$t('Server')"
               @update:model-value="power = false"
             />
             <q-radio
               v-model="agenttype"
               val="workstation"
-              label="Workstation"
+              :label="$t('Workstation')"
             />
           </div>
         </q-card-section>
@@ -85,7 +85,7 @@
               dense
               type="number"
               filled
-              label="Token expiration (hours)"
+              :label="$t('Token expiration (hours)')"
               style="max-width: 200px"
               stack-label
             />
@@ -93,17 +93,15 @@
         </q-card-section>
         <q-card-section v-show="agentOS === 'windows'">
           <div class="q-gutter-sm">
-            <q-checkbox v-model="rdp" dense label="Enable RDP" />
-            <q-checkbox v-model="ping" dense label="Enable Ping">
-              <q-tooltip>
-                Enable ICMP echo requests in the local firewall
-              </q-tooltip>
+            <q-checkbox v-model="rdp" dense :label="$t('Enable RDP')" />
+            <q-checkbox v-model="ping" dense :label="$t('Enable Ping')">
+              <q-tooltip>{{ $t("Enable ICMP echo requests in the local firewall") }}</q-tooltip>
             </q-checkbox>
             <q-checkbox
               v-model="power"
               dense
               v-show="agenttype === 'workstation'"
-              label="Disable sleep/hibernate"
+              :label="$t('Disable sleep/hibernate')"
             />
           </div>
         </q-card-section>
@@ -119,7 +117,7 @@
             <q-radio
               v-model="goarch"
               :val="GOARCH_AMD64"
-              label="Intel 64 bit"
+              :label="$t('Intel 64 bit')"
               v-show="agentOS === 'darwin'"
             />
             <q-radio
@@ -131,19 +129,19 @@
             <q-radio
               v-model="goarch"
               :val="GOARCH_ARM64"
-              label="ARM 64 bit"
+              :label="$t('ARM 64 bit')"
               v-show="agentOS === 'linux'"
             />
             <q-radio
               v-model="goarch"
               :val="GOARCH_ARM64"
-              label="Apple Silicon (M-Series)"
+              :label="$t('Apple Silicon (M-Series)')"
               v-show="agentOS === 'darwin'"
             />
             <q-radio
               v-model="goarch"
               :val="GOARCH_ARM32"
-              label="ARM 32 bit"
+              :label="$t('ARM 32 bit')"
               v-show="agentOS === 'linux'"
             />
           </div>
@@ -155,19 +153,19 @@
               v-model="installMethod"
               val="manual"
               v-show="agentOS === 'windows'"
-              label="Standard EXE"
+              :label="$t('Standard EXE')"
             />
             <q-radio
               v-model="installMethod"
               val="powershell"
               v-show="agentOS === 'windows'"
-              label="Powershell"
+              :label="$t('Powershell')"
             />
             <q-radio
               v-model="installMethod"
               val="exe"
               v-show="agentOS === 'windows'"
-              label="Generated EXE"
+              :label="$t('Generated EXE')"
             />
           </div>
         </q-card-section>

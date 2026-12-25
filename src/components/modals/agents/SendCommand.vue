@@ -13,19 +13,19 @@
         Send command on {{ agent.hostname }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
         <q-card-section>
-          <p>Shell</p>
+          <p>{{ $t("Shell") }}</p>
           <div class="q-gutter-sm">
             <q-radio
               v-if="agent.plat !== 'windows'"
               dense
               v-model="state.shell"
               val="/bin/bash"
-              label="Bash"
+              :label="$t('Bash')"
               @update:model-value="state.custom_shell = null"
             />
             <q-radio
@@ -33,26 +33,26 @@
               dense
               v-model="state.shell"
               val="custom"
-              label="Custom"
+              :label="$t('Custom')"
             />
             <q-radio
               v-if="agent.plat === 'windows'"
               dense
               v-model="state.shell"
               val="cmd"
-              label="CMD"
+              :label="$t('CMD')"
             />
             <q-radio
               v-if="agent.plat === 'windows'"
               dense
               v-model="state.shell"
               val="powershell"
-              label="Powershell"
+              :label="$t('Powershell')"
             />
           </div>
         </q-card-section>
         <q-card-section v-if="agent.plat === 'windows'">
-          <q-checkbox v-model="state.run_as_user" label="Run As User">
+          <q-checkbox v-model="state.run_as_user" :label="$t('Run As User')">
             <q-tooltip>{{ runAsUserToolTip }}</q-tooltip>
           </q-checkbox>
         </q-card-section>
@@ -60,7 +60,7 @@
           <q-input
             v-model="state.custom_shell"
             outlined
-            label="Custom shell"
+            :label="$t('Custom shell')"
             stack-label
             placeholder="/usr/bin/python3"
             :rules="[(val) => !!val || '*Required']"
@@ -73,7 +73,7 @@
             outlined
             type="number"
             style="max-width: 150px"
-            label="Timeout (seconds)"
+            :label="$t('Timeout (seconds)')"
             stack-label
             :rules="[
               (val) => !!val || '*Required',
@@ -86,22 +86,22 @@
           <q-input
             v-model="state.cmd"
             outlined
-            label="Command"
+            :label="$t('Command')"
             stack-label
             :placeholder="cmdPlaceholder(state.shell)"
             :rules="[(val) => !!val || '*Required']"
           />
         </q-card-section>
         <q-card-actions align="between">
-          <q-toggle v-model="useStreaming" label="Stream Output" />
+          <q-toggle v-model="useStreaming" :label="$t('Stream Output')" />
           <div>
-            <q-btn flat dense push label="Cancel" v-close-popup />
+            <q-btn flat dense push :label="$t('Cancel')" v-close-popup />
             <q-btn
               :loading="loading"
               flat
               dense
               push
-              label="Send"
+              :label="$t('Send')"
               color="primary"
               type="submit"
             />

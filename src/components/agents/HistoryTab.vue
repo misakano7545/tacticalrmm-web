@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
   <div v-else>
     <q-table
       :table-class="{
@@ -23,7 +23,7 @@
         <q-input
           v-model="filter"
           outlined
-          label="Search"
+          :label="$t('Search')"
           dense
           clearable
           class="q-pr-sm"
@@ -49,8 +49,7 @@
                 ? showCommandOutput(props.row.command, props.row.results)
                 : showScriptOutput(props.row.script_results)
             "
-            >Output
-          </span>
+            >{{ $t("Output") }}</span>
         </q-td>
       </template>
 

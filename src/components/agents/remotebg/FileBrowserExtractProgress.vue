@@ -6,14 +6,14 @@
     :class="{ 'extract-progress-section--dark': $q.dark.isActive }"
   >
     <div class="row items-center justify-between q-mb-xs">
-      <div class="text-subtitle2 text-weight-medium">Extract</div>
+      <div class="text-subtitle2 text-weight-medium">{{ $t("Extract") }}</div>
       <q-btn
         dense
         flat
         no-caps
         size="sm"
         color="negative"
-        label="Cancel"
+        :label="$t('Cancel')"
         :loading="job.cancelling"
         @click="emit('cancel', job.sessionId)"
       >

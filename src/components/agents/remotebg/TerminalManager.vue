@@ -21,7 +21,7 @@
         />
 
         <q-btn
-          label="Edit Path"
+          :label="$t('Edit Path')"
           color="primary"
           @click="handleCustomEdit"
           class="q-px-sm q-ml-lg q-pb-0 text-caption text-capitalize"
@@ -31,12 +31,12 @@
           flat
           dense
           icon="content_copy"
-          label="Copy"
+          :label="$t('Copy')"
           color="white"
           @click="copyTerminalOutput"
           class="q-ml-sm text-caption text-capitalize"
         >
-          <q-tooltip>Copy terminal output</q-tooltip>
+          <q-tooltip>{{ $t("Copy terminal output") }}</q-tooltip>
         </q-btn>
       </div>
 
@@ -63,17 +63,17 @@
           max-width="320px"
           content-class="terminal-shortcuts-tooltip"
         >
-          <div class="text-weight-medium q-mb-xs">Terminal shortcuts</div>
+          <div class="text-weight-medium q-mb-xs">{{ $t("Terminal shortcuts") }}</div>
 
           <div class="shortcut-row">
-            <span>Copy selected text</span>
+            <span>{{ $t("Copy selected text") }}</span>
             <span class="shortcut-keys">
               <kbd>Ctrl</kbd><span>+</span><kbd>Insert</kbd>
             </span>
           </div>
 
           <div class="shortcut-row">
-            <span>Paste</span>
+            <span>{{ $t("Paste") }}</span>
             <span class="shortcut-keys">
               <kbd>Shift</kbd><span>+</span><kbd>Insert</kbd>
             </span>
@@ -82,28 +82,28 @@
           <q-separator dark class="q-my-xs" />
 
           <div class="shortcut-row">
-            <span>Interrupt command</span>
+            <span>{{ $t("Interrupt command") }}</span>
             <span class="shortcut-keys">
               <kbd>Ctrl</kbd><span>+</span><kbd>C</kbd>
             </span>
           </div>
 
           <div class="shortcut-row">
-            <span>Previous command</span>
+            <span>{{ $t("Previous command") }}</span>
             <span class="shortcut-keys">
               <kbd>↑</kbd>
             </span>
           </div>
 
           <div class="shortcut-row">
-            <span>Next command</span>
+            <span>{{ $t("Next command") }}</span>
             <span class="shortcut-keys">
               <kbd>↓</kbd>
             </span>
           </div>
 
           <div class="shortcut-row">
-            <span>Move by word</span>
+            <span>{{ $t("Move by word") }}</span>
             <span class="shortcut-keys">
               <kbd>Ctrl</kbd><span>+</span><kbd>←</kbd>
               <span>/</span>
@@ -129,15 +129,15 @@
         <q-card-section>
           <q-input
             v-model="customShellInput"
-            label="Shell Path"
+            :label="$t('Shell Path')"
             dense
             autofocus
           />
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" @click="cancelCustomShell" />
-          <q-btn color="primary" label="Start" type="submit" />
+          <q-btn flat :label="$t('Cancel')" @click="cancelCustomShell" />
+          <q-btn color="primary" :label="$t('Start')" type="submit" />
         </q-card-actions>
       </q-form>
     </q-card>

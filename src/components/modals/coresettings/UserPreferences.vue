@@ -4,13 +4,13 @@
       <q-splitter v-model="splitterModel">
         <template v-slot:before>
           <q-tabs dense v-model="tab" vertical class="text-primary">
-            <q-tab name="ui" label="User Interface" />
+            <q-tab name="ui" :label="$t('User Interface')" />
           </q-tabs>
         </template>
         <template v-slot:after>
           <q-form @submit.prevent="editUserPrefs">
             <q-card-section class="row items-center">
-              <div class="text-h6">Preferences</div>
+              <div class="text-h6">{{ $t("Preferences") }}</div>
               <q-space />
               <q-btn icon="close" flat round dense v-close-popup />
             </q-card-section>
@@ -22,7 +22,7 @@
             >
               <!-- UI -->
               <q-tab-panel name="ui">
-                <div class="text-subtitle2">User Interface</div>
+                <div class="text-subtitle2">{{ $t("User Interface") }}</div>
                 <q-separator />
                 <q-card-section class="row">
                   <div class="col-6">Agent double-click action:</div>
@@ -100,7 +100,7 @@
                         icon="info"
                         @click="openURL(quasar_color_url)"
                       >
-                        <q-tooltip>Click to see color options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see color options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -123,7 +123,7 @@
                         icon="info"
                         @click="openURL(quasar_color_url)"
                       >
-                        <q-tooltip>Click to see color options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see color options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -146,7 +146,7 @@
                         icon="info"
                         @click="openURL(quasar_color_url)"
                       >
-                        <q-tooltip>Click to see color options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see color options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -169,7 +169,7 @@
                         icon="info"
                         @click="openURL(quasar_color_url)"
                       >
-                        <q-tooltip>Click to see color options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see color options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -205,7 +205,7 @@
                           )
                         "
                       >
-                        <q-tooltip>Click to see formatting options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see formatting options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -213,14 +213,14 @@
                 <q-card-section class="row">
                   <q-checkbox
                     v-model="clear_search_when_switching"
-                    label="Clear search field when switching client/site"
+                    :label="$t('Clear search field when switching client/site')"
                   />
                 </q-card-section>
               </q-tab-panel>
             </q-tab-panels>
 
             <q-card-section class="row items-center">
-              <q-btn label="Save" color="primary" type="submit" />
+              <q-btn :label="$t('Save')" color="primary" type="submit" />
             </q-card-section>
           </q-form>
         </template>

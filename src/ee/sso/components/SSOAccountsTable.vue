@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         Connected Social Accounts for {{ user.username }}
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-table
@@ -42,7 +42,7 @@ For details, see: https://license.tacticalrmm.com/ee
               <q-btn
                 size="sm"
                 @click="removeSSOAccount(props.row)"
-                label="Disconnect"
+                :label="$t('Disconnect')"
                 color="negative"
               ></q-btn>
             </td>

@@ -1,8 +1,6 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
-  <div v-else-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">
-    Only supported for Windows agents at this time
-  </div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
+  <div v-else-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">{{ $t("Only supported for Windows agents at this time") }}</div>
   <div v-else>
     <q-table
       :table-class="{
@@ -37,7 +35,7 @@
         />
         <q-btn
           icon="add"
-          label="Install Software"
+          :label="$t('Install Software')"
           no-caps
           dense
           flat
@@ -50,7 +48,7 @@
         <q-input
           v-model="filter"
           outlined
-          label="Search"
+          :label="$t('Search')"
           dense
           clearable
           class="q-pr-sm"
@@ -66,7 +64,7 @@
         <td>
           <q-btn
             v-if="props.row.uninstall"
-            label="Uninstall"
+            :label="$t('Uninstall')"
             color="primary"
             dense
             size="sm"

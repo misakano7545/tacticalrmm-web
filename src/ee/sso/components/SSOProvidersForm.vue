@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         {{ props.provider ? "Edit OIDC Provider" : "Add OIDC Provider" }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -20,7 +20,7 @@ For details, see: https://license.tacticalrmm.com/ee
         <q-input
           :readonly="!!props.provider"
           :disable="!!props.provider"
-          label="Provider Name"
+          :label="$t('Provider Name')"
           outlined
           dense
           v-model="localProvider.name"
@@ -37,7 +37,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <!-- url -->
       <q-card-section>
         <q-input
-          label="Issuer URL"
+          :label="$t('Issuer URL')"
           outlined
           dense
           v-model="localProvider.server_url"
@@ -49,7 +49,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <!-- client id -->
       <q-card-section>
         <q-input
-          label="Client ID"
+          :label="$t('Client ID')"
           outlined
           dense
           v-model="localProvider.client_id"
@@ -63,7 +63,7 @@ For details, see: https://license.tacticalrmm.com/ee
           v-model="localProvider.secret"
           filled
           :type="hideSecret ? 'password' : 'text'"
-          label="Secret"
+          :label="$t('Secret')"
           outlined
           dense
           :rules="[(val) => !!val || '*Required']"
@@ -80,7 +80,7 @@ For details, see: https://license.tacticalrmm.com/ee
 
       <q-card-section>
         <tactical-dropdown
-          label="Default User Role"
+          :label="$t('Default User Role')"
           :options="roleOptions"
           outlined
           dense
@@ -88,15 +88,15 @@ For details, see: https://license.tacticalrmm.com/ee
           mapOptions
           filled
           v-model="localProvider.role"
-          hint="The role assigned to users upon first sign-in through this provider."
+          :hint="$t('The role assigned to users upon first sign-in through this provider.')"
         />
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn flat label="Cancel" v-close-popup />
+        <q-btn flat :label="$t('Cancel')" v-close-popup />
         <q-btn
           flat
-          label="Submit"
+          :label="$t('Submit')"
           color="primary"
           :loading="loading"
           @click="submit"

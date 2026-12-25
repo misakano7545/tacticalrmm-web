@@ -5,12 +5,12 @@
         {{ modalTitle }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit.prevent="submit">
         <q-card-section>
-          <p>Choose Target</p>
+          <p>{{ $t("Choose Target") }}</p>
           <q-option-group
             v-model="state.target"
             :options="targetOptions"
@@ -27,7 +27,7 @@
             :rules="[(val) => !!val || '*Required']"
             v-model="state.client"
             :options="clientOptions"
-            label="Select Client"
+            :label="$t('Select Client')"
             outlined
             mapOptions
             filterable
@@ -37,7 +37,7 @@
             :rules="[(val) => !!val || '*Required']"
             v-model="state.site"
             :options="siteOptions"
-            label="Select Site"
+            :label="$t('Select Site')"
             outlined
             mapOptions
             filterable
@@ -47,7 +47,7 @@
             :rules="[(val) => !!val || '*Required']"
             v-model="state.agents"
             :options="agentOptions"
-            label="Select Agents"
+            :label="$t('Select Agents')"
             filled
             multiple
             mapOptions
@@ -56,7 +56,7 @@
         </q-card-section>
 
         <q-card-section>
-          <p>Agent OS</p>
+          <p>{{ $t("Agent OS") }}</p>
           <q-option-group
             v-model="state.osType"
             :options="filteredOsTypeOptions"
@@ -68,7 +68,7 @@
         </q-card-section>
 
         <q-card-section v-show="state.target !== 'agents'">
-          <p>Agent Type</p>
+          <p>{{ $t("Agent Type") }}</p>
           <q-option-group
             v-model="state.monType"
             :options="monTypeOptions"
@@ -84,7 +84,7 @@
             :rules="[(val) => !!val || '*Required']"
             v-model="state.script"
             :options="filterByPlatformOptions"
-            label="Select Script"
+            :label="$t('Select Script')"
             outlined
             mapOptions
             filterable
@@ -110,7 +110,7 @@
         <q-card-section v-if="mode === 'script'" class="q-pt-none">
           <tactical-dropdown
             v-model="state.args"
-            label="Script Arguments (press Enter after typing each argument)"
+            :label="$t('Script Arguments (press Enter after typing each argument)')"
             filled
             use-input
             multiple
@@ -133,7 +133,7 @@
         </q-card-section>
 
         <q-card-section v-if="mode === 'command'">
-          <p>Shell</p>
+          <p>{{ $t("Shell") }}</p>
           <q-option-group
             v-model="state.shell"
             :options="shellOptions"
@@ -148,7 +148,7 @@
           <q-input
             v-model="state.custom_shell"
             outlined
-            label="Custom shell"
+            :label="$t('Custom shell')"
             stack-label
             placeholder="/usr/bin/python3"
             :rules="[(val) => !!val || '*Required']"
@@ -158,14 +158,14 @@
           <q-input
             v-model="state.cmd"
             outlined
-            label="Command"
+            :label="$t('Command')"
             stack-label
             :placeholder="cmdPlaceholder(state.shell)"
             :rules="[(val) => !!val || '*Required']"
           />
         </q-card-section>
         <q-card-section v-if="supportsRunAsUser()" class="q-pt-none">
-          <q-checkbox v-model="state.run_as_user" label="Run As User">
+          <q-checkbox v-model="state.run_as_user" :label="$t('Run As User')">
             <q-tooltip>{{ runAsUserToolTip }}</q-tooltip>
           </q-checkbox>
         </q-card-section>
@@ -173,7 +173,7 @@
         <q-card-section v-if="mode === 'script'" class="q-pt-none">
           <div class="q-gutter-sm">
             <q-checkbox
-              label="Save results to Custom Field"
+              :label="$t('Save results to Custom Field')"
               v-model="collector"
               @update:model-value="
                 state.custom_field = null;
@@ -182,7 +182,7 @@
             />
             <q-checkbox
               v-model="state.save_to_agent_note"
-              label="Save results to Agent Note"
+              :label="$t('Save results to Agent Note')"
             />
           </div>
         </q-card-section>
@@ -193,13 +193,13 @@
             outlined
             v-model="state.custom_field"
             :options="customFieldOptions"
-            label="Select custom field"
+            :label="$t('Select custom field')"
             mapOptions
             filterable
           />
           <q-checkbox
             v-model="state.collector_all_output"
-            label="Save all output"
+            :label="$t('Save all output')"
           />
         </q-card-section>
 
@@ -210,7 +210,7 @@
             outlined
             type="number"
             style="max-width: 150px"
-            label="Timeout (seconds)"
+            :label="$t('Timeout (seconds)')"
             stack-label
             :rules="[
               (val) => !!val || '*Required',
@@ -220,7 +220,7 @@
         </q-card-section>
 
         <q-card-section v-if="mode === 'patch'">
-          <p>Action</p>
+          <p>{{ $t("Action") }}</p>
           <q-option-group
             v-model="state.patchMode"
             :options="patchModeOptions"
@@ -234,7 +234,7 @@
         <q-card-section v-show="false">
           <q-checkbox
             v-model="state.offlineAgents"
-            label="Offline Agents (Run on next checkin)"
+            :label="$t('Offline Agents (Run on next checkin)')"
           >
             <q-tooltip
               >If the agent is offline, a pending action will be created to run
@@ -244,9 +244,9 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn label="Cancel" v-close-popup />
+          <q-btn :label="$t('Cancel')" v-close-popup />
           <q-btn
-            label="Run"
+            :label="$t('Run')"
             color="primary"
             type="submit"
             :disable="loading"

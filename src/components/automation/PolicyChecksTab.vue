@@ -13,7 +13,7 @@
       <q-btn-dropdown
         v-if="!!selectedPolicy"
         icon="add"
-        label="New"
+        :label="$t('New')"
         no-caps
         dense
         flat
@@ -23,43 +23,43 @@
             <q-item-section side>
               <q-icon size="xs" name="far fa-hdd" />
             </q-item-section>
-            <q-item-section>Disk Space Check</q-item-section>
+            <q-item-section>{{ $t("Disk Space Check") }}</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="showCheckModal('ping')">
             <q-item-section side>
               <q-icon size="xs" name="fas fa-network-wired" />
             </q-item-section>
-            <q-item-section>Ping Check</q-item-section>
+            <q-item-section>{{ $t("Ping Check") }}</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="showCheckModal('cpuload')">
             <q-item-section side>
               <q-icon size="xs" name="fas fa-microchip" />
             </q-item-section>
-            <q-item-section>CPU Load Check</q-item-section>
+            <q-item-section>{{ $t("CPU Load Check") }}</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="showCheckModal('memory')">
             <q-item-section side>
               <q-icon size="xs" name="fas fa-memory" />
             </q-item-section>
-            <q-item-section>Memory Check</q-item-section>
+            <q-item-section>{{ $t("Memory Check") }}</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="showCheckModal('winsvc')">
             <q-item-section side>
               <q-icon size="xs" name="fas fa-cogs" />
             </q-item-section>
-            <q-item-section>Windows Service Check</q-item-section>
+            <q-item-section>{{ $t("Windows Service Check") }}</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="showCheckModal('script')">
             <q-item-section side>
               <q-icon size="xs" name="fas fa-terminal" />
             </q-item-section>
-            <q-item-section>Script Check</q-item-section>
+            <q-item-section>{{ $t("Script Check") }}</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="showCheckModal('eventlog')">
             <q-item-section side>
               <q-icon size="xs" name="fas fa-clipboard-list" />
             </q-item-section>
-            <q-item-section>Event Log Check</q-item-section>
+            <q-item-section>{{ $t("Event Log Check") }}</q-item-section>
           </q-item>
         </q-list>
       </q-btn-dropdown>
@@ -86,28 +86,28 @@
             <span v-if="!selectedPolicy"
               >Click on a policy to see the checks</span
             >
-            <span v-else>There are no checks added to this policy</span>
+            <span v-else>{{ $t("There are no checks added to this policy") }}</span>
           </div>
         </template>
         <!-- header slots -->
         <template v-slot:header-cell-smsalert="props">
           <q-th auto-width :props="props">
             <q-icon name="phone_android" size="1.5em">
-              <q-tooltip>SMS Alert</q-tooltip>
+              <q-tooltip>{{ $t("SMS Alert") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
         <template v-slot:header-cell-emailalert="props">
           <q-th auto-width :props="props">
             <q-icon name="email" size="1.5em">
-              <q-tooltip>Email Alert</q-tooltip>
+              <q-tooltip>{{ $t("Email Alert") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
         <template v-slot:header-cell-dashboardalert="props">
           <q-th auto-width :props="props">
             <q-icon name="notifications" size="1.5em">
-              <q-tooltip>Dashboard Alert</q-tooltip>
+              <q-tooltip>{{ $t("Dashboard Alert") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
@@ -132,13 +132,13 @@
                   <q-item-section side>
                     <q-icon name="edit" />
                   </q-item-section>
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
                 <q-item clickable v-close-popup @click="deleteCheck(props.row)">
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
@@ -151,13 +151,13 @@
                   <q-item-section side>
                     <q-icon name="sync" />
                   </q-item-section>
-                  <q-item-section>Policy Status</q-item-section>
+                  <q-item-section>{{ $t("Policy Status") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
 
                 <q-item clickable v-close-popup>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

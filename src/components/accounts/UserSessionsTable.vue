@@ -5,7 +5,7 @@
         User Sessions for {{ user.username }}
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-table
@@ -28,7 +28,7 @@
         <template #top>
           <q-space />
           <q-btn
-            label="Remove All Sessions"
+            :label="$t('Remove All Sessions')"
             @click="removeAllSessions"
             size="sm"
             color="negative"
@@ -43,7 +43,7 @@
               <q-btn
                 size="sm"
                 @click="removeSession(props.row)"
-                label="Disconnect"
+                :label="$t('Disconnect')"
                 color="negative"
               ></q-btn>
             </td>

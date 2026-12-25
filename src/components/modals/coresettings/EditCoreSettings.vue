@@ -3,25 +3,25 @@
     <q-splitter v-model="splitterModel">
       <template v-slot:before>
         <q-tabs dense v-model="tab" vertical class="text-primary">
-          <q-tab name="general" label="General" />
-          <q-tab name="emailalerts" label="Email Alerts" />
-          <q-tab name="smsalerts" label="SMS Alerts" />
-          <q-tab name="meshcentral" label="MeshCentral" />
-          <q-tab name="customfields" label="Custom Fields" />
-          <q-tab name="keystore" label="Key Store" />
-          <q-tab name="urlactions" label="URL Actions" />
-          <q-tab name="webhooks" label="Web Hooks" />
-          <q-tab name="retention" label="Retention" />
-          <q-tab name="apikeys" label="API Keys" />
-          <q-tab name="sso" label="Single Sign-On (SSO)" />
-          <q-tab name="schedules" label="Schedules" />
-          <!-- <q-tab name="openai" label="Open AI" /> -->
+          <q-tab name="general" :label="$t('General')" />
+          <q-tab name="emailalerts" :label="$t('Email Alerts')" />
+          <q-tab name="smsalerts" :label="$t('SMS Alerts')" />
+          <q-tab name="meshcentral" :label="$t('MeshCentral')" />
+          <q-tab name="customfields" :label="$t('Custom Fields')" />
+          <q-tab name="keystore" :label="$t('Key Store')" />
+          <q-tab name="urlactions" :label="$t('URL Actions')" />
+          <q-tab name="webhooks" :label="$t('Web Hooks')" />
+          <q-tab name="retention" :label="$t('Retention')" />
+          <q-tab name="apikeys" :label="$t('API Keys')" />
+          <q-tab name="sso" :label="$t('Single Sign-On (SSO)')" />
+          <q-tab name="schedules" :label="$t('Schedules')" />
+          <!-- <q-tab name="openai" :label="$t('Open AI')" /> -->
         </q-tabs>
       </template>
       <template v-slot:after>
         <q-form @submit.prevent="editSettings">
           <q-card-section class="row items-center">
-            <div class="text-h6">Global Settings</div>
+            <div class="text-h6">{{ $t("Global Settings") }}</div>
             <q-space />
             <q-btn icon="close" flat round dense v-close-popup />
           </q-card-section>
@@ -34,20 +34,20 @@
             >
               <!-- general -->
               <q-tab-panel name="general">
-                <div class="text-subtitle2">General</div>
+                <div class="text-subtitle2">{{ $t("General") }}</div>
                 <q-separator />
                 <q-card-section class="row">
                   <q-checkbox
                     v-model="settings.agent_auto_update"
-                    label="Enable agent automatic self update"
+                    :label="$t('Enable agent automatic self update')"
                   >
-                    <q-tooltip> Runs at 35mins past every hour </q-tooltip>
+                    <q-tooltip>{{ $t("Runs at 35mins past every hour") }}</q-tooltip>
                   </q-checkbox>
                 </q-card-section>
                 <q-card-section v-if="!hosted" class="row">
                   <q-checkbox
                     v-model="settings.enable_server_scripts"
-                    label="Enable server side scripts"
+                    :label="$t('Enable server side scripts')"
                   >
                     <q-tooltip
                       >Allow running scripts on TRMM server for alert
@@ -71,9 +71,9 @@
                 <q-card-section v-if="!hosted" class="row">
                   <q-checkbox
                     v-model="settings.enable_server_webterminal"
-                    label="Enable web terminal"
+                    :label="$t('Enable web terminal')"
                   >
-                    <q-tooltip>Enable the web terminal</q-tooltip>
+                    <q-tooltip>{{ $t("Enable the web terminal") }}</q-tooltip>
                   </q-checkbox>
                   <q-btn
                     size="sm"
@@ -124,7 +124,7 @@
                           )
                         "
                       >
-                        <q-tooltip>Click to see formatting options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see formatting options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -183,13 +183,13 @@
                     dense
                     v-model="settings.notify_on_info_alerts"
                     class="col-3"
-                    label="Informational Alerts"
+                    :label="$t('Informational Alerts')"
                   />
                   <q-checkbox
                     dense
                     v-model="settings.notify_on_warning_alerts"
                     class="col-3"
-                    label="Warning Alerts"
+                    :label="$t('Warning Alerts')"
                   />
                 </q-card-section>
                 <q-card-section class="row">
@@ -212,7 +212,7 @@
                   </div>
                   <div class="col-2"></div>
                   <q-input
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                     outlined
                     dense
                     v-model.number="settings.clear_faults_days"
@@ -221,7 +221,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row items-start content-between">
-                  <div class="col-6">Terminal Experience</div>
+                  <div class="col-6">{{ $t("Terminal Experience") }}</div>
                   <div class="col-6">
                     <q-option-group
                       class="q-gutter-lg"
@@ -234,7 +234,7 @@
                   </div>
                 </q-card-section>
                 <q-card-section class="row items-start content-between">
-                  <div class="col-6">File Browser Experience</div>
+                  <div class="col-6">{{ $t("File Browser Experience") }}</div>
                   <div class="col-6">
                     <q-option-group
                       class="q-gutter-lg"
@@ -247,7 +247,7 @@
                   </div>
                 </q-card-section>
                 <q-card-section class="row items-start content-between">
-                  <div class="col-6">Windows Default Terminal</div>
+                  <div class="col-6">{{ $t("Windows Default Terminal") }}</div>
                   <div class="col-6">
                     <q-option-group
                       class="q-gutter-lg"
@@ -263,7 +263,7 @@
                       class="q-mt-md"
                       dense
                       outlined
-                      placeholder="Enter custom shell path"
+                      :placeholder="$t('Enter custom shell path')"
                       bottom-slots
                     >
                       <template v-slot:hint>
@@ -276,7 +276,7 @@
                   </div>
                 </q-card-section>
                 <q-card-section class="row items-start content-between">
-                  <div class="col-6">Linux Default Terminal</div>
+                  <div class="col-6">{{ $t("Linux Default Terminal") }}</div>
                   <div class="col-6">
                     <q-option-group
                       class="q-gutter-lg"
@@ -292,12 +292,12 @@
                       class="q-mt-md"
                       dense
                       outlined
-                      placeholder="Enter custom shell path (e.g. /usr/bin/fish)"
+                      :placeholder="$t('Enter custom shell path (e.g. /usr/bin/fish)')"
                     />
                   </div>
                 </q-card-section>
                 <q-card-section class="row items-start content-between">
-                  <div class="col-6">macOS Default Terminal</div>
+                  <div class="col-6">{{ $t("macOS Default Terminal") }}</div>
                   <div class="col-6">
                     <q-option-group
                       class="q-gutter-lg"
@@ -313,7 +313,7 @@
                       class="q-mt-md"
                       dense
                       outlined
-                      placeholder="Enter custom shell path (e.g. /bin/zsh)"
+                      :placeholder="$t('Enter custom shell path (e.g. /bin/zsh)')"
                     />
                   </div>
                 </q-card-section>
@@ -322,7 +322,7 @@
                   <div class="col-2"></div>
                   <q-btn
                     color="negative"
-                    label="Reset"
+                    :label="$t('Reset')"
                     @click="showResetPatchPolicy"
                   />
                 </q-card-section>
@@ -330,7 +330,7 @@
               <!-- email alerts -->
               <q-tab-panel name="emailalerts">
                 <div class="text-subtitle2 row">
-                  <div>Email Alert Routing</div>
+                  <div>{{ $t("Email Alert Routing") }}</div>
                   <q-space />
                   <div>
                     <q-btn
@@ -338,14 +338,14 @@
                       color="grey-5"
                       icon="fas fa-plus"
                       text-color="black"
-                      label="Add emails"
+                      :label="$t('Add emails')"
                       @click="toggleAddEmail"
                     />
                   </div>
                 </div>
                 <q-separator />
                 <q-card-section class="row">
-                  <div class="col-3">Recipients</div>
+                  <div class="col-3">{{ $t("Recipients") }}</div>
                   <div class="col-4"></div>
                   <div class="col-5">
                     <q-list
@@ -371,13 +371,13 @@
                     </q-list>
                     <q-list v-else>
                       <q-item-section>
-                        <q-item-label>No recipients</q-item-label>
+                        <q-item-label>{{ $t("No recipients") }}</q-item-label>
                       </q-item-section>
                     </q-list>
                   </div>
                 </q-card-section>
                 <!-- smtp -->
-                <div class="text-subtitle2">SMTP Settings</div>
+                <div class="text-subtitle2">{{ $t("SMTP Settings") }}</div>
                 <q-separator />
                 <q-card-section class="row">
                   <div class="col-2">From email:</div>
@@ -427,7 +427,7 @@
                 <q-card-section class="row">
                   <q-checkbox
                     v-model="settings.smtp_requires_auth"
-                    label="My Server Requires Authentication"
+                    :label="$t('My Server Requires Authentication')"
                     class="q-pa-none"
                   />
                 </q-card-section>
@@ -470,7 +470,7 @@
               <!-- twilio sms alerts -->
               <q-tab-panel name="smsalerts">
                 <div class="text-subtitle2 row">
-                  <div>SMS Alert Routing</div>
+                  <div>{{ $t("SMS Alert Routing") }}</div>
                   <q-space />
                   <div>
                     <q-btn
@@ -478,14 +478,14 @@
                       color="grey-5"
                       icon="fas fa-plus"
                       text-color="black"
-                      label="Add numbers"
+                      :label="$t('Add numbers')"
                       @click="toggleAddSMSNumber"
                     />
                   </div>
                 </div>
                 <q-separator />
                 <q-card-section class="row">
-                  <div class="col-3">Recipients</div>
+                  <div class="col-3">{{ $t("Recipients") }}</div>
                   <div class="col-4"></div>
                   <div class="col-5">
                     <q-list
@@ -509,13 +509,13 @@
                     </q-list>
                     <q-list v-else>
                       <q-item-section>
-                        <q-item-label>No recipients</q-item-label>
+                        <q-item-label>{{ $t("No recipients") }}</q-item-label>
                       </q-item-section>
                     </q-list>
                   </div>
                 </q-card-section>
                 <!-- smtp -->
-                <div class="text-subtitle2">Twilio Settings</div>
+                <div class="text-subtitle2">{{ $t("Twilio Settings") }}</div>
                 <q-separator />
                 <q-card-section class="row">
                   <div class="col-3">Twilio Number:</div>
@@ -551,7 +551,7 @@
               </q-tab-panel>
               <!-- meshcentral -->
               <q-tab-panel name="meshcentral">
-                <div class="text-subtitle2">MeshCentral Settings</div>
+                <div class="text-subtitle2">{{ $t("MeshCentral Settings") }}</div>
                 <q-separator />
                 <q-card-section class="row" v-if="!hosted">
                   <div class="col-4">Username:</div>
@@ -683,7 +683,7 @@
                     outlined
                     v-model="settings.check_history_prune_days"
                     class="col-6"
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                   />
                 </q-card-section>
                 <q-card-section class="row">
@@ -694,7 +694,7 @@
                     outlined
                     v-model="settings.resolved_alerts_prune_days"
                     class="col-6"
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                   />
                 </q-card-section>
                 <q-card-section class="row">
@@ -705,7 +705,7 @@
                     outlined
                     v-model="settings.agent_history_prune_days"
                     class="col-6"
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                   />
                 </q-card-section>
                 <q-card-section class="row">
@@ -716,7 +716,7 @@
                     outlined
                     v-model="settings.debug_log_prune_days"
                     class="col-6"
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                   />
                 </q-card-section>
                 <q-card-section class="row">
@@ -727,7 +727,7 @@
                     outlined
                     v-model="settings.audit_log_prune_days"
                     class="col-6"
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                   />
                 </q-card-section>
                 <q-card-section class="row">
@@ -738,7 +738,7 @@
                     outlined
                     v-model="settings.report_history_prune_days"
                     class="col-6"
-                    hint="Setting this value to 0 disables this feature"
+                    :hint="$t('Setting this value to 0 disables this feature')"
                   />
                 </q-card-section>
               </q-tab-panel>
@@ -759,7 +759,7 @@
 
               <!-- Open AI -->
               <!-- <q-tab-panel name="openai">
-                <div class="text-subtitle2">Open AI</div>
+                <div class="text-subtitle2">{{ $t("Open AI") }}</div>
                 <q-separator />
                 <q-card-section class="row">
                   <div class="col-4">API Key:</div>
@@ -793,7 +793,7 @@
                           )
                         "
                       >
-                        <q-tooltip>Click to see available options</q-tooltip>
+                        <q-tooltip>{{ $t("Click to see available options") }}</q-tooltip>
                       </q-btn>
                     </template>
                   </q-input>
@@ -810,13 +810,13 @@
                 tab === 'meshcentral' ||
                 tab === 'retention'
               "
-              label="Save"
+              :label="$t('Save')"
               color="primary"
               type="submit"
             />
             <q-btn
               v-show="tab === 'emailalerts'"
-              label="Save and Test Email"
+              :label="$t('Save and Test Email')"
               color="primary"
               type="submit"
               class="q-ml-md"
@@ -824,7 +824,7 @@
             />
             <q-btn
               v-show="tab === 'smsalerts'"
-              label="Save and Test SMS"
+              :label="$t('Save and Test SMS')"
               color="primary"
               type="submit"
               class="q-ml-md"

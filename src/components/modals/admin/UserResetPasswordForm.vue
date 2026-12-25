@@ -28,7 +28,7 @@
           </div>
         </q-card-section>
         <q-card-section class="row items-center">
-          <q-btn label="Reset" color="primary" type="submit" />
+          <q-btn :label="$t('Reset')" color="primary" type="submit" />
         </q-card-section>
       </q-form>
     </q-card>

@@ -5,7 +5,7 @@
         Edit policies assigned to {{ type }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
@@ -15,7 +15,7 @@
             class="q-mb-md"
             v-model="selectedServerPolicy"
             :options="options"
-            label="Server Policy"
+            :label="$t('Server Policy')"
             outlined
             clearable
             mapOptions
@@ -25,7 +25,7 @@
             v-if="type === 'client' || type === 'site'"
             v-model="selectedWorkstationPolicy"
             :options="options"
-            label="Workstation Policy"
+            :label="$t('Workstation Policy')"
             outlined
             clearable
             mapOptions
@@ -35,7 +35,7 @@
             v-if="type === 'agent'"
             v-model="selectedAgentPolicy"
             :options="options"
-            label="Policy"
+            :label="$t('Policy')"
             outlined
             clearable
             mapOptions
@@ -43,7 +43,7 @@
           />
 
           <q-checkbox
-            label="Block policy inheritance"
+            :label="$t('Block policy inheritance')"
             v-model="blockInheritance"
           >
             <q-tooltip
@@ -56,12 +56,12 @@
           Manager
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             v-if="options.length > 0"
             dense
             flat
-            label="Submit"
+            :label="$t('Submit')"
             color="primary"
             type="submit"
           />

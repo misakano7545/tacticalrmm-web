@@ -12,7 +12,7 @@
       <q-item-section side>
         <q-icon size="xs" name="far fa-clock" />
       </q-item-section>
-      <q-item-section>Pending Agent Actions</q-item-section>
+      <q-item-section>{{ $t("Pending Agent Actions") }}</q-item-section>
     </q-item>
     <!-- take control -->
     <q-item
@@ -25,7 +25,7 @@
         <q-icon size="xs" name="fas fa-desktop" />
       </q-item-section>
 
-      <q-item-section>Take Control</q-item-section>
+      <q-item-section>{{ $t("Take Control") }}</q-item-section>
     </q-item>
 
     <!-- vnc -->
@@ -39,14 +39,14 @@
         <q-icon size="xs" name="screen_share" />
       </q-item-section>
 
-      <q-item-section>VNC</q-item-section>
+      <q-item-section>{{ $t("VNC") }}</q-item-section>
     </q-item>
 
     <q-item clickable v-ripple :disable="urlActions.length === 0">
       <q-item-section side>
         <q-icon size="xs" name="open_in_new" />
       </q-item-section>
-      <q-item-section>Run URL Action</q-item-section>
+      <q-item-section>{{ $t("Run URL Action") }}</q-item-section>
       <q-item-section side>
         <q-icon name="keyboard_arrow_right" />
       </q-item-section>
@@ -72,21 +72,21 @@
       <q-item-section side>
         <q-icon size="xs" name="fas fa-terminal" />
       </q-item-section>
-      <q-item-section>Send Command</q-item-section>
+      <q-item-section>{{ $t("Send Command") }}</q-item-section>
     </q-item>
 
     <q-item clickable v-ripple v-close-popup @click="showRunScript(agent)">
       <q-item-section side>
         <q-icon size="xs" name="fas fa-terminal" />
       </q-item-section>
-      <q-item-section>Run Script</q-item-section>
+      <q-item-section>{{ $t("Run Script") }}</q-item-section>
     </q-item>
 
     <q-item clickable v-ripple :disable="favoriteScripts.length === 0">
       <q-item-section side>
         <q-icon size="xs" name="star" />
       </q-item-section>
-      <q-item-section>Run Favorited Script</q-item-section>
+      <q-item-section>{{ $t("Run Favorited Script") }}</q-item-section>
       <q-item-section side>
         <q-icon name="keyboard_arrow_right" />
       </q-item-section>
@@ -114,7 +114,7 @@
       <q-item-section side>
         <q-icon size="xs" name="terminal" />
       </q-item-section>
-      <q-item-section>Remote Background</q-item-section>
+      <q-item-section>{{ $t("Remote Background") }}</q-item-section>
     </q-item>
 
     <!-- maintenance mode -->
@@ -136,7 +136,7 @@
       <q-item-section side>
         <q-icon size="xs" name="system_update" />
       </q-item-section>
-      <q-item-section>Patch Management</q-item-section>
+      <q-item-section>{{ $t("Patch Management") }}</q-item-section>
       <q-item-section side>
         <q-icon name="keyboard_arrow_right" />
       </q-item-section>
@@ -144,10 +144,10 @@
       <q-menu auto-close anchor="top right" self="top left">
         <q-list dense style="min-width: 100px">
           <q-item clickable v-ripple @click="runPatchStatusScan(agent)">
-            <q-item-section>Run Patch Status Scan</q-item-section>
+            <q-item-section>{{ $t("Run Patch Status Scan") }}</q-item-section>
           </q-item>
           <q-item clickable v-ripple @click="installPatches(agent)">
-            <q-item-section>Install Patches Now</q-item-section>
+            <q-item-section>{{ $t("Install Patches Now") }}</q-item-section>
           </q-item>
         </q-list>
       </q-menu>
@@ -157,21 +157,21 @@
       <q-item-section side>
         <q-icon size="xs" name="fas fa-check-double" />
       </q-item-section>
-      <q-item-section>Run Checks</q-item-section>
+      <q-item-section>{{ $t("Run Checks") }}</q-item-section>
     </q-item>
 
     <q-item clickable v-close-popup @click="wakeUp(agent)">
       <q-item-section side>
         <q-icon size="xs" name="offline_bolt" />
       </q-item-section>
-      <q-item-section>Wake-Up (WoL)</q-item-section>
+      <q-item-section>{{ $t("Wake-Up (WoL)") }}</q-item-section>
     </q-item>
 
     <q-item clickable>
       <q-item-section side>
         <q-icon size="xs" name="power_settings_new" />
       </q-item-section>
-      <q-item-section>Reboot</q-item-section>
+      <q-item-section>{{ $t("Reboot") }}</q-item-section>
       <q-item-section side>
         <q-icon name="keyboard_arrow_right" />
       </q-item-section>
@@ -180,11 +180,11 @@
         <q-list dense style="min-width: 100px">
           <!-- reboot now -->
           <q-item clickable v-ripple @click="rebootNow(agent)">
-            <q-item-section>Now</q-item-section>
+            <q-item-section>{{ $t("Now") }}</q-item-section>
           </q-item>
           <!-- reboot later -->
           <q-item clickable v-ripple @click="showRebootLaterModal(agent)">
-            <q-item-section>Later</q-item-section>
+            <q-item-section>{{ $t("Later") }}</q-item-section>
           </q-item>
         </q-list>
       </q-menu>
@@ -194,14 +194,14 @@
       <q-item-section side>
         <q-icon size="xs" name="power" />
       </q-item-section>
-      <q-item-section>Shutdown</q-item-section>
+      <q-item-section>{{ $t("Shutdown") }}</q-item-section>
     </q-item>
 
     <q-item clickable v-close-popup @click="showPolicyAdd(agent)">
       <q-item-section side>
         <q-icon size="xs" name="policy" />
       </q-item-section>
-      <q-item-section>Assign Automation Policy</q-item-section>
+      <q-item-section>{{ $t("Assign Automation Policy") }}</q-item-section>
     </q-item>
 
     <q-item
@@ -215,7 +215,7 @@
       <q-item-section side>
         <q-icon size="xs" name="analytics" />
       </q-item-section>
-      <q-item-section>Reporting</q-item-section>
+      <q-item-section>{{ $t("Reporting") }}</q-item-section>
       <q-item-section side>
         <q-icon name="keyboard_arrow_right" />
       </q-item-section>
@@ -226,19 +226,19 @@
       <q-item-section side>
         <q-icon size="xs" name="fas fa-first-aid" />
       </q-item-section>
-      <q-item-section>Agent Recovery</q-item-section>
+      <q-item-section>{{ $t("Agent Recovery") }}</q-item-section>
     </q-item>
 
     <q-item clickable v-close-popup @click="pingAgent(agent)">
       <q-item-section side>
         <q-icon size="xs" name="delete" />
       </q-item-section>
-      <q-item-section>Remove Agent</q-item-section>
+      <q-item-section>{{ $t("Remove Agent") }}</q-item-section>
     </q-item>
 
     <q-separator />
     <q-item clickable v-close-popup>
-      <q-item-section>Close</q-item-section>
+      <q-item-section>{{ $t("Close") }}</q-item-section>
     </q-item>
   </q-list>
 </template>

@@ -5,7 +5,7 @@
         {{ evtLogData.readable_desc }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <div v-if="evtLogData.check_result.extra_details !== null">
@@ -32,7 +32,7 @@
             <q-input
               v-model="filter"
               outlined
-              label="Search"
+              :label="$t('Search')"
               dense
               clearable
               class="q-pr-sm"
@@ -48,7 +48,7 @@
           </template>
         </q-table>
       </div>
-      <div v-else>Check has not run yet</div>
+      <div v-else>{{ $t("Check has not run yet") }}</div>
     </q-card>
   </q-dialog>
 </template>

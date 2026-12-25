@@ -14,14 +14,14 @@
           />Alerts Manager
           <q-space />
           <q-btn dense flat icon="close" v-close-popup>
-            <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+            <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
           </q-btn>
         </q-bar>
         <div class="q-pa-sm" style="min-height: 65vh; max-height: 65vh">
           <div class="q-gutter-sm">
             <q-btn
               ref="new"
-              label="New"
+              :label="$t('New')"
               dense
               flat
               push
@@ -47,28 +47,28 @@
             <template v-slot:header-cell-is_active="props">
               <q-th :props="props" auto-width>
                 <q-icon name="power_settings_new" size="1.5em">
-                  <q-tooltip>Enable Template</q-tooltip>
+                  <q-tooltip>{{ $t("Enable Template") }}</q-tooltip>
                 </q-icon>
               </q-th>
             </template>
             <template v-slot:header-cell-agent_settings="props">
               <q-th :props="props" auto-width>
                 <q-icon name="devices" size="1.5em">
-                  <q-tooltip>Has agent alert settings</q-tooltip>
+                  <q-tooltip>{{ $t("Has agent alert settings") }}</q-tooltip>
                 </q-icon>
               </q-th>
             </template>
             <template v-slot:header-cell-check_settings="props">
               <q-th :props="props" auto-width>
                 <q-icon name="fas fa-check-double" size="1.5em">
-                  <q-tooltip>Has check alert settings</q-tooltip>
+                  <q-tooltip>{{ $t("Has check alert settings") }}</q-tooltip>
                 </q-icon>
               </q-th>
             </template>
             <template v-slot:header-cell-task_settings="props">
               <q-th :props="props" auto-width>
                 <q-icon name="fas fa-tasks" size="1.5em">
-                  <q-tooltip>Has task alert settings</q-tooltip>
+                  <q-tooltip>{{ $t("Has task alert settings") }}</q-tooltip>
                 </q-icon>
               </q-th>
             </template>
@@ -93,7 +93,7 @@
                       <q-item-section side>
                         <q-icon name="edit" />
                       </q-item-section>
-                      <q-item-section>Edit</q-item-section>
+                      <q-item-section>{{ $t("Edit") }}</q-item-section>
                     </q-item>
                     <q-item
                       clickable
@@ -103,7 +103,7 @@
                       <q-item-section side>
                         <q-icon name="delete" />
                       </q-item-section>
-                      <q-item-section>Delete</q-item-section>
+                      <q-item-section>{{ $t("Delete") }}</q-item-section>
                     </q-item>
 
                     <q-separator></q-separator>
@@ -116,13 +116,13 @@
                       <q-item-section side>
                         <q-icon name="rule" />
                       </q-item-section>
-                      <q-item-section>Alert Exclusions</q-item-section>
+                      <q-item-section>{{ $t("Alert Exclusions") }}</q-item-section>
                     </q-item>
 
                     <q-separator></q-separator>
 
                     <q-item clickable v-close-popup>
-                      <q-item-section>Close</q-item-section>
+                      <q-item-section>{{ $t("Close") }}</q-item-section>
                     </q-item>
                   </q-list>
                 </q-menu>

@@ -5,11 +5,11 @@
         {{ check ? `Edit Script Check` : "Add Script Check" }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section v-if="filterByPlatformOptions.length === 0">
-        <p>You need to upload a script first</p>
+        <p>{{ $t("You need to upload a script first") }}</p>
         <p>Settings -> Script Manager</p>
       </q-card-section>
 
@@ -20,7 +20,7 @@
             outlined
             v-model="state.script"
             :options="filterByPlatformOptions"
-            label="Select script"
+            :label="$t('Select script')"
             mapOptions
             :disable="!!check"
             filterable
@@ -29,7 +29,7 @@
         <q-card-section>
           <q-select
             dense
-            label="Script Arguments (press Enter after typing each argument)"
+            :label="$t('Script Arguments (press Enter after typing each argument)')"
             filled
             v-model="state.script_args"
             use-input
@@ -54,7 +54,7 @@
         </q-card-section>
         <q-card-section>
           <tactical-dropdown
-            label="Informational return codes (press Enter after typing each code)"
+            :label="$t('Informational return codes (press Enter after typing each code)')"
             filled
             v-model="state.info_return_codes"
             multiple
@@ -67,7 +67,7 @@
         </q-card-section>
         <q-card-section>
           <tactical-dropdown
-            label="Warning return codes (press Enter after typing each code)"
+            :label="$t('Warning return codes (press Enter after typing each code)')"
             filled
             v-model="state.warning_return_codes"
             use-input
@@ -80,7 +80,7 @@
         </q-card-section>
         <q-card-section>
           <tactical-dropdown
-            label="Success return codes (press Enter after typing each code)"
+            :label="$t('Success return codes (press Enter after typing each code)')"
             filled
             v-model="state.success_return_codes"
             use-input
@@ -96,7 +96,7 @@
             outlined
             dense
             v-model.number="state.timeout"
-            label="Script Timeout (seconds)"
+            :label="$t('Script Timeout (seconds)')"
           />
         </q-card-section>
         <q-card-section>
@@ -106,7 +106,7 @@
             options-dense
             v-model="state.fails_b4_alert"
             :options="failOptions"
-            label="Number of consecutive failures before alert"
+            :label="$t('Number of consecutive failures before alert')"
           />
         </q-card-section>
         <q-card-section>
@@ -115,17 +115,17 @@
             dense
             type="number"
             v-model.number="state.run_interval"
-            label="Run this check every (seconds)"
+            :label="$t('Run this check every (seconds)')"
             hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
           />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

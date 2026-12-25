@@ -24,13 +24,13 @@ For details, see: https://license.tacticalrmm.com/ee
         /> -->
         <q-space />
         <q-btn dense flat icon="close" @click="openClosePrompt">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-toolbar>
         <q-input
           v-model="state.name"
-          label="Report Name"
+          :label="$t('Report Name')"
           class="q-pr-sm"
           filled
           dense
@@ -43,7 +43,7 @@ For details, see: https://license.tacticalrmm.com/ee
           style="width: 250px"
           class="q-pr-sm"
           :options="HTMLTemplateOptions"
-          label="Base Templates"
+          :label="$t('Base Templates')"
           map-options
           emit-value
           dense
@@ -56,7 +56,7 @@ For details, see: https://license.tacticalrmm.com/ee
           style="width: 250px"
           class="q-pr-sm"
           :options="dependsOnFilterOptions"
-          label="Template Dependencies"
+          :label="$t('Template Dependencies')"
           multiple
           dense
           filled
@@ -79,30 +79,30 @@ For details, see: https://license.tacticalrmm.com/ee
           color="primary"
           :disable="debug"
         />
-        <q-toggle v-model="debug" dense label="Debug" class="q-pl-sm" />
+        <q-toggle v-model="debug" dense :label="$t('Debug')" class="q-pl-sm" />
         <q-space />
 
         <q-tabs v-model="tab" dense shrink>
           <q-tab
             v-if="templateType === 'markdown'"
             name="markdown"
-            label="Markdown"
+            :label="$t('Markdown')"
             :ripple="false"
           />
           <q-tab
             v-else-if="templateType === 'html'"
             name="html"
-            label="Html"
+            :label="$t('Html')"
             :ripple="false"
           />
-          <q-tab v-else name="plaintext" label="Plain Text" :ripple="false" />
+          <q-tab v-else name="plaintext" :label="$t('Plain Text')" :ripple="false" />
           <q-tab
             v-if="templateType !== 'plaintext'"
             name="css"
-            label="CSS"
+            :label="$t('CSS')"
             :ripple="false"
           />
-          <q-tab name="preview" label="Preview" :ripple="false" />
+          <q-tab name="preview" :label="$t('Preview')" :ripple="false" />
         </q-tabs>
       </q-toolbar>
 
@@ -185,7 +185,7 @@ For details, see: https://license.tacticalrmm.com/ee
                       flat
                       dense
                       :ripple="false"
-                      label="vars"
+                      :label="$t('vars')"
                       no-caps
                       @click="splitter > 3 ? (splitter = 3) : (splitter = 35)"
                     >
@@ -197,11 +197,11 @@ For details, see: https://license.tacticalrmm.com/ee
                       flat
                       dense
                       :ripple="false"
-                      label="base"
+                      :label="$t('base')"
                       no-caps
                       @click="openBaseTemplateForm"
                     >
-                      <q-tooltip :delay="500">Add Base Template</q-tooltip>
+                      <q-tooltip :delay="500">{{ $t("Add Base Template") }}</q-tooltip>
                     </q-btn>
                   </template>
                 </EditorToolbar>
@@ -255,7 +255,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <q-inner-loading
         v-if="tab == 'preview'"
         :showing="isLoading"
-        label="Generating Report..."
+        :label="$t('Generating Report...')"
         label-class="text-teal"
         label-style="font-size: 1.1em"
       />
@@ -264,18 +264,18 @@ For details, see: https://license.tacticalrmm.com/ee
         <q-toggle
           v-if="reportTemplate"
           v-model="autoSave"
-          label="Auto-save"
+          :label="$t('Auto-save')"
           dense
         />
         <span class="q-pl-sm" v-if="showSaved">Template Saved!</span>
         <q-space />
-        <q-btn dense flat label="Cancel" @click="openClosePrompt" />
+        <q-btn dense flat :label="$t('Cancel')" @click="openClosePrompt" />
         <q-btn
           v-if="reportTemplate"
           :loading="isLoading"
           dense
           flat
-          label="Apply"
+          :label="$t('Apply')"
           color="primary"
           @click="applyChanges"
         />
@@ -283,7 +283,7 @@ For details, see: https://license.tacticalrmm.com/ee
           :loading="isLoading"
           dense
           flat
-          label="Save"
+          :label="$t('Save')"
           color="primary"
           @click="submit"
         />

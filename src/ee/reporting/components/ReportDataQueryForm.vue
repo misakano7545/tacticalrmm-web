@@ -17,13 +17,13 @@ For details, see: https://license.tacticalrmm.com/ee
         {{ props.dataQuery ? "Edit Data Query" : "New Data Query" }}
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-toolbar>
         <q-input
           v-model="state.name"
-          label="Data Query Name"
+          :label="$t('Data Query Name')"
           filled
           dense
           style="width: 400px"
@@ -37,12 +37,12 @@ For details, see: https://license.tacticalrmm.com/ee
       ></div>
 
       <q-card-actions align="right">
-        <q-btn v-close-popup dense flat label="Cancel" />
+        <q-btn v-close-popup dense flat :label="$t('Cancel')" />
         <q-btn
           :loading="isLoading"
           dense
           flat
-          label="Save"
+          :label="$t('Save')"
           color="primary"
           @click="submit"
         />

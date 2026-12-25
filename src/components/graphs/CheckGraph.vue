@@ -16,11 +16,11 @@
         {{ title }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <div class="row">
-        <span v-if="!showChart" class="q-pa-md">No Data</span>
+        <span v-if="!showChart" class="q-pa-md">{{ $t("No Data") }}</span>
         <q-space />
         <q-select
           v-model="timeFilter"

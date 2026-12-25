@@ -21,18 +21,18 @@
         />Script Manager
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <div class="row q-pt-xs q-pl-xs">
-        <q-btn-dropdown icon="add" label="New" no-caps dense flat>
+        <q-btn-dropdown icon="add" :label="$t('New')" no-caps dense flat>
           <q-list dense>
             <q-item clickable v-close-popup @click="newScriptModal">
               <q-item-section side>
                 <q-icon size="xs" name="add" />
               </q-item-section>
               <q-item-section>
-                <q-item-label>New Script</q-item-label>
+                <q-item-label>{{ $t("New Script") }}</q-item-label>
               </q-item-section>
             </q-item>
             <q-item clickable v-close-popup @click="uploadScriptModal">
@@ -40,7 +40,7 @@
                 <q-icon size="xs" name="cloud_upload" />
               </q-item-section>
               <q-item-section>
-                <q-item-label>Upload Script</q-item-label>
+                <q-item-label>{{ $t("Upload Script") }}</q-item-label>
               </q-item-section>
             </q-item>
           </q-list>
@@ -50,7 +50,7 @@
           dense
           flat
           class="q-ml-sm"
-          label="Script Snippets"
+          :label="$t('Script Snippets')"
           icon="mdi-script"
           @click="ScriptSnippetModal"
         />
@@ -93,7 +93,7 @@
         <q-input
           v-model="search"
           style="width: 300px"
-          label="Search"
+          :label="$t('Search')"
           dense
           outlined
           clearable
@@ -121,7 +121,7 @@
           node-key="id"
           v-model:expanded="expanded"
           no-results-label="No Scripts Found"
-          no-nodes-label="No Scripts Found"
+          :no-nodes-label="$t('No Scripts Found')"
         >
           <template v-slot:header-script="props">
             <div
@@ -152,42 +152,42 @@
                 name="mdi-powershell"
                 color="primary"
               >
-                <q-tooltip> Powershell </q-tooltip>
+                <q-tooltip>{{ $t("Powershell") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.node.shell === 'python'"
                 name="mdi-language-python"
                 color="primary"
               >
-                <q-tooltip> Python </q-tooltip>
+                <q-tooltip>{{ $t("Python") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.node.shell === 'cmd'"
                 name="mdi-microsoft-windows"
                 color="primary"
               >
-                <q-tooltip> Batch </q-tooltip>
+                <q-tooltip>{{ $t("Batch") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.node.shell === 'shell'"
                 name="mdi-bash"
                 color="primary"
               >
-                <q-tooltip> Shell </q-tooltip>
+                <q-tooltip>{{ $t("Shell") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.node.shell === 'nushell'"
                 name="mdi-code-greater-than"
                 color="primary"
               >
-                <q-tooltip> Nushell </q-tooltip>
+                <q-tooltip>{{ $t("Nushell") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.node.shell === 'deno'"
                 name="mdi-language-typescript"
                 color="primary"
               >
-                <q-tooltip> Deno </q-tooltip>
+                <q-tooltip>{{ $t("Deno") }}</q-tooltip>
               </q-icon>
 
               <!-- is community script icon -->
@@ -217,7 +217,7 @@
                   <q-item-section side>
                     <q-icon name="remove_red_eye" />
                   </q-item-section>
-                  <q-item-section>View Code</q-item-section>
+                  <q-item-section>{{ $t("View Code") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -228,7 +228,7 @@
                   <q-item-section side>
                     <q-icon name="content_copy" />
                   </q-item-section>
-                  <q-item-section>Clone</q-item-section>
+                  <q-item-section>{{ $t("Clone") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -240,7 +240,7 @@
                   <q-item-section side>
                     <q-icon name="edit" />
                   </q-item-section>
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -252,7 +252,7 @@
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
@@ -280,7 +280,7 @@
                   <q-item-section side>
                     <q-icon name="cloud_download" />
                   </q-item-section>
-                  <q-item-section>Download Script</q-item-section>
+                  <q-item-section>{{ $t("Download Script") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
@@ -301,7 +301,7 @@
                 <q-separator></q-separator>
 
                 <q-item clickable v-close-popup>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -357,7 +357,7 @@
                   <q-item-section side>
                     <q-icon name="remove_red_eye" />
                   </q-item-section>
-                  <q-item-section>View Code</q-item-section>
+                  <q-item-section>{{ $t("View Code") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -368,7 +368,7 @@
                   <q-item-section side>
                     <q-icon name="content_copy" />
                   </q-item-section>
-                  <q-item-section>Clone</q-item-section>
+                  <q-item-section>{{ $t("Clone") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -380,7 +380,7 @@
                   <q-item-section side>
                     <q-icon name="edit" />
                   </q-item-section>
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -392,7 +392,7 @@
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
@@ -420,7 +420,7 @@
                   <q-item-section side>
                     <q-icon name="cloud_download" />
                   </q-item-section>
-                  <q-item-section>Download Script</q-item-section>
+                  <q-item-section>{{ $t("Download Script") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
@@ -439,7 +439,7 @@
                 <q-separator></q-separator>
 
                 <q-item clickable v-close-popup>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -460,7 +460,7 @@
                 color="primary"
                 size="sm"
               >
-                <q-tooltip> Powershell </q-tooltip>
+                <q-tooltip>{{ $t("Powershell") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.row.shell === 'python'"
@@ -468,7 +468,7 @@
                 color="primary"
                 size="sm"
               >
-                <q-tooltip> Python </q-tooltip>
+                <q-tooltip>{{ $t("Python") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.row.shell === 'cmd'"
@@ -476,7 +476,7 @@
                 color="primary"
                 size="sm"
               >
-                <q-tooltip> Batch </q-tooltip>
+                <q-tooltip>{{ $t("Batch") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.row.shell === 'shell'"
@@ -484,7 +484,7 @@
                 name="mdi-bash"
                 color="primary"
               >
-                <q-tooltip> Shell </q-tooltip>
+                <q-tooltip>{{ $t("Shell") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.row.shell === 'nushell'"
@@ -492,7 +492,7 @@
                 name="mdi-code-greater-than"
                 color="primary"
               >
-                <q-tooltip> Nushell </q-tooltip>
+                <q-tooltip>{{ $t("Nushell") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="props.row.shell === 'deno'"
@@ -500,7 +500,7 @@
                 name="mdi-language-typescript"
                 color="primary"
               >
-                <q-tooltip> Deno </q-tooltip>
+                <q-tooltip>{{ $t("Deno") }}</q-tooltip>
               </q-icon>
             </q-td>
             <!-- supported platforms -->

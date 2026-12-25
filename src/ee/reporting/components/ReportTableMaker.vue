@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         Insert Table
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
@@ -28,15 +28,15 @@ For details, see: https://license.tacticalrmm.com/ee
           :options="arrayOptions"
           outlined
           dense
-          label="Data Source"
+          :label="$t('Data Source')"
         />
       </q-card-section>
       <q-card-section style="max-height: 60vh" class="scroll">
         <q-input v-model="output" filled type="textarea" autogrow />
       </q-card-section>
       <q-card-actions align="right">
-        <q-btn v-close-popup dense flat label="Cancel" />
-        <q-btn dense flat label="Insert" color="primary" @click="insert" />
+        <q-btn v-close-popup dense flat :label="$t('Cancel')" />
+        <q-btn dense flat :label="$t('Insert')" color="primary" @click="insert" />
       </q-card-actions>
     </q-card>
   </q-dialog>

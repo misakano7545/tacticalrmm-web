@@ -5,17 +5,17 @@
         {{ title }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit.prevent="submitForm">
         <q-card-section>
-          <span v-if="!APIKey">API Key will be generated on save</span>
+          <span v-if="!APIKey">{{ $t("API Key will be generated on save") }}</span>
         </q-card-section>
         <!-- name -->
         <q-card-section>
           <q-input
-            label="Name"
+            :label="$t('Name')"
             outlined
             dense
             v-model="localKey.name"
@@ -28,7 +28,7 @@
           <tactical-dropdown
             outlined
             v-model="localKey.user"
-            label="User"
+            :label="$t('User')"
             :options="userOptions"
             mapOptions
             filterable
@@ -37,7 +37,7 @@
 
         <!-- key -->
         <q-card-section v-if="APIKey">
-          <q-input readonly label="Key" outlined dense v-model="localKey.key" />
+          <q-input readonly :label="$t('Key')" outlined dense v-model="localKey.key" />
         </q-card-section>
 
         <!-- expiration -->
@@ -45,7 +45,7 @@
           <q-input
             type="datetime-local"
             dense
-            label="Key Expiration (Not required)"
+            :label="$t('Key Expiration (Not required)')"
             stack-label
             filled
             v-model="localKey.expiration"
@@ -53,10 +53,10 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" v-close-popup />
+          <q-btn flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             flat
-            label="Submit"
+            :label="$t('Submit')"
             color="primary"
             type="submit"
             :loading="loading"

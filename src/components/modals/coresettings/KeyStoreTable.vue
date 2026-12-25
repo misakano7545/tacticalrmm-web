@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="row">
-      <div class="text-subtitle2">Global Key Store</div>
+      <div class="text-subtitle2">{{ $t("Global Key Store") }}</div>
       <q-space />
       <q-btn
         size="sm"
@@ -17,7 +17,7 @@
         color="grey-5"
         icon="fas fa-plus"
         text-color="black"
-        label="Add key"
+        :label="$t('Add key')"
         @click="addKey"
       />
     </div>
@@ -48,19 +48,19 @@
                 <q-item-section side>
                   <q-icon name="edit" />
                 </q-item-section>
-                <q-item-section>Edit</q-item-section>
+                <q-item-section>{{ $t("Edit") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="deleteKey(props.row)">
                 <q-item-section side>
                   <q-icon name="delete" />
                 </q-item-section>
-                <q-item-section>Delete</q-item-section>
+                <q-item-section>{{ $t("Delete") }}</q-item-section>
               </q-item>
 
               <q-separator></q-separator>
 
               <q-item clickable v-close-popup>
-                <q-item-section>Close</q-item-section>
+                <q-item-section>{{ $t("Close") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>

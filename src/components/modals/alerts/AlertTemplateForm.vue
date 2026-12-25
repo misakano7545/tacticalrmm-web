@@ -5,7 +5,7 @@
         {{ alertTemplate ? "Edit Alert Template" : "Add Alert Template" }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-stepper
@@ -25,7 +25,7 @@
           <q-card flat>
             <q-card-section>
               <q-input
-                label="Name"
+                :label="$t('Name')"
                 class="q-mb-none"
                 outlined
                 dense
@@ -38,18 +38,16 @@
               <q-toggle
                 v-model="template.is_active"
                 color="green"
-                label="Enabled"
+                :label="$t('Enabled')"
                 left-label
               />
             </q-card-section>
 
-            <div class="q-pl-md text-subtitle1">
-              Email Settings (Overrides global email settings)
-            </div>
+            <div class="q-pl-md text-subtitle1">{{ $t("Email Settings (Overrides global email settings)") }}</div>
 
             <q-card-section>
               <q-input
-                label="Email From address"
+                :label="$t('Email From address')"
                 class="q-mb-sm"
                 outlined
                 dense
@@ -58,7 +56,7 @@
             </q-card-section>
 
             <q-card-section class="row">
-              <div class="col-2 q-mb-sm">Email recipients</div>
+              <div class="col-2 q-mb-sm">{{ $t("Email recipients") }}</div>
               <div class="col-4 q-mb-sm">
                 <q-list dense v-if="template.email_recipients.length !== 0">
                   <q-item
@@ -81,7 +79,7 @@
                 </q-list>
                 <q-list v-else>
                   <q-item-section>
-                    <q-item-label>No recipients</q-item-label>
+                    <q-item-label>{{ $t("No recipients") }}</q-item-label>
                   </q-item-section>
                 </q-list>
               </div>
@@ -91,18 +89,16 @@
                   size="sm"
                   icon="fas fa-plus"
                   color="secondary"
-                  label="Add email"
+                  :label="$t('Add email')"
                   @click="toggleAddEmail"
                 />
               </div>
             </q-card-section>
 
-            <div class="q-pl-md text-subtitle1">
-              SMS Settings (Overrides global SMS settings)
-            </div>
+            <div class="q-pl-md text-subtitle1">{{ $t("SMS Settings (Overrides global SMS settings)") }}</div>
 
             <q-card-section class="row">
-              <div class="col-2 q-mb-sm">SMS recipients</div>
+              <div class="col-2 q-mb-sm">{{ $t("SMS recipients") }}</div>
               <div class="col-4 q-mb-md">
                 <q-list dense v-if="template.text_recipients.length !== 0">
                   <q-item
@@ -125,7 +121,7 @@
                 </q-list>
                 <q-list v-else>
                   <q-item-section>
-                    <q-item-label>No recipients</q-item-label>
+                    <q-item-label>{{ $t("No recipients") }}</q-item-label>
                   </q-item-section>
                 </q-list>
               </div>
@@ -136,7 +132,7 @@
                   size="sm"
                   icon="fas fa-plus"
                   color="secondary"
-                  label="Add sms number"
+                  :label="$t('Add sms number')"
                   @click="toggleAddSMSNumber"
                 />
               </div>
@@ -149,9 +145,7 @@
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
                 >Alert Failure Settings
-                <q-tooltip>
-                  The selected action will run when an alert is triggered.
-                </q-tooltip>
+                <q-tooltip>{{ $t("The selected action will run when an alert is triggered.") }}</q-tooltip>
               </span>
             </div>
 
@@ -167,7 +161,7 @@
               <tactical-dropdown
                 v-if="template.action_type == 'script'"
                 class="q-mb-sm"
-                label="Failure script"
+                :label="$t('Failure script')"
                 outlined
                 clearable
                 v-model="template.action"
@@ -180,7 +174,7 @@
               <tactical-dropdown
                 v-else-if="template.action_type == 'server'"
                 class="q-mb-sm"
-                label="Failure script"
+                :label="$t('Failure script')"
                 outlined
                 clearable
                 v-model="template.action"
@@ -192,7 +186,7 @@
               <tactical-dropdown
                 v-else
                 class="q-mb-sm"
-                label="Failure Web Hook"
+                :label="$t('Failure Web Hook')"
                 outlined
                 clearable
                 v-model="template.action_rest"
@@ -205,7 +199,7 @@
                 v-if="template.action_type !== 'rest'"
                 class="q-mb-sm"
                 dense
-                label="Failure script arguments (press Enter after typing each argument)"
+                :label="$t('Failure script arguments (press Enter after typing each argument)')"
                 filled
                 v-model="template.action_args"
                 use-input
@@ -234,7 +228,7 @@
               <q-input
                 v-if="template.action_type !== 'rest'"
                 class="q-mb-sm"
-                label="Failure script timeout (seconds)"
+                :label="$t('Failure script timeout (seconds)')"
                 outlined
                 type="number"
                 v-model.number="template.action_timeout"
@@ -248,9 +242,7 @@
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
                 >Alert Resolved Settings
-                <q-tooltip>
-                  The selected action will run when an alert is resolved.
-                </q-tooltip>
+                <q-tooltip>{{ $t("The selected action will run when an alert is resolved.") }}</q-tooltip>
               </span>
             </div>
 
@@ -266,7 +258,7 @@
               <tactical-dropdown
                 v-if="template.resolved_action_type === 'script'"
                 class="q-mb-sm"
-                label="Resolved Script"
+                :label="$t('Resolved Script')"
                 outlined
                 clearable
                 v-model="template.resolved_action"
@@ -278,7 +270,7 @@
               <tactical-dropdown
                 v-else-if="template.resolved_action_type === 'server'"
                 class="q-mb-sm"
-                label="Resolved Script"
+                :label="$t('Resolved Script')"
                 outlined
                 clearable
                 v-model="template.resolved_action"
@@ -290,7 +282,7 @@
               <tactical-dropdown
                 v-else
                 class="q-mb-sm"
-                label="Resolved Web Hook"
+                :label="$t('Resolved Web Hook')"
                 outlined
                 clearable
                 v-model="template.resolved_action_rest"
@@ -303,7 +295,7 @@
                 v-if="template.resolved_action_type !== 'rest'"
                 class="q-mb-sm"
                 dense
-                label="Resolved script arguments (press Enter after typing each argument)"
+                :label="$t('Resolved script arguments (press Enter after typing each argument)')"
                 filled
                 v-model="template.resolved_action_args"
                 use-input
@@ -332,7 +324,7 @@
               <q-input
                 v-if="template.resolved_action_type !== 'rest'"
                 class="q-mb-sm"
-                label="Resolved script timeout (seconds)"
+                :label="$t('Resolved script timeout (seconds)')"
                 outlined
                 type="number"
                 v-model.number="template.resolved_action_timeout"
@@ -356,21 +348,21 @@
             <q-card-section>
               <q-toggle
                 v-model="template.agent_script_actions"
-                label="Agents"
+                :label="$t('Agents')"
                 color="green"
                 left-label
               />
 
               <q-toggle
                 v-model="template.check_script_actions"
-                label="Checks"
+                :label="$t('Checks')"
                 color="green"
                 left-label
               />
 
               <q-toggle
                 v-model="template.task_script_actions"
-                label="Tasks"
+                :label="$t('Tasks')"
                 color="green"
                 left-label
               />
@@ -395,21 +387,21 @@
             <q-card-section>
               <q-toggle
                 v-model="template.agent_always_email"
-                label="Email"
+                :label="$t('Email')"
                 color="green"
                 left-label
                 toggle-indeterminate
               />
               <q-toggle
                 v-model="template.agent_always_text"
-                label="Text"
+                :label="$t('Text')"
                 color="green"
                 left-label
                 toggle-indeterminate
               />
               <q-toggle
                 v-model="template.agent_always_alert"
-                label="Dashboard"
+                :label="$t('Dashboard')"
                 color="green"
                 left-label
                 toggle-indeterminate
@@ -417,7 +409,7 @@
             </q-card-section>
             <q-card-section>
               <q-input
-                label="Alert again if not resolved after (days)"
+                :label="$t('Alert again if not resolved after (days)')"
                 outlined
                 type="number"
                 v-model.number="template.agent_periodic_alert_days"
@@ -440,13 +432,13 @@
             <q-card-section>
               <q-toggle
                 v-model="template.agent_email_on_resolved"
-                label="Email"
+                :label="$t('Email')"
                 color="green"
                 left-label
               />
               <q-toggle
                 v-model="template.agent_text_on_resolved"
-                label="Text"
+                :label="$t('Text')"
                 color="green"
                 left-label
               />
@@ -472,21 +464,21 @@
             <q-card-section>
               <q-toggle
                 v-model="template.check_always_email"
-                label="Email"
+                :label="$t('Email')"
                 color="green"
                 left-label
                 toggle-indeterminate
               />
               <q-toggle
                 v-model="template.check_always_text"
-                label="Text"
+                :label="$t('Text')"
                 color="green"
                 left-label
                 toggle-indeterminate
               />
               <q-toggle
                 v-model="template.check_always_alert"
-                label="Dashboard"
+                :label="$t('Dashboard')"
                 color="green"
                 left-label
                 toggle-indeterminate
@@ -495,8 +487,8 @@
 
             <q-card-section>
               <q-select
-                label="Only email on alert severity"
-                hint="Defaults to 'error' and 'warning'"
+                :label="$t('Only email on alert severity')"
+                :hint="$t('Defaults to \'error\' and \'warning\'')"
                 v-model="template.check_email_alert_severity"
                 outlined
                 dense
@@ -511,8 +503,8 @@
 
             <q-card-section>
               <q-select
-                label="Only text on alert severity"
-                hint="Defaults to 'error' and 'warning'"
+                :label="$t('Only text on alert severity')"
+                :hint="$t('Defaults to \'error\' and \'warning\'')"
                 v-model="template.check_text_alert_severity"
                 outlined
                 dense
@@ -527,8 +519,8 @@
 
             <q-card-section>
               <q-select
-                label="Only show dashboard alert on severity"
-                hint="Defaults to 'error', 'warning', and 'info'"
+                :label="$t('Only show dashboard alert on severity')"
+                :hint="$t('Defaults to \'error\', \'warning\', and \'info\'')"
                 v-model="template.check_dashboard_alert_severity"
                 outlined
                 dense
@@ -543,7 +535,7 @@
 
             <q-card-section>
               <q-input
-                label="Alert again if not resolved after (days)"
+                :label="$t('Alert again if not resolved after (days)')"
                 outlined
                 type="number"
                 v-model.number="template.check_periodic_alert_days"
@@ -566,13 +558,13 @@
             <q-card-section>
               <q-toggle
                 v-model="template.check_email_on_resolved"
-                label="Email"
+                :label="$t('Email')"
                 color="green"
                 left-label
               />
               <q-toggle
                 v-model="template.check_text_on_resolved"
-                label="Text"
+                :label="$t('Text')"
                 color="green"
                 left-label
               />
@@ -598,21 +590,21 @@
             <q-card-section>
               <q-toggle
                 v-model="template.task_always_email"
-                label="Email"
+                :label="$t('Email')"
                 color="green"
                 left-label
                 toggle-indeterminate
               />
               <q-toggle
                 v-model="template.task_always_text"
-                label="Text"
+                :label="$t('Text')"
                 color="green"
                 left-label
                 toggle-indeterminate
               />
               <q-toggle
                 v-model="template.task_always_alert"
-                label="Dashboard"
+                :label="$t('Dashboard')"
                 color="green"
                 left-label
                 toggle-indeterminate
@@ -621,8 +613,8 @@
 
             <q-card-section>
               <q-select
-                label="Only email on alert severity"
-                hint="Defaults to 'error' and 'warning'"
+                :label="$t('Only email on alert severity')"
+                :hint="$t('Defaults to \'error\' and \'warning\'')"
                 v-model="template.task_email_alert_severity"
                 outlined
                 dense
@@ -637,8 +629,8 @@
 
             <q-card-section>
               <q-select
-                label="Only text on alert severity"
-                hint="Defaults to 'error' and 'warning'"
+                :label="$t('Only text on alert severity')"
+                :hint="$t('Defaults to \'error\' and \'warning\'')"
                 v-model="template.task_text_alert_severity"
                 outlined
                 dense
@@ -653,8 +645,8 @@
 
             <q-card-section>
               <q-select
-                label="Only show dashboard alert on severity"
-                hint="Defaults to 'error', 'warning', and 'info'"
+                :label="$t('Only show dashboard alert on severity')"
+                :hint="$t('Defaults to \'error\', \'warning\', and \'info\'')"
                 v-model="template.task_dashboard_alert_severity"
                 outlined
                 dense
@@ -669,7 +661,7 @@
 
             <q-card-section>
               <q-input
-                label="Alert again if not resolved (days)"
+                :label="$t('Alert again if not resolved (days)')"
                 outlined
                 type="number"
                 v-model.number="template.task_periodic_alert_days"
@@ -692,13 +684,13 @@
             <q-card-section>
               <q-toggle
                 v-model="template.task_email_on_resolved"
-                label="Email"
+                :label="$t('Email')"
                 color="green"
                 left-label
               />
               <q-toggle
                 v-model="template.task_text_on_resolved"
-                label="Text"
+                :label="$t('Text')"
                 color="green"
                 left-label
               />
@@ -712,20 +704,20 @@
               flat
               color="primary"
               @click="stepper?.previous()"
-              label="Back"
+              :label="$t('Back')"
               class="q-mr-xs"
             />
             <q-btn
               v-if="step < 5"
               @click="stepper?.next()"
               color="primary"
-              label="Next"
+              :label="$t('Next')"
             />
             <q-space />
             <q-btn
               @click="onSubmit"
               color="primary"
-              label="Submit"
+              :label="$t('Submit')"
               :loading="loading"
             />
           </q-stepper-navigation>

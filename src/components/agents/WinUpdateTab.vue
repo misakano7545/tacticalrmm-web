@@ -1,8 +1,6 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
-  <div v-else-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">
-    Only supported for Windows agents at this time
-  </div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
+  <div v-else-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">{{ $t("Only supported for Windows agents at this time") }}</div>
   <div v-else>
     <q-table
       dense
@@ -33,7 +31,7 @@
           class="q-mr-sm"
         />
         <q-btn
-          label="Run Update Scan"
+          :label="$t('Run Update Scan')"
           dense
           flat
           push
@@ -42,7 +40,7 @@
           class="q-mr-sm"
         />
         <q-btn
-          label="Install Approved Updates"
+          :label="$t('Install Approved Updates')"
           dense
           flat
           push
@@ -55,7 +53,7 @@
         <q-input
           v-model="filter"
           outlined
-          label="Search"
+          :label="$t('Search')"
           dense
           clearable
           class="q-pr-sm"
@@ -81,7 +79,7 @@
                 v-close-popup
                 @click="editWinUpdate(props.row.id, 'inherit')"
               >
-                <q-item-section>Inherit</q-item-section>
+                <q-item-section>{{ $t("Inherit") }}</q-item-section>
               </q-item>
               <q-item
                 v-if="!props.row.installed"
@@ -89,7 +87,7 @@
                 v-close-popup
                 @click="editWinUpdate(props.row.id, 'approve')"
               >
-                <q-item-section>Approve</q-item-section>
+                <q-item-section>{{ $t("Approve") }}</q-item-section>
               </q-item>
               <q-item
                 v-if="!props.row.installed"
@@ -97,7 +95,7 @@
                 v-close-popup
                 @click="editWinUpdate(props.row.id, 'ignore')"
               >
-                <q-item-section>Ignore</q-item-section>
+                <q-item-section>{{ $t("Ignore") }}</q-item-section>
               </q-item>
               <q-item
                 v-if="!props.row.installed"
@@ -105,7 +103,7 @@
                 v-close-popup
                 @click="editWinUpdate(props.row.id, 'nothing')"
               >
-                <q-item-section>Do Nothing</q-item-section>
+                <q-item-section>{{ $t("Do Nothing") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
@@ -116,28 +114,28 @@
               name="fiber_manual_record"
               color="grey"
             >
-              <q-tooltip>Do Nothing</q-tooltip>
+              <q-tooltip>{{ $t("Do Nothing") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.action === 'approve'"
               name="fas fa-check"
               color="primary"
             >
-              <q-tooltip>Approve</q-tooltip>
+              <q-tooltip>{{ $t("Approve") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.action === 'ignore'"
               name="fas fa-check"
               :color="dash_negative_color"
             >
-              <q-tooltip>Ignore</q-tooltip>
+              <q-tooltip>{{ $t("Ignore") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.action === 'inherit'"
               name="fiber_manual_record"
               color="accent"
             >
-              <q-tooltip>Inherit</q-tooltip>
+              <q-tooltip>{{ $t("Inherit") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td>
@@ -146,28 +144,28 @@
               name="fas fa-check"
               :color="dash_positive_color"
             >
-              <q-tooltip>Installed</q-tooltip>
+              <q-tooltip>{{ $t("Installed") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.action == 'approve'"
               name="fas fa-tasks"
               color="primary"
             >
-              <q-tooltip>Pending</q-tooltip>
+              <q-tooltip>{{ $t("Pending") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.action == 'ignore'"
               name="fas fa-ban"
               :color="dash_negative_color"
             >
-              <q-tooltip>Ignored</q-tooltip>
+              <q-tooltip>{{ $t("Ignored") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else
               name="fas fa-exclamation"
               :color="dash_warning_color"
             >
-              <q-tooltip>Missing</q-tooltip>
+              <q-tooltip>{{ $t("Missing") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td>{{ !props.row.severity ? "Other" : props.row.severity }}</q-td>

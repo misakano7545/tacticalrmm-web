@@ -1,8 +1,6 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
-  <div v-else-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">
-    Only supported for Windows agents at this time
-  </div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
+  <div v-else-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">{{ $t("Only supported for Windows agents at this time") }}</div>
   <div v-else>
     <q-tabs
       v-model="tab"
@@ -14,19 +12,19 @@
       narrow-indicator
       no-caps
     >
-      <q-tab name="os" label="Operating System" />
-      <q-tab name="cpu" label="CPU" />
-      <q-tab name="mem" label="Memory" />
-      <q-tab name="usb" label="USB" />
-      <q-tab name="bios" label="Bios" />
-      <q-tab name="disk" label="Disks" />
-      <q-tab name="comp_sys" label="Computer System" />
-      <q-tab name="base_board" label="Motherboard" />
-      <q-tab name="comp_sys_prod" label="Computer System Product" />
-      <q-tab name="network_config" label="Network Config" />
-      <q-tab name="graphics" label="Graphics" />
-      <q-tab name="desktop_monitor" label="Monitors" />
-      <q-tab name="network_adapter" label="Network Adapters" />
+      <q-tab name="os" :label="$t('Operating System')" />
+      <q-tab name="cpu" :label="$t('CPU')" />
+      <q-tab name="mem" :label="$t('Memory')" />
+      <q-tab name="usb" :label="$t('USB')" />
+      <q-tab name="bios" :label="$t('Bios')" />
+      <q-tab name="disk" :label="$t('Disks')" />
+      <q-tab name="comp_sys" :label="$t('Computer System')" />
+      <q-tab name="base_board" :label="$t('Motherboard')" />
+      <q-tab name="comp_sys_prod" :label="$t('Computer System Product')" />
+      <q-tab name="network_config" :label="$t('Network Config')" />
+      <q-tab name="graphics" :label="$t('Graphics')" />
+      <q-tab name="desktop_monitor" :label="$t('Monitors')" />
+      <q-tab name="network_adapter" :label="$t('Network Adapters')" />
     </q-tabs>
 
     <q-separator />

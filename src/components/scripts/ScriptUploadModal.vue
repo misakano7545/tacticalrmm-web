@@ -5,13 +5,13 @@
         Add Script
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form id="scriptUploadForm" @submit="submitForm">
         <q-card-section>
           <q-input
-            label="Name"
+            :label="$t('Name')"
             outlined
             dense
             v-model="script.name"
@@ -21,7 +21,7 @@
 
         <q-card-section>
           <q-input
-            label="Description"
+            :label="$t('Description')"
             outlined
             dense
             v-model="script.description"
@@ -32,8 +32,8 @@
           <tactical-dropdown
             v-model="script.category"
             :options="categories"
-            label="Category"
-            hint="Press Enter or Tab when adding a new value"
+            :label="$t('Category')"
+            :hint="$t('Press Enter or Tab when adding a new value')"
             outlined
             filterable
             clearable
@@ -42,7 +42,7 @@
         </q-card-section>
 
         <q-card-section>
-          <q-file label="Script Upload" v-model="file" filled dense counter>
+          <q-file :label="$t('Script Upload')" v-model="file" filled dense counter>
             <template v-slot:prepend>
               <q-icon name="attach_file" />
             </template>
@@ -53,7 +53,7 @@
           <tactical-dropdown
             v-model="script.shell"
             :options="shellOptions"
-            label="Type"
+            :label="$t('Type')"
             outlined
             mapOptions
           />
@@ -63,7 +63,7 @@
           <tactical-dropdown
             v-model="script.supported_platforms"
             :options="agentPlatformOptions"
-            label="Supported Platforms (All supported if blank)"
+            :label="$t('Supported Platforms (All supported if blank)')"
             clearable
             mapOptions
             filled
@@ -74,7 +74,7 @@
         <q-card-section>
           <tactical-dropdown
             v-model="script.args"
-            label="Script Arguments"
+            :label="$t('Script Arguments')"
             placeholder="(press Enter after typing each argument)"
             filled
             use-input
@@ -88,7 +88,7 @@
         <q-card-section>
           <tactical-dropdown
             v-model="script.env_vars"
-            label="Environment Variables"
+            :label="$t('Environment Variables')"
             placeholder="(press Enter after typing each key=value pair)"
             filled
             use-input
@@ -101,7 +101,7 @@
 
         <q-card-section>
           <q-input
-            label="Default Timeout"
+            :label="$t('Default Timeout')"
             type="number"
             outlined
             dense
@@ -112,12 +112,12 @@
 
         <q-card-actions>
           <q-space />
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
-            label="Add"
+            :label="$t('Add')"
             color="primary"
             type="submit"
           />

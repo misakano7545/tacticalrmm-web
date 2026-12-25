@@ -6,19 +6,19 @@ For details, see: https://license.tacticalrmm.com/ee
 
 <template>
   <div class="q-px-sm">
-    <div class="text-h5">Report Template</div>
+    <div class="text-h5">{{ $t("Report Template") }}</div>
 
     <div class="q-px-sm">
-      <div class="text-body1">Report Templates</div>
+      <div class="text-body1">{{ $t("Report Templates") }}</div>
     </div>
 
-    <div class="text-h5">Base Template</div>
+    <div class="text-h5">{{ $t("Base Template") }}</div>
 
     <div class="q-px-sm">
-      <div class="text-body1">Test</div>
+      <div class="text-body1">{{ $t("Test") }}</div>
     </div>
 
-    <div class="text-h5">Data Query</div>
+    <div class="text-h5">{{ $t("Data Query") }}</div>
 
     <div class="q-px-sm">
       <div class="text-body1">
@@ -27,7 +27,7 @@ For details, see: https://license.tacticalrmm.com/ee
         The only difference is these querysets are restricted to only retrieve
         data versus modifying data.
       </div>
-      <div class="text-h6">Syntax</div>
+      <div class="text-h6">{{ $t("Syntax") }}</div>
       <div class="q-px-sm">
         <div class="text-body1">
           When you create Data Queries in the Data Query Editor you use JSON.
@@ -38,7 +38,7 @@ For details, see: https://license.tacticalrmm.com/ee
 
       <div class="text-body1"></div>
 
-      <div class="text-h6">Structure</div>
+      <div class="text-h6">{{ $t("Structure") }}</div>
       <div class="q-px-sm">
         <div class="text-body1">
           Ctrl+Space in the query editor to auto-complete values

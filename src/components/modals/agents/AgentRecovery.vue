@@ -5,18 +5,18 @@
         {{ agent.hostname }} Agent recovery
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="sendRecovery">
         <q-card-section>
           <div class="q-gutter-sm">
-            <q-radio dense v-model="state.mode" val="mesh" label="Mesh Agent" />
+            <q-radio dense v-model="state.mode" val="mesh" :label="$t('Mesh Agent')" />
             <q-radio
               dense
               v-model="state.mode"
               val="tacagent"
-              label="Tactical Agent"
+              :label="$t('Tactical Agent')"
             />
           </div>
         </q-card-section>
@@ -27,13 +27,13 @@
           Fix issues with the Tactical RMM Agent service.
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat push label="Cancel" v-close-popup />
+          <q-btn dense flat push :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
             push
-            label="Recover"
+            :label="$t('Recover')"
             color="primary"
             type="submit"
           />

@@ -21,7 +21,7 @@
         }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -29,7 +29,7 @@
         <!-- name -->
         <q-card-section>
           <q-input
-            label="Name"
+            :label="$t('Name')"
             outlined
             dense
             v-model="localAction.name"
@@ -40,7 +40,7 @@
         <!-- description -->
         <q-card-section>
           <q-input
-            label="Description"
+            :label="$t('Description')"
             outlined
             dense
             type="textarea"
@@ -52,7 +52,7 @@
         <!-- pattern -->
         <q-card-section>
           <q-input
-            label="URL Pattern"
+            :label="$t('URL Pattern')"
             outlined
             dense
             v-model="localAction.pattern"
@@ -63,7 +63,7 @@
         <q-card-section v-if="type === 'rest'">
           <q-select
             v-model="localAction.rest_method"
-            label="Method"
+            :label="$t('Method')"
             :options="URLActionMethods"
             outlined
             dense
@@ -77,11 +77,11 @@
             <q-tabs v-model="tab" dense shrink>
               <q-tab
                 name="body"
-                label="Request Body"
+                :label="$t('Request Body')"
                 :ripple="false"
                 :disable="disableBodyTab"
               />
-              <q-tab name="headers" label="Request Headers" :ripple="false" />
+              <q-tab name="headers" :label="$t('Request Headers')" :ripple="false" />
             </q-tabs>
           </q-toolbar>
           <div ref="editorDiv" :style="{ height: '30vh' }"></div>
@@ -92,12 +92,12 @@
         <q-btn
           v-if="type === 'rest'"
           flat
-          label="Test"
+          :label="$t('Test')"
           color="primary"
           @click="testWebHook"
         />
-        <q-btn flat label="Cancel" v-close-popup />
-        <q-btn flat label="Submit" color="primary" @click="submit" />
+        <q-btn flat :label="$t('Cancel')" v-close-popup />
+        <q-btn flat :label="$t('Submit')" color="primary" @click="submit" />
       </q-card-actions>
     </q-card>
   </q-dialog>

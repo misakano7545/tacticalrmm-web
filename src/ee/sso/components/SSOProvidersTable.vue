@@ -7,14 +7,14 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <div>
     <div class="row">
-      <div class="text-subtitle2">SSO Providers</div>
+      <div class="text-subtitle2">{{ $t("SSO Providers") }}</div>
       <q-space />
       <q-btn
         size="sm"
         color="grey-5"
         icon="fas fa-plus"
         text-color="black"
-        label="Add OIDC Provider"
+        :label="$t('Add OIDC Provider')"
         @click="addSSOProvider"
         :disable="!ssoSettings.sso_enabled"
       >
@@ -41,7 +41,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <template v-slot:top>
         <q-btn
           @click="openSSOSettings"
-          label="SSO Settings"
+          :label="$t('SSO Settings')"
           no-caps
           color="primary"
           size="md"
@@ -65,7 +65,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 <q-item-section side>
                   <q-icon name="edit" />
                 </q-item-section>
-                <q-item-section>Edit</q-item-section>
+                <q-item-section>{{ $t("Edit") }}</q-item-section>
               </q-item>
               <q-item
                 clickable
@@ -75,7 +75,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 <q-item-section side>
                   <q-icon name="delete" />
                 </q-item-section>
-                <q-item-section>Delete</q-item-section>
+                <q-item-section>{{ $t("Delete") }}</q-item-section>
               </q-item>
 
               <q-separator></q-separator>
@@ -89,7 +89,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 <q-item-section side>
                   <q-icon name="description" />
                 </q-item-section>
-                <q-item-section>Copy Callback URL</q-item-section>
+                <q-item-section>{{ $t("Copy Callback URL") }}</q-item-section>
               </q-item>
 
               <!-- javascript origin url (used by google oauth) -->
@@ -109,7 +109,7 @@ For details, see: https://license.tacticalrmm.com/ee
               <q-separator></q-separator>
 
               <q-item clickable v-close-popup>
-                <q-item-section>Close</q-item-section>
+                <q-item-section>{{ $t("Close") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
@@ -134,7 +134,7 @@ For details, see: https://license.tacticalrmm.com/ee
               name="content_copy"
               @click="getCallbackURL(props.row.callback_url)"
             >
-              <q-tooltip>Copy Callback URL to Clipboard</q-tooltip>
+              <q-tooltip>{{ $t("Copy Callback URL to Clipboard") }}</q-tooltip>
             </q-icon>
           </q-td>
         </q-tr>

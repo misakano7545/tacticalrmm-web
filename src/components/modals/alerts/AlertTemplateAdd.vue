@@ -5,7 +5,7 @@
         Edit Alert Template assigned to {{ type }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit.prevent="submit" ref="form">
@@ -26,11 +26,11 @@
           No Alert Templates have been setup. Go to Settings > Alerts Manager
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             v-if="options.length > 0"
             flat
-            label="Submit"
+            :label="$t('Submit')"
             color="primary"
             type="submit"
           />

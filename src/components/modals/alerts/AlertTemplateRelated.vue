@@ -5,7 +5,7 @@
         Assigned to {{ template.name }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
@@ -20,9 +20,9 @@
           narrow-indicator
           no-caps
         >
-          <q-tab name="policies" label="Policies" />
-          <q-tab name="clients" label="Clients" />
-          <q-tab name="sites" label="Sites" />
+          <q-tab name="policies" :label="$t('Policies')" />
+          <q-tab name="clients" :label="$t('Clients')" />
+          <q-tab name="sites" :label="$t('Sites')" />
         </q-tabs>
 
         <q-separator />

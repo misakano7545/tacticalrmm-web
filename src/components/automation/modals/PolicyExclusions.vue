@@ -5,7 +5,7 @@
         Policy Exclusions for {{ policy.name }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form ref="form" @submit.prevent="onSubmit">
@@ -13,7 +13,7 @@
           <tactical-dropdown
             v-model="localPolicy.excluded_clients"
             :options="clientOptions"
-            label="Excluded Clients"
+            :label="$t('Excluded Clients')"
             outlined
             multiple
             mapOptions
@@ -24,7 +24,7 @@
           <tactical-dropdown
             v-model="localPolicy.excluded_sites"
             :options="siteOptions"
-            label="Excluded Sites"
+            :label="$t('Excluded Sites')"
             outlined
             multiple
             mapOptions
@@ -35,7 +35,7 @@
           <tactical-dropdown
             v-model="localPolicy.excluded_agents"
             :options="agentOptions"
-            label="Excluded Agents"
+            :label="$t('Excluded Agents')"
             outlined
             multiple
             mapOptions
@@ -44,8 +44,8 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
-          <q-btn dense flat label="Save" color="primary" type="submit" />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
+          <q-btn dense flat :label="$t('Save')" color="primary" type="submit" />
         </q-card-actions>
       </q-form>
     </q-card>

@@ -1,14 +1,14 @@
 <template>
   <q-card style="min-width: 85vh">
     <q-card-section class="row items-center">
-      <div class="text-h6">Code Signing</div>
+      <div class="text-h6">{{ $t("Code Signing") }}</div>
       <q-space />
       <q-btn icon="close" flat round dense v-close-popup />
     </q-card-section>
     <q-card-section class="row">
       <q-btn
         :disable="!settings.token"
-        label="Code sign all agents"
+        :label="$t('Code sign all agents')"
         color="positive"
         class="full-width"
         @click="doCodeSign"
@@ -36,9 +36,9 @@
         />
       </q-card-section>
       <q-card-section class="row items-center">
-        <q-btn label="Save" color="primary" type="submit" />
+        <q-btn :label="$t('Save')" color="primary" type="submit" />
         <q-space />
-        <q-btn label="Delete" color="negative" @click="confirmDelete" />
+        <q-btn :label="$t('Delete')" color="negative" @click="confirmDelete" />
       </q-card-section>
     </q-form>
   </q-card>

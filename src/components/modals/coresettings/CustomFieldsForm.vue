@@ -5,14 +5,14 @@
         {{ title }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
         <!-- model select -->
         <q-card-section>
           <q-select
-            label="Target"
+            :label="$t('Target')"
             :options="modelOptions"
             map-options
             emit-value
@@ -26,7 +26,7 @@
         <!-- name -->
         <q-card-section>
           <q-input
-            label="Name"
+            :label="$t('Name')"
             outlined
             dense
             v-model="localField.name"
@@ -36,7 +36,7 @@
         <!-- type select -->
         <q-card-section>
           <q-select
-            label="Field Type"
+            :label="$t('Field Type')"
             :options="typeOptions"
             @update:model-value="clear"
             map-options
@@ -54,7 +54,7 @@
         >
           <q-select
             dense
-            label="Input Options (press Enter after typing each option)"
+            :label="$t('Input Options (press Enter after typing each option)')"
             filled
             v-model="localField.options"
             use-input
@@ -76,7 +76,7 @@
             v-if="localField.type === 'datetime'"
             type="datetime-local"
             dense
-            label="Default Value"
+            :label="$t('Default Value')"
             stack-label
             outlined
             v-model="localField.default_value_string"
@@ -87,7 +87,7 @@
           <!-- For Checkbox -->
           <q-toggle
             v-else-if="localField.type == 'checkbox'"
-            label="Default Value"
+            :label="$t('Default Value')"
             v-model="localField.default_value_bool"
             color="green"
           />
@@ -95,7 +95,7 @@
           <!-- Dropdown Single -->
           <q-select
             v-else-if="localField.type === 'single'"
-            label="Default Value"
+            :label="$t('Default Value')"
             :options="localField.options"
             outlined
             dense
@@ -107,7 +107,7 @@
           <!-- Dropdown Multiple -->
           <q-select
             v-else-if="localField.type === 'multiple'"
-            label="Default Value(s)"
+            :label="$t('Default Value(s)')"
             :options="localField.options"
             outlined
             dense
@@ -120,7 +120,7 @@
           <!-- For everything else -->
           <q-input
             v-else
-            label="Default Value"
+            :label="$t('Default Value')"
             :type="localField.type === 'text' ? 'text' : 'number'"
             outlined
             dense
@@ -133,24 +133,24 @@
         <q-card-section>
           <q-toggle
             v-if="localField.type !== 'checkbox'"
-            label="Required"
+            :label="$t('Required')"
             v-model="localField.required"
             color="green"
           />
           <q-toggle
-            label="Hide in Dashboard"
+            :label="$t('Hide in Dashboard')"
             v-model="localField.hide_in_ui"
             color="green"
           />
           <q-toggle
-            label="Hide in Summary Tab"
+            :label="$t('Hide in Summary Tab')"
             v-model="localField.hide_in_summary"
             color="green"
           />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" v-close-popup />
-          <q-btn flat label="Submit" color="primary" type="submit" />
+          <q-btn flat :label="$t('Cancel')" v-close-popup />
+          <q-btn flat :label="$t('Submit')" color="primary" type="submit" />
         </q-card-actions>
       </q-form>
     </q-card>

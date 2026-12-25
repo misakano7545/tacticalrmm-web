@@ -4,7 +4,7 @@
       Update Agents
       <q-space />
       <q-btn dense flat icon="close" v-close-popup>
-        <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+        <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
     </q-bar>
 
@@ -43,7 +43,7 @@
         outlined
         clearable
         debounce="100"
-        placeholder="Search"
+        :placeholder="$t('Search')"
         class="q-my-sm"
       >
         <template v-slot:prepend>
@@ -53,13 +53,13 @@
 
       <q-checkbox
         v-model="selectAll"
-        label="Select All"
+        :label="$t('Select All')"
         @update:model-value="selectAllAction"
       />
 
       <q-btn
         v-show="group.length !== 0"
-        label="Update"
+        :label="$t('Update')"
         color="primary"
         @click="update"
         class="q-ml-xl"

@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         Import Report Template
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
@@ -19,28 +19,28 @@ For details, see: https://license.tacticalrmm.com/ee
           v-model="file"
           dense
           filled
-          label="Import File"
+          :label="$t('Import File')"
           style="width: 400px"
           accept=".json"
-          hint="Only accepts exported report template json files"
+          :hint="$t('Only accepts exported report template json files')"
         />
       </q-card-section>
 
       <q-card-section>
         <q-checkbox
           v-model="overwriteOnNameConflict"
-          label="Overwrite if name exists"
+          :label="$t('Overwrite if name exists')"
         />
       </q-card-section>
 
       <q-card-actions>
         <q-space />
-        <q-btn v-close-popup dense flat label="Cancel" />
+        <q-btn v-close-popup dense flat :label="$t('Cancel')" />
         <q-btn
           :loading="isLoading"
           dense
           flat
-          label="Import"
+          :label="$t('Import')"
           color="primary"
           @click="submit"
         />

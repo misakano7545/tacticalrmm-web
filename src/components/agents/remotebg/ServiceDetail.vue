@@ -5,7 +5,7 @@
         Service Details - {{ service.display_name }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -61,10 +61,10 @@
         <br />
         <div class="row">
           <q-btn-group color="primary" push>
-            <q-btn label="Start" @click="sendServiceAction(service, 'start')" />
-            <q-btn label="Stop" @click="sendServiceAction(service, 'stop')" />
+            <q-btn :label="$t('Start')" @click="sendServiceAction(service, 'start')" />
+            <q-btn :label="$t('Stop')" @click="sendServiceAction(service, 'stop')" />
             <q-btn
-              label="Restart"
+              :label="$t('Restart')"
               @click="sendServiceAction(service, 'restart')"
             />
           </q-btn-group>
@@ -72,13 +72,13 @@
       </q-card-section>
       <q-separator />
       <q-card-actions align="right">
-        <q-btn flat dense label="Cancel" v-close-popup />
+        <q-btn flat dense :label="$t('Cancel')" v-close-popup />
         <q-btn
           :loading="loading"
           :disable="!startupTypeEdited"
           dense
           flat
-          label="Save"
+          :label="$t('Save')"
           color="primary"
           @click="editServiceStartup"
         />

@@ -25,7 +25,7 @@
           push
           @click="stopPoll"
           icon="stop"
-          label="Stop Live Refresh"
+          :label="$t('Stop Live Refresh')"
         />
         <q-btn
           v-else
@@ -34,7 +34,7 @@
           push
           @click="startPoll"
           icon="play_arrow"
-          label="Resume Live Refresh"
+          :label="$t('Resume Live Refresh')"
         />
 
         <div class="flex flex-center q-ml-md">
@@ -90,7 +90,7 @@
 
         <q-space />
 
-        <q-input v-model="filter" outlined label="Search" dense clearable>
+        <q-input v-model="filter" outlined :label="$t('Search')" dense clearable>
           <template v-slot:prepend>
             <q-icon name="search" />
           </template>
@@ -108,11 +108,11 @@
               <q-item-section side>
                 <q-icon name="fas fa-trash-alt" size="xs" />
               </q-item-section>
-              <q-item-section>End Process</q-item-section>
+              <q-item-section>{{ $t("End Process") }}</q-item-section>
             </q-item>
             <q-separator />
             <q-item clickable>
-              <q-item-section>Close</q-item-section>
+              <q-item-section>{{ $t("Close") }}</q-item-section>
             </q-item>
           </q-list>
         </q-menu>

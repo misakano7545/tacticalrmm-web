@@ -25,7 +25,7 @@
               <q-item-section side>
                 <q-icon name="edit" />
               </q-item-section>
-              <q-item-section>Edit</q-item-section>
+              <q-item-section>{{ $t("Edit") }}</q-item-section>
             </q-item>
             <q-item
               clickable
@@ -35,13 +35,13 @@
               <q-item-section side>
                 <q-icon name="delete" />
               </q-item-section>
-              <q-item-section>Delete</q-item-section>
+              <q-item-section>{{ $t("Delete") }}</q-item-section>
             </q-item>
 
             <q-separator></q-separator>
 
             <q-item clickable v-close-popup>
-              <q-item-section>Close</q-item-section>
+              <q-item-section>{{ $t("Close") }}</q-item-section>
             </q-item>
           </q-list>
         </q-menu>

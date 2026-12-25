@@ -9,7 +9,7 @@
       <q-form ref="form" @submit="onSubmit">
         <q-card-section class="row">
           <q-input
-            label="Role Name"
+            :label="$t('Role Name')"
             class="col-6"
             dense
             outlined
@@ -19,248 +19,248 @@
         </q-card-section>
         <q-card-section class="scroll" style="height: 70vh">
           <!-- Permissions -->
-          <div class="text-subtitle2">Super User</div>
+          <div class="text-subtitle2">{{ $t("Super User") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
-              <q-checkbox v-model="localRole.is_superuser" label="Super User" />
+              <q-checkbox v-model="localRole.is_superuser" :label="$t('Super User')" />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Reporting</div>
+          <div class="text-subtitle2">{{ $t("Reporting") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_view_reports"
-                label="Reporting Viewer"
+                :label="$t('Reporting Viewer')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_reports"
-                label="Reporting Manager"
+                :label="$t('Reporting Manager')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Accounts</div>
+          <div class="text-subtitle2">{{ $t("Accounts") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_accounts"
-                label="List User Accounts"
+                :label="$t('List User Accounts')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_accounts"
-                label="Manage User Accounts"
+                :label="$t('Manage User Accounts')"
               />
               <q-checkbox
                 v-model="localRole.can_list_roles"
-                label="List Roles"
+                :label="$t('List Roles')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_roles"
-                label="Manage Roles"
+                :label="$t('Manage Roles')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Agents</div>
+          <div class="text-subtitle2">{{ $t("Agents") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_agents"
-                label="List Agents"
+                :label="$t('List Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_list_agent_history"
-                label="List Agent History"
+                :label="$t('List Agent History')"
               />
               <q-checkbox
                 v-model="localRole.can_use_mesh"
-                label="Use MeshCentral"
+                :label="$t('Use MeshCentral')"
               />
               <q-checkbox
                 v-model="localRole.can_uninstall_agents"
-                label="Uninstall Agents"
+                :label="$t('Uninstall Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_update_agents"
-                label="Update Agents"
+                :label="$t('Update Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_edit_agent"
-                label="Edit Agents"
+                :label="$t('Edit Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_procs"
-                label="Manage Processes"
+                :label="$t('Manage Processes')"
               />
               <q-checkbox
                 v-model="localRole.can_view_eventlogs"
-                label="View Event Logs"
+                :label="$t('View Event Logs')"
               />
               <q-checkbox
                 v-model="localRole.can_send_cmd"
-                label="Send Command"
+                :label="$t('Send Command')"
               />
               <q-checkbox
                 v-model="localRole.can_use_terminal"
-                label="Use Terminal"
+                :label="$t('Use Terminal')"
               />
               <q-checkbox
                 v-model="localRole.can_reboot_agents"
-                label="Shutdown / Reboot Agents"
+                :label="$t('Shutdown / Reboot Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_send_wol"
-                label="Wake-Up (WoL) Agents"
+                :label="$t('Wake-Up (WoL) Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_install_agents"
-                label="Install Agents"
+                :label="$t('Install Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_run_scripts"
-                label="Run Script"
+                :label="$t('Run Script')"
               />
               <q-checkbox
                 v-model="localRole.can_run_bulk"
-                label="Bulk Actions"
+                :label="$t('Bulk Actions')"
               />
               <q-checkbox
                 v-model="localRole.can_recover_agents"
-                label="Recover Agents"
+                :label="$t('Recover Agents')"
               />
               <q-checkbox
                 v-model="localRole.can_use_registry"
-                label="Use Registry"
+                :label="$t('Use Registry')"
               />
               <q-checkbox
                 v-model="localRole.can_use_file_browser"
-                label="Use File Browser"
+                :label="$t('Use File Browser')"
               />
             </div>
           </q-card-section>
-          <div class="text-subtitle2">Core</div>
+          <div class="text-subtitle2">{{ $t("Core") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_notes"
-                label="List Notes"
+                :label="$t('List Notes')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_notes"
-                label="Manage Notes"
+                :label="$t('Manage Notes')"
               />
               <q-checkbox
                 v-model="localRole.can_view_core_settings"
-                label="View Global Settings"
+                :label="$t('View Global Settings')"
               />
               <q-checkbox
                 v-model="localRole.can_edit_core_settings"
-                label="Edit Global Settings"
+                :label="$t('Edit Global Settings')"
               />
               <q-checkbox
                 v-model="localRole.can_view_global_keystore"
-                label="View Global Key Store"
+                :label="$t('View Global Key Store')"
               />
               <q-checkbox
                 v-model="localRole.can_edit_global_keystore"
-                label="Edit Global Key Store"
+                :label="$t('Edit Global Key Store')"
               />
               <q-checkbox
                 v-model="localRole.can_do_server_maint"
-                label="Do Server Maintenance"
+                :label="$t('Do Server Maintenance')"
               />
               <q-checkbox
                 v-model="localRole.can_code_sign"
-                label="Manage Code Signing"
+                :label="$t('Manage Code Signing')"
               />
               <q-checkbox
                 v-model="localRole.can_list_api_keys"
-                label="List API Keys"
+                :label="$t('List API Keys')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_api_keys"
-                label="Manage API Keys"
+                :label="$t('Manage API Keys')"
               />
               <q-checkbox
                 v-model="localRole.can_run_urlactions"
-                label="Run URL Actions"
+                :label="$t('Run URL Actions')"
               />
               <q-checkbox
                 v-model="localRole.can_view_customfields"
-                label="View Custom Fields"
+                :label="$t('View Custom Fields')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_customfields"
-                label="Edit Custom Fields"
+                :label="$t('Edit Custom Fields')"
               />
               <q-checkbox
                 v-model="localRole.can_view_schedules"
-                label="List Schedules"
+                :label="$t('List Schedules')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_schedules"
-                label="Manage Schedules"
+                :label="$t('Manage Schedules')"
               />
               <q-checkbox
                 v-if="!hosted"
                 v-model="localRole.can_use_webterm"
-                label="Use TRMM Server Web Terminal"
+                :label="$t('Use TRMM Server Web Terminal')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Checks</div>
+          <div class="text-subtitle2">{{ $t("Checks") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_checks"
-                label="List Checks"
+                :label="$t('List Checks')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_checks"
-                label="Manage Checks"
+                :label="$t('Manage Checks')"
               />
               <q-checkbox
                 v-model="localRole.can_run_checks"
-                label="Run Checks"
+                :label="$t('Run Checks')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Clients</div>
+          <div class="text-subtitle2">{{ $t("Clients") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_clients"
-                label="List Clients"
+                :label="$t('List Clients')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_clients"
-                label="Manage Clients"
+                :label="$t('Manage Clients')"
               />
               <q-checkbox
                 v-model="localRole.can_list_sites"
-                label="List Sites"
+                :label="$t('List Sites')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_sites"
-                label="Manage Sites"
+                :label="$t('Manage Sites')"
               />
               <q-checkbox
                 v-model="localRole.can_list_deployments"
-                label="List Deployments"
+                :label="$t('List Deployments')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_deployments"
-                label="Manage Deployments"
+                :label="$t('Manage Deployments')"
               />
             </div>
           </q-card-section>
@@ -268,10 +268,10 @@
           <q-card-section class="row">
             <tactical-dropdown
               class="col-6"
-              label="Allowed Clients"
+              :label="$t('Allowed Clients')"
               :options="clientOptions"
               v-model="localRole.can_view_clients"
-              hint="Empty means all clients are allowed"
+              :hint="$t('Empty means all clients are allowed')"
               outlined
               mapOptions
               multiple
@@ -281,10 +281,10 @@
           <q-card-section class="row">
             <tactical-dropdown
               class="col-6"
-              label="Allowed Sites"
+              :label="$t('Allowed Sites')"
               :options="siteOptions"
               v-model="localRole.can_view_sites"
-              hint="Empty means all sites are allowed"
+              :hint="$t('Empty means all sites are allowed')"
               outlined
               mapOptions
               multiple
@@ -292,150 +292,150 @@
             />
           </q-card-section>
 
-          <div class="text-subtitle2">Automation Policies</div>
+          <div class="text-subtitle2">{{ $t("Automation Policies") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_automation_policies"
-                label="List Automation Policies"
+                :label="$t('List Automation Policies')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_automation_policies"
-                label="Manage Automation Policies"
+                :label="$t('Manage Automation Policies')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Tasks</div>
+          <div class="text-subtitle2">{{ $t("Tasks") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_autotasks"
-                label="List Tasks"
+                :label="$t('List Tasks')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_autotasks"
-                label="Manage Tasks"
+                :label="$t('Manage Tasks')"
               />
               <q-checkbox
                 v-model="localRole.can_run_autotasks"
-                label="Run Tasks"
+                :label="$t('Run Tasks')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Logs</div>
+          <div class="text-subtitle2">{{ $t("Logs") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_view_auditlogs"
-                label="View Audit Logs"
+                :label="$t('View Audit Logs')"
               />
               <q-checkbox
                 v-model="localRole.can_view_debuglogs"
-                label="View Debug Logs"
+                :label="$t('View Debug Logs')"
               />
               <q-checkbox
                 v-model="localRole.can_list_pendingactions"
-                label="List Pending Actions"
+                :label="$t('List Pending Actions')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_pendingactions"
-                label="Manage Pending Actions"
+                :label="$t('Manage Pending Actions')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Scripts</div>
+          <div class="text-subtitle2">{{ $t("Scripts") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_scripts"
-                label="List Scripts"
+                :label="$t('List Scripts')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_scripts"
-                label="Manage Scripts"
+                :label="$t('Manage Scripts')"
               />
               <q-checkbox
                 v-if="!hosted"
                 v-model="localRole.can_run_server_scripts"
-                label="Run Scripts on TRMM Server"
+                :label="$t('Run Scripts on TRMM Server')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Alerts</div>
+          <div class="text-subtitle2">{{ $t("Alerts") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_alerts"
-                label="List Alerts"
+                :label="$t('List Alerts')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_alerts"
-                label="Manage Alerts"
+                :label="$t('Manage Alerts')"
               />
               <q-checkbox
                 v-model="localRole.can_list_alerttemplates"
-                label="List Alert Templates"
+                :label="$t('List Alert Templates')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_alerttemplates"
-                label="Manage Alert Templates"
+                :label="$t('Manage Alert Templates')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Windows Services</div>
+          <div class="text-subtitle2">{{ $t("Windows Services") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_manage_winsvcs"
-                label="Manage Windows Services"
+                :label="$t('Manage Windows Services')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Software</div>
+          <div class="text-subtitle2">{{ $t("Software") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_list_software"
-                label="List Software"
+                :label="$t('List Software')"
               />
               <q-checkbox
                 v-model="localRole.can_manage_software"
-                label="Manage Software"
+                :label="$t('Manage Software')"
               />
             </div>
           </q-card-section>
 
-          <div class="text-subtitle2">Windows Updates</div>
+          <div class="text-subtitle2">{{ $t("Windows Updates") }}</div>
           <q-separator />
           <q-card-section class="row">
             <div class="q-gutter-sm">
               <q-checkbox
                 v-model="localRole.can_manage_winupdates"
-                label="Manage Windows Updates"
+                :label="$t('Manage Windows Updates')"
               />
             </div>
           </q-card-section>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

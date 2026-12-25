@@ -14,7 +14,7 @@
         {{ title.slice(0, 27) }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
@@ -53,7 +53,7 @@
                   :color="dash_positive_color"
                   name="check_circle"
                 >
-                  <q-tooltip>Passing</q-tooltip>
+                  <q-tooltip>{{ $t("Passing") }}</q-tooltip>
                 </q-icon>
               </q-td>
               <q-td v-else-if="props.row.status === 'failing'">
@@ -63,7 +63,7 @@
                   :color="dash_info_color"
                   name="info"
                 >
-                  <q-tooltip>Informational</q-tooltip>
+                  <q-tooltip>{{ $t("Informational") }}</q-tooltip>
                 </q-icon>
                 <q-icon
                   v-else-if="props.row.alert_severity === 'warning'"
@@ -71,7 +71,7 @@
                   :color="dash_warning_color"
                   name="warning"
                 >
-                  <q-tooltip>Warning</q-tooltip>
+                  <q-tooltip>{{ $t("Warning") }}</q-tooltip>
                 </q-icon>
                 <q-icon
                   v-else
@@ -79,7 +79,7 @@
                   :color="dash_negative_color"
                   name="error"
                 >
-                  <q-tooltip>Error</q-tooltip>
+                  <q-tooltip>{{ $t("Error") }}</q-tooltip>
                 </q-icon>
               </q-td>
               <q-td v-else></q-td>

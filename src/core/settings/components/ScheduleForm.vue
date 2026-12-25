@@ -14,7 +14,7 @@
             v-model="localSchedule.name"
             class="q-pa-sm"
             dense
-            label="Name"
+            :label="$t('Name')"
             filled
             :rules="[(val) => !!val || '*Required']"
           />
@@ -24,7 +24,7 @@
           <q-option-group
             v-model="localSchedule.schedule_type"
             class="q-pa-sm"
-            label="Task run type"
+            :label="$t('Task run type')"
             :options="taskTypeOptions"
             dense
             inline
@@ -86,7 +86,7 @@
             options-dense
             v-model="localSchedule.monthly_months_of_year"
             :options="monthOptions"
-            label="Run on Months"
+            :label="$t('Run on Months')"
             multiple
             emit-value
             map-options
@@ -94,7 +94,7 @@
             <template v-slot:before-options>
               <q-item>
                 <q-item-section>
-                  <q-item-label>All months</q-item-label>
+                  <q-item-label>{{ $t("All months") }}</q-item-label>
                 </q-item-section>
                 <q-item-section side>
                   <q-checkbox
@@ -137,7 +137,7 @@
             options-dense
             v-model="localSchedule.monthly_days_of_month"
             :options="dayOfMonthOptions"
-            label="Run on Days"
+            :label="$t('Run on Days')"
             multiple
             emit-value
             map-options
@@ -145,7 +145,7 @@
             <template v-slot:before-options>
               <q-item>
                 <q-item-section>
-                  <q-item-label>All days</q-item-label>
+                  <q-item-label>{{ $t("All days") }}</q-item-label>
                 </q-item-section>
                 <q-item-section side>
                   <q-checkbox
@@ -190,7 +190,7 @@
             options-dense
             v-model="localSchedule.monthly_weeks_of_month"
             :options="weekOptions"
-            label="Run on weeks"
+            :label="$t('Run on weeks')"
             multiple
             emit-value
             map-options
@@ -223,7 +223,7 @@
             options-dense
             v-model="localSchedule.run_time_weekdays"
             :options="dayOfWeekOptions"
-            label="Run on days"
+            :label="$t('Run on days')"
             multiple
             emit-value
             map-options
@@ -231,7 +231,7 @@
             <template v-slot:before-options>
               <q-item>
                 <q-item-section>
-                  <q-item-label>All days</q-item-label>
+                  <q-item-label>{{ $t("All days") }}</q-item-label>
                 </q-item-section>
                 <q-item-section side>
                   <q-checkbox
@@ -266,12 +266,12 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="isLoading"
             dense
             flat
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

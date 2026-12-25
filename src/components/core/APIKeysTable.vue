@@ -1,14 +1,14 @@
 <template>
   <div>
     <div class="row">
-      <div class="text-subtitle2">API Keys</div>
+      <div class="text-subtitle2">{{ $t("API Keys") }}</div>
       <q-space />
       <q-btn
         size="sm"
         color="grey-5"
         icon="fas fa-plus"
         text-color="black"
-        label="Add key"
+        :label="$t('Add key')"
         @click="addAPIKey"
       />
     </div>
@@ -44,19 +44,19 @@
                 <q-item-section side>
                   <q-icon name="edit" />
                 </q-item-section>
-                <q-item-section>Edit</q-item-section>
+                <q-item-section>{{ $t("Edit") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="deleteAPIKey(props.row)">
                 <q-item-section side>
                   <q-icon name="delete" />
                 </q-item-section>
-                <q-item-section>Delete</q-item-section>
+                <q-item-section>{{ $t("Delete") }}</q-item-section>
               </q-item>
 
               <q-separator></q-separator>
 
               <q-item clickable v-close-popup>
-                <q-item-section>Close</q-item-section>
+                <q-item-section>{{ $t("Close") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
@@ -81,7 +81,7 @@
               name="content_copy"
               @click="copyKeyToClipboard(props.row.key)"
             >
-              <q-tooltip>Copy API Key to clipboard</q-tooltip>
+              <q-tooltip>{{ $t("Copy API Key to clipboard") }}</q-tooltip>
             </q-icon>
           </q-td>
         </q-tr>

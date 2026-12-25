@@ -18,7 +18,7 @@ For details, see: https://license.tacticalrmm.com/ee
         />Report History
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -49,7 +49,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-input
             v-model="search"
             style="width: 300px"
-            label="Search"
+            :label="$t('Search')"
             dense
             outlined
             clearable
@@ -78,7 +78,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   <q-item-section side>
                     <q-icon name="mdi-file-pdf-box" />
                   </q-item-section>
-                  <q-item-section>Open PDF Report</q-item-section>
+                  <q-item-section>{{ $t("Open PDF Report") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -131,7 +131,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   <q-item-section side>
                     <q-icon name="mdi-download" />
                   </q-item-section>
-                  <q-item-section>Download PDF Report</q-item-section>
+                  <q-item-section>{{ $t("Download PDF Report") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -172,12 +172,12 @@ For details, see: https://license.tacticalrmm.com/ee
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
                 <q-item v-close-popup clickable>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

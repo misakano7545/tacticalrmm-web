@@ -6,7 +6,7 @@
         <q-card>
           <q-card-actions align="center">
             <q-btn
-              label="Getting Started"
+              :label="$t('Getting Started')"
               color="info"
               class="full-width"
               href="https://docs.tacticalrmm.com/guide_gettingstarted/"
@@ -14,7 +14,7 @@
             />
           </q-card-actions>
           <q-card-section class="row items-center">
-            <div class="text-h5 text-weight-bold">Initial Setup</div>
+            <div class="text-h5 text-weight-bold">{{ $t("Initial Setup") }}</div>
           </q-card-section>
           <q-form @submit.prevent="finish">
             <q-card-section>
@@ -76,7 +76,7 @@
 
             <q-card-actions align="center">
               <q-btn
-                label="Finish"
+                :label="$t('Finish')"
                 color="primary"
                 class="full-width"
                 type="submit"

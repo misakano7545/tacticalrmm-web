@@ -5,28 +5,28 @@
         Schedule reboot on {{ agent.hostname }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
         <q-input
           type="datetime-local"
           dense
-          label="Reboot time"
+          :label="$t('Reboot time')"
           stack-label
           filled
           v-model="state.datetime"
-          hint="Uses the agent's local time zone"
+          :hint="$t('Uses the agent\'s local time zone')"
         />
       </q-card-section>
       <q-card-actions align="right">
-        <q-btn dense flat push label="Cancel" v-close-popup />
+        <q-btn dense flat push :label="$t('Cancel')" v-close-popup />
         <q-btn
           :loading="loading"
           dense
           flat
           push
-          label="Schedule Reboot"
+          :label="$t('Schedule Reboot')"
           color="primary"
           @click="scheduleReboot"
         />

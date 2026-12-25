@@ -4,10 +4,10 @@
       <q-splitter v-model="splitterModel">
         <template v-slot:before>
           <q-tabs dense v-model="tab" vertical class="text-primary">
-            <q-tab name="general" label="General" />
-            <q-tab name="customfields" label="Custom Fields" />
-            <q-tab name="patch" label="Patches" />
-            <q-tab name="policies" label="Automation Policies" />
+            <q-tab name="general" :label="$t('General')" />
+            <q-tab name="customfields" :label="$t('Custom Fields')" />
+            <q-tab name="patch" :label="$t('Patches')" />
+            <q-tab name="policies" :label="$t('Automation Policies')" />
           </q-tabs>
         </template>
         <template v-slot:after>
@@ -74,7 +74,7 @@
                     />
                   </q-card-section>
                   <q-card-section class="row items-start content-between">
-                    <div class="col-4">Default Terminal</div>
+                    <div class="col-4">{{ $t("Default Terminal") }}</div>
                     <div class="col-8">
                       <q-option-group
                         v-if="agent && agent.plat"
@@ -91,7 +91,7 @@
                         class="q-mt-md"
                         dense
                         outlined
-                        placeholder="Enter custom shell path"
+                        :placeholder="$t('Enter custom shell path')"
                         bottom-slots
                       >
                         <template v-slot:hint>
@@ -108,7 +108,7 @@
                       dense
                       type="number"
                       filled
-                      label="Seconds"
+                      :label="$t('Seconds')"
                       v-model.number="agent.check_interval"
                       class="col-2"
                       :rules="[
@@ -127,14 +127,14 @@
                         :color="dash_warning_color"
                       />
                       Mark an agent as
-                      <span class="text-weight-bold">offline</span> if it has
+                      <span class="text-weight-bold">{{ $t("offline") }}</span> if it has
                       not checked in after:
                     </div>
                     <q-input
                       dense
                       type="number"
                       filled
-                      label="Minutes"
+                      :label="$t('Minutes')"
                       v-model.number="agent.offline_time"
                       class="col-2"
                       :rules="[
@@ -153,14 +153,14 @@
                         :color="dash_negative_color"
                       />
                       Mark an agent as
-                      <span class="text-weight-bold">overdue</span> if it has
+                      <span class="text-weight-bold">{{ $t("overdue") }}</span> if it has
                       not checked in after:
                     </div>
                     <q-input
                       dense
                       type="number"
                       filled
-                      label="Minutes"
+                      :label="$t('Minutes')"
                       v-model.number="agent.overdue_time"
                       class="col-2"
                       :rules="[
@@ -173,15 +173,15 @@
                   <q-card-section class="row">
                     <q-checkbox
                       v-model="agent.overdue_email_alert"
-                      label="Get overdue email alerts"
+                      :label="$t('Get overdue email alerts')"
                     />
                     <q-checkbox
                       v-model="agent.overdue_text_alert"
-                      label="Get overdue sms alerts"
+                      :label="$t('Get overdue sms alerts')"
                     />
                     <q-checkbox
                       v-model="agent.overdue_dashboard_alert"
-                      label="Get overdue dashboard alerts"
+                      :label="$t('Get overdue dashboard alerts')"
                     />
                   </q-card-section>
                 </q-tab-panel>
@@ -207,7 +207,7 @@
 
                 <!-- automation policies -->
                 <q-tab-panel name="policies">
-                  <div class="text-subtitle2">Policies</div>
+                  <div class="text-subtitle2">{{ $t("Policies") }}</div>
                   <q-list separator padding dense>
                     <q-item
                       v-for="(policy, key) in agent.applied_policies"
@@ -229,7 +229,7 @@
                     </q-item>
                   </q-list>
 
-                  <div class="text-subtitle2">Alert Template</div>
+                  <div class="text-subtitle2">{{ $t("Alert Template") }}</div>
                   <q-list dense padding>
                     <q-item>
                       <q-item-section>
@@ -248,11 +248,11 @@
                       </q-item-section>
                     </q-item>
                   </q-list>
-                  <div class="text-subtitle2">Effective Patch Policy</div>
+                  <div class="text-subtitle2">{{ $t("Effective Patch Policy") }}</div>
                   <q-list separator padding dense>
                     <q-item>
                       <q-item-section>
-                        <q-item-label overline>Critical</q-item-label>
+                        <q-item-label overline>{{ $t("Critical") }}</q-item-label>
                         <q-item-label>{{
                           agent.effective_patch_policy.critical !== "inherit"
                             ? capitalize(agent.effective_patch_policy.critical)
@@ -262,7 +262,7 @@
                     </q-item>
                     <q-item>
                       <q-item-section>
-                        <q-item-label overline>Important</q-item-label>
+                        <q-item-label overline>{{ $t("Important") }}</q-item-label>
                         <q-item-label>{{
                           agent.effective_patch_policy.important !== "inherit"
                             ? capitalize(agent.effective_patch_policy.important)
@@ -272,7 +272,7 @@
                     </q-item>
                     <q-item>
                       <q-item-section>
-                        <q-item-label overline>Moderate</q-item-label>
+                        <q-item-label overline>{{ $t("Moderate") }}</q-item-label>
                         <q-item-label>{{
                           agent.effective_patch_policy.moderate !== "inherit"
                             ? capitalize(agent.effective_patch_policy.moderate)
@@ -282,7 +282,7 @@
                     </q-item>
                     <q-item>
                       <q-item-section>
-                        <q-item-label overline>Low</q-item-label>
+                        <q-item-label overline>{{ $t("Low") }}</q-item-label>
                         <q-item-label>{{
                           agent.effective_patch_policy.low !== "inherit"
                             ? capitalize(agent.effective_patch_policy.low)
@@ -292,7 +292,7 @@
                     </q-item>
                     <q-item>
                       <q-item-section>
-                        <q-item-label overline>Other</q-item-label>
+                        <q-item-label overline>{{ $t("Other") }}</q-item-label>
                         <q-item-label>{{
                           agent.effective_patch_policy.other !== "inherit"
                             ? capitalize(agent.effective_patch_policy.other)
@@ -302,7 +302,7 @@
                     </q-item>
                     <q-item>
                       <q-item-section>
-                        <q-item-label overline>Run Time Frequency</q-item-label>
+                        <q-item-label overline>{{ $t("Run Time Frequency") }}</q-item-label>
                         <q-item-label>{{
                           capitalize(
                             agent.effective_patch_policy.run_time_frequency,
@@ -340,7 +340,7 @@
                         </q-item-label>
                       </q-item-section>
                       <q-item-section v-else>
-                        <q-item-label>None</q-item-label>
+                        <q-item-label>{{ $t("None") }}</q-item-label>
                       </q-item-section>
                     </q-item>
                     <q-item>
@@ -393,7 +393,7 @@
               </q-tab-panels>
             </div>
             <q-card-section class="row items-center">
-              <q-btn label="Save" color="primary" type="submit" />
+              <q-btn :label="$t('Save')" color="primary" type="submit" />
             </q-card-section>
           </q-form>
         </template>

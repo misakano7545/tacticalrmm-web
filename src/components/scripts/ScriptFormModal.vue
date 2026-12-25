@@ -16,14 +16,14 @@
           size="xs"
           :disable="loading"
           dense
-          label="Generate Script"
+          :label="$t('Generate Script')"
           color="primary"
           no-caps
           @click="generateScriptOpenAI"
         />
         <q-space />
         <q-btn dense flat icon="close" @click="closeEditor">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-banner
@@ -61,7 +61,7 @@
               dense
               :readonly="readonly"
               v-model="script.name"
-              label="Name"
+              :label="$t('Name')"
               :rules="[(val) => !!val || '*Required']"
               hide-bottom-space
             />
@@ -70,7 +70,7 @@
               dense
               :readonly="readonly"
               v-model="script.description"
-              label="Description"
+              :label="$t('Description')"
               type="textarea"
               rows="2"
             />
@@ -83,12 +83,12 @@
               :options="shellOptions"
               emit-value
               map-options
-              label="Shell Type"
+              :label="$t('Shell Type')"
             />
             <tactical-dropdown
               v-model="script.supported_platforms"
               :options="agentPlatformOptions"
-              label="Supported Platforms (All supported if blank)"
+              :label="$t('Supported Platforms (All supported if blank)')"
               clearable
               mapOptions
               filled
@@ -103,13 +103,13 @@
               clearable
               new-value-mode="add-unique"
               filterable
-              label="Category"
+              :label="$t('Category')"
               :readonly="readonly"
               hide-bottom-space
             />
             <tactical-dropdown
               v-model="script.args"
-              label="Script Arguments (press Enter after typing each argument)"
+              :label="$t('Script Arguments (press Enter after typing each argument)')"
               filled
               use-input
               multiple
@@ -135,12 +135,12 @@
               dense
               :readonly="readonly"
               v-model.number="script.default_timeout"
-              label="Timeout (seconds)"
+              :label="$t('Timeout (seconds)')"
               :rules="[(val) => val >= 5 || 'Minimum is 5']"
               hide-bottom-space
             />
             <q-input
-              label="Syntax"
+              :label="$t('Syntax')"
               v-model="script.syntax"
               dense
               filled
@@ -149,7 +149,7 @@
             />
             <q-checkbox
               v-model="script.run_as_user"
-              label="Run As User (Windows only)"
+              :label="$t('Run As User (Windows only)')"
             >
               <q-tooltip
                 >Setting this value on the script model will always override any
@@ -174,7 +174,7 @@
           filled
           v-model="agent"
           :options="agentOptions"
-          label="Agent to run test script on"
+          :label="$t('Agent to run test script on')"
           mapOptions
           filterable
         >
@@ -184,7 +184,7 @@
               color="primary"
               dense
               flat
-              label="Test Script"
+              :label="$t('Test Script')"
               :disable="
                 !agent || !script.script_body || !script.default_timeout
               "
@@ -196,7 +196,7 @@
               color="secondary"
               dense
               flat
-              label="Test on Tactical's Server"
+              :label="$t('Test on Tactical\'s Server')"
               :disable="
                 !script.script_body ||
                 !script.default_timeout ||
@@ -222,13 +222,13 @@
           </template>
         </tactical-dropdown>
         <q-space />
-        <q-btn dense flat label="Cancel" @click="closeEditor" />
+        <q-btn dense flat :label="$t('Cancel')" @click="closeEditor" />
         <q-btn
           v-if="!readonly"
           :loading="loading"
           dense
           flat
-          label="Save"
+          :label="$t('Save')"
           color="primary"
           @click="submit"
         />

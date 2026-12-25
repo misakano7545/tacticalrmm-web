@@ -5,7 +5,7 @@
         {{ check ? `Edit Service Check` : "Add Service Check" }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -17,13 +17,13 @@
               v-if="isPolicy && !check"
               v-model="state.svc_policy_mode"
               val="default"
-              label="Choose from defaults"
+              :label="$t('Choose from defaults')"
             />
             <q-radio
               v-if="isPolicy && !check"
               v-model="state.svc_policy_mode"
               val="manual"
-              label="Enter manually"
+              :label="$t('Enter manually')"
             />
             <q-select
               v-if="isPolicy && state.svc_policy_mode === 'default' && !check"
@@ -33,7 +33,7 @@
               outlined
               v-model="state.svc_name"
               :options="serviceOptions"
-              label="Service"
+              :label="$t('Service')"
               map-options
               emit-value
               :disable="!!check"
@@ -44,7 +44,7 @@
               outlined
               dense
               v-model="state.svc_name"
-              label="Service Name"
+              :label="$t('Service Name')"
             />
             <q-input
               v-if="isPolicy && state.svc_policy_mode === 'manual'"
@@ -52,7 +52,7 @@
               outlined
               dense
               v-model="state.svc_display_name"
-              label="Display Name"
+              :label="$t('Display Name')"
             />
             <!-- agent check -->
             <!-- disable selection if editing -->
@@ -64,7 +64,7 @@
               outlined
               v-model="state.svc_name"
               :options="serviceOptions"
-              label="Service"
+              :label="$t('Service')"
               map-options
               emit-value
               :disable="!!check"
@@ -73,17 +73,17 @@
           <q-card-section>
             <q-checkbox
               v-model="state.pass_if_start_pending"
-              label="PASS if service is in 'Start Pending' mode"
+              :label="$t('PASS if service is in \'Start Pending\' mode')"
             />
             <br />
             <q-checkbox
               v-model="state.pass_if_svc_not_exist"
-              label="PASS if service doesn't exist"
+              :label="$t('PASS if service doesn\'t exist')"
             />
             <br />
             <q-checkbox
               v-model="state.restart_if_stopped"
-              label="Restart service if it's stopped"
+              :label="$t('Restart service if it\'s stopped')"
             />
           </q-card-section>
           <q-card-section>
@@ -95,7 +95,7 @@
               emit-value
               v-model="state.alert_severity"
               :options="severityOptions"
-              label="Alert Severity"
+              :label="$t('Alert Severity')"
             />
           </q-card-section>
           <q-card-section>
@@ -105,7 +105,7 @@
               options-dense
               v-model="state.fails_b4_alert"
               :options="failOptions"
-              label="Number of consecutive failures before alert"
+              :label="$t('Number of consecutive failures before alert')"
             />
           </q-card-section>
           <q-card-section>
@@ -114,18 +114,18 @@
               outlined
               type="number"
               v-model.number="state.run_interval"
-              label="Run this check every (seconds)"
+              :label="$t('Run this check every (seconds)')"
               hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
             />
           </q-card-section>
         </div>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

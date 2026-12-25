@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
   <div v-else>
     <q-table
       dense
@@ -35,7 +35,7 @@
         />
         <q-btn-dropdown
           icon="add"
-          label="New"
+          :label="$t('New')"
           no-caps
           dense
           flat
@@ -51,13 +51,13 @@
               <q-item-section side>
                 <q-icon size="xs" name="far fa-hdd" />
               </q-item-section>
-              <q-item-section>Disk Space Check</q-item-section>
+              <q-item-section>{{ $t("Disk Space Check") }}</q-item-section>
             </q-item>
             <q-item clickable v-close-popup @click="showCheckModal('ping')">
               <q-item-section side>
                 <q-icon size="xs" name="fas fa-network-wired" />
               </q-item-section>
-              <q-item-section>Ping Check</q-item-section>
+              <q-item-section>{{ $t("Ping Check") }}</q-item-section>
             </q-item>
             <q-item
               v-if="agentPlatform === 'windows'"
@@ -68,7 +68,7 @@
               <q-item-section side>
                 <q-icon size="xs" name="fas fa-microchip" />
               </q-item-section>
-              <q-item-section>CPU Load Check</q-item-section>
+              <q-item-section>{{ $t("CPU Load Check") }}</q-item-section>
             </q-item>
             <q-item
               v-if="agentPlatform === 'windows'"
@@ -79,7 +79,7 @@
               <q-item-section side>
                 <q-icon size="xs" name="fas fa-memory" />
               </q-item-section>
-              <q-item-section>Memory Check</q-item-section>
+              <q-item-section>{{ $t("Memory Check") }}</q-item-section>
             </q-item>
             <q-item
               v-if="agentPlatform === 'windows'"
@@ -90,13 +90,13 @@
               <q-item-section side>
                 <q-icon size="xs" name="fas fa-cogs" />
               </q-item-section>
-              <q-item-section>Windows Service Check</q-item-section>
+              <q-item-section>{{ $t("Windows Service Check") }}</q-item-section>
             </q-item>
             <q-item clickable v-close-popup @click="showCheckModal('script')">
               <q-item-section side>
                 <q-icon size="xs" name="fas fa-terminal" />
               </q-item-section>
-              <q-item-section>Script Check</q-item-section>
+              <q-item-section>{{ $t("Script Check") }}</q-item-section>
             </q-item>
             <q-item
               v-if="agentPlatform === 'windows'"
@@ -107,12 +107,12 @@
               <q-item-section side>
                 <q-icon size="xs" name="fas fa-clipboard-list" />
               </q-item-section>
-              <q-item-section>Event Log Check</q-item-section>
+              <q-item-section>{{ $t("Event Log Check") }}</q-item-section>
             </q-item>
           </q-list>
         </q-btn-dropdown>
         <q-btn
-          label="Run Checks Now"
+          :label="$t('Run Checks Now')"
           dense
           flat
           push
@@ -122,7 +122,7 @@
           class="q-mr-md"
         />
         <q-btn
-          label="Reset All Checks Status"
+          :label="$t('Reset All Checks Status')"
           dense
           flat
           push
@@ -136,21 +136,21 @@
       <template v-slot:header-cell-smsalert="props">
         <q-th auto-width :props="props">
           <q-icon name="phone_android" size="1.5em">
-            <q-tooltip>SMS Alert</q-tooltip>
+            <q-tooltip>{{ $t("SMS Alert") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
       <template v-slot:header-cell-emailalert="props">
         <q-th auto-width :props="props">
           <q-icon name="email" size="1.5em">
-            <q-tooltip>Email Alert</q-tooltip>
+            <q-tooltip>{{ $t("Email Alert") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
       <template v-slot:header-cell-dashboardalert="props">
         <q-th auto-width :props="props">
           <q-icon name="notifications" size="1.5em">
-            <q-tooltip>Dashboard Alert</q-tooltip>
+            <q-tooltip>{{ $t("Dashboard Alert") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -180,7 +180,7 @@
                 <q-item-section side>
                   <q-icon name="edit" />
                 </q-item-section>
-                <q-item-section>Edit</q-item-section>
+                <q-item-section>{{ $t("Edit") }}</q-item-section>
               </q-item>
               <q-item
                 clickable
@@ -191,7 +191,7 @@
                 <q-item-section side>
                   <q-icon name="delete" />
                 </q-item-section>
-                <q-item-section>Delete</q-item-section>
+                <q-item-section>{{ $t("Delete") }}</q-item-section>
               </q-item>
               <q-separator></q-separator>
               <q-item
@@ -202,11 +202,11 @@
                 <q-item-section side>
                   <q-icon name="info" />
                 </q-item-section>
-                <q-item-section>Reset Check Status</q-item-section>
+                <q-item-section>{{ $t("Reset Check Status") }}</q-item-section>
               </q-item>
               <q-separator></q-separator>
               <q-item clickable v-close-popup>
-                <q-item-section>Close</q-item-section>
+                <q-item-section>{{ $t("Close") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
@@ -297,12 +297,12 @@
           <!-- policy check icon -->
           <q-td v-if="props.row.policy">
             <q-icon style="font-size: 1.3rem" name="policy">
-              <q-tooltip>This check is managed by a policy</q-tooltip>
+              <q-tooltip>{{ $t("This check is managed by a policy") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td v-else-if="props.row.overridden_by_policy">
             <q-icon style="font-size: 1.3rem" name="remove_circle_outline">
-              <q-tooltip>This check is overriden by a policy</q-tooltip>
+              <q-tooltip>{{ $t("This check is overriden by a policy") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td v-else></q-td>
@@ -314,7 +314,7 @@
               :color="dash_positive_color"
               name="check_circle"
             >
-              <q-tooltip>Passing</q-tooltip>
+              <q-tooltip>{{ $t("Passing") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td v-else-if="props.row.check_result.status === 'failing'">
@@ -324,7 +324,7 @@
               :color="dash_info_color"
               name="info"
             >
-              <q-tooltip>Informational</q-tooltip>
+              <q-tooltip>{{ $t("Informational") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="getAlertSeverity(props.row) === 'warning'"
@@ -332,7 +332,7 @@
               :color="dash_warning_color"
               name="warning"
             >
-              <q-tooltip>Warning</q-tooltip>
+              <q-tooltip>{{ $t("Warning") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else
@@ -340,7 +340,7 @@
               :color="dash_negative_color"
               name="error"
             >
-              <q-tooltip>Error</q-tooltip>
+              <q-tooltip>{{ $t("Error") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td v-else></q-td>

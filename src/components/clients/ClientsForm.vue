@@ -5,7 +5,7 @@
         {{ !!client ? `Editing ${client.name}` : "Adding Client" }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
@@ -14,7 +14,7 @@
             outlined
             dense
             v-model="state.name"
-            label="Name"
+            :label="$t('Name')"
             :rules="[(val) => (val && val.length > 0) || '*Required']"
           />
         </q-card-section>
@@ -24,7 +24,7 @@
             outlined
             dense
             v-model="site.name"
-            label="Default first site"
+            :label="$t('Default first site')"
           />
         </q-card-section>
 
@@ -35,13 +35,13 @@
           <CustomField v-model="custom_fields[field.name]" :field="field" />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
             push
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

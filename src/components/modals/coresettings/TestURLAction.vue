@@ -5,7 +5,7 @@
         Testing {{ urlAction.name }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -22,7 +22,7 @@
         <tactical-dropdown
           v-model="agent"
           :options="agentOptions"
-          label="Agents"
+          :label="$t('Agents')"
           mapOptions
           filterable
           dense
@@ -34,7 +34,7 @@
         <tactical-dropdown
           v-model="site"
           :options="siteOptions"
-          label="Sites"
+          :label="$t('Sites')"
           mapOptions
           filterable
           dense
@@ -46,7 +46,7 @@
         <tactical-dropdown
           v-model="client"
           :options="clientOptions"
-          label="Client"
+          :label="$t('Client')"
           mapOptions
           filterable
           dense
@@ -74,11 +74,11 @@
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn flat label="Close" v-close-popup />
+        <q-btn flat :label="$t('Close')" v-close-popup />
         <q-btn
           :loading="loading"
           flat
-          label="Run"
+          :label="$t('Run')"
           color="primary"
           @click="submit"
         />

@@ -4,16 +4,14 @@
     :class="{ 'upload-queue-section--dark': $q.dark.isActive }"
   >
     <div class="row items-center justify-between q-mb-xs">
-      <div class="text-subtitle2 text-weight-medium upload-queue-title">
-        Upload queue
-      </div>
+      <div class="text-subtitle2 text-weight-medium upload-queue-title">{{ $t("Upload queue") }}</div>
       <div class="row items-center q-gutter-xs">
         <q-btn
           dense
           flat
           no-caps
           size="sm"
-          label="Clear finished"
+          :label="$t('Clear finished')"
           :disable="!canClearFinished"
           @click="emit('clear-finished')"
         >
@@ -24,7 +22,7 @@
           flat
           no-caps
           size="sm"
-          label="Hide all"
+          :label="$t('Hide all')"
           :disable="!canHideAll"
           @click="emit('hide-all')"
         >

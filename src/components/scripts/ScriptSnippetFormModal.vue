@@ -14,14 +14,14 @@
           :disable="loading"
           dense
           size="xs"
-          label="Generate Script"
+          :label="$t('Generate Script')"
           color="primary"
           no-caps
           @click="generateScriptOpenAI"
         />
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <div class="row">
@@ -29,7 +29,7 @@
           :rules="[(val: string) => !!val || '*Required']"
           class="q-pa-sm col-4"
           v-model="snippet.name"
-          label="Name"
+          :label="$t('Name')"
           filled
           dense
         />
@@ -37,7 +37,7 @@
           v-model="snippet.shell"
           :options="shellOptions"
           class="q-pa-sm col-2"
-          label="Shell Type"
+          :label="$t('Shell Type')"
           options-dense
           filled
           dense
@@ -49,7 +49,7 @@
           filled
           dense
           v-model="snippet.desc"
-          label="Description"
+          :label="$t('Description')"
         />
       </div>
 
@@ -59,12 +59,12 @@
       ></div>
 
       <q-card-actions align="right">
-        <q-btn dense flat label="Cancel" v-close-popup />
+        <q-btn dense flat :label="$t('Cancel')" v-close-popup />
         <q-btn
           :loading="loading"
           dense
           flat
-          label="Save"
+          :label="$t('Save')"
           color="primary"
           @click="submit"
         />

@@ -1,7 +1,5 @@
 <template>
-  <div v-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">
-    Only supported for Windows agents at this time
-  </div>
+  <div v-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">{{ $t("Only supported for Windows agents at this time") }}</div>
   <q-table
     v-else
     dense
@@ -23,7 +21,7 @@
     <template v-slot:top>
       <q-btn dense flat push @click="getServices" icon="refresh" />
       <q-space />
-      <q-input v-model="filter" outlined label="Search" dense clearable>
+      <q-input v-model="filter" outlined :label="$t('Search')" dense clearable>
         <template v-slot:prepend>
           <q-icon name="search" />
         </template>
@@ -45,21 +43,21 @@
         <q-menu context-menu auto-close>
           <q-list dense style="min-width: 200px">
             <q-item clickable @click="sendServiceAction(props.row, 'start')">
-              <q-item-section>Start</q-item-section>
+              <q-item-section>{{ $t("Start") }}</q-item-section>
             </q-item>
             <q-item clickable @click="sendServiceAction(props.row, 'stop')">
-              <q-item-section>Stop</q-item-section>
+              <q-item-section>{{ $t("Stop") }}</q-item-section>
             </q-item>
             <q-item clickable @click="sendServiceAction(props.row, 'restart')">
-              <q-item-section>Restart</q-item-section>
+              <q-item-section>{{ $t("Restart") }}</q-item-section>
             </q-item>
             <q-separator />
             <q-item clickable @click="showServiceDetail(props.row)">
-              <q-item-section>Service Details</q-item-section>
+              <q-item-section>{{ $t("Service Details") }}</q-item-section>
             </q-item>
             <q-separator />
             <q-item clickable>
-              <q-item-section>Close</q-item-section>
+              <q-item-section>{{ $t("Close") }}</q-item-section>
             </q-item>
           </q-list>
         </q-menu>

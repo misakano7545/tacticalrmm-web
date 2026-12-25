@@ -12,14 +12,14 @@
       />User Administration
       <q-space />
       <q-btn dense flat icon="close" v-close-popup>
-        <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+        <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
     </q-bar>
     <div class="q-pa-md">
       <div class="q-gutter-sm">
         <q-btn
           ref="new"
-          label="New"
+          :label="$t('New')"
           dense
           flat
           push
@@ -43,7 +43,7 @@
         <template v-slot:header-cell-is_active="props">
           <q-th :props="props" auto-width>
             <q-icon name="power_settings_new" size="1.5em">
-              <q-tooltip>Enable User</q-tooltip>
+              <q-tooltip>{{ $t("Enable User") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
@@ -55,7 +55,7 @@
         <!-- No data Slot -->
         <template v-slot:no-data>
           <div class="full-width row flex-center q-gutter-sm">
-            <span v-if="users.length === 0">No Users</span>
+            <span v-if="users.length === 0">{{ $t("No Users") }}</span>
           </div>
         </template>
 
@@ -77,7 +77,7 @@
                   <q-item-section side>
                     <q-icon name="edit" />
                   </q-item-section>
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
                 <q-item
                   clickable
@@ -88,7 +88,7 @@
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
@@ -103,7 +103,7 @@
                   <q-item-section side>
                     <q-icon name="autorenew" />
                   </q-item-section>
-                  <q-item-section>Reset Password</q-item-section>
+                  <q-item-section>{{ $t("Reset Password") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -116,7 +116,7 @@
                   <q-item-section side>
                     <q-icon name="autorenew" />
                   </q-item-section>
-                  <q-item-section>Reset Two-Factor Auth</q-item-section>
+                  <q-item-section>{{ $t("Reset Two-Factor Auth") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
@@ -131,7 +131,7 @@
                   <q-item-section side>
                     <q-icon name="groups" />
                   </q-item-section>
-                  <q-item-section>Show Connected SSO Accounts</q-item-section>
+                  <q-item-section>{{ $t("Show Connected SSO Accounts") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -143,13 +143,13 @@
                   <q-item-section side>
                     <q-icon name="groups" />
                   </q-item-section>
-                  <q-item-section>Show Active Sessions</q-item-section>
+                  <q-item-section>{{ $t("Show Active Sessions") }}</q-item-section>
                 </q-item>
 
                 <q-separator></q-separator>
 
                 <q-item clickable v-close-popup>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

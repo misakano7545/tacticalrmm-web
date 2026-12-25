@@ -18,7 +18,7 @@
       virtual-scroll
       v-model:pagination="pagination"
       :rows-per-page-options="[0]"
-      no-data-:label="$t('No Agents')"
+      :no-data-label="$t('No Agents')"
       :loading="agentTableLoading"
     >
       <!-- header slots -->

@@ -5,7 +5,7 @@
         Delete {{ object.name }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
@@ -15,7 +15,7 @@
         </q-card-section>
         <q-card-section v-if="siteOptions.length > 0">
           <tactical-dropdown
-            label="Site to move agents to"
+            :label="$t('Site to move agents to')"
             outlined
             v-model="site"
             :options="siteOptions"
@@ -29,14 +29,14 @@
           />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn dense flat push label="Cancel" v-close-popup />
+          <q-btn dense flat push :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             :disable="siteOptions.length === 0"
             dense
             flat
             push
-            label="Move"
+            :label="$t('Move')"
             color="primary"
             type="submit"
           />

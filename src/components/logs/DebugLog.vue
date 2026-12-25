@@ -11,7 +11,7 @@
       />Debug Log
       <q-space />
       <q-btn dense flat icon="close" v-close-popup>
-        <q-tooltip content-class="bg-white text-primary">Close</q-tooltip>
+        <q-tooltip content-class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
     </q-bar>
     <q-table
@@ -49,7 +49,7 @@
           class="q-pr-sm"
           style="width: 250px"
           v-model="agentFilter"
-          label="Agents Filter"
+          :label="$t('Agents Filter')"
           :options="agentOptions"
           mapOptions
           outlined
@@ -60,7 +60,7 @@
           class="q-pr-sm"
           style="width: 250px"
           v-model="logTypeFilter"
-          label="Log Type Filter"
+          :label="$t('Log Type Filter')"
           :options="logTypeOptions"
           mapOptions
           outlined
@@ -70,31 +70,31 @@
           v-model="logLevelFilter"
           :color="dash_info_color"
           val="info"
-          label="Info"
+          :label="$t('Info')"
         />
         <q-radio
           v-model="logLevelFilter"
           :color="dash_negative_color"
           val="critical"
-          label="Critical"
+          :label="$t('Critical')"
         />
         <q-radio
           v-model="logLevelFilter"
           :color="dash_negative_color"
           val="error"
-          label="Error"
+          :label="$t('Error')"
         />
         <q-radio
           v-model="logLevelFilter"
           :color="dash_warning_color"
           val="warning"
-          label="Warning"
+          :label="$t('Warning')"
         />
         <q-space />
         <q-input
           v-model="filter"
           outlined
-          label="Search"
+          :label="$t('Search')"
           dense
           clearable
           class="q-pr-sm"

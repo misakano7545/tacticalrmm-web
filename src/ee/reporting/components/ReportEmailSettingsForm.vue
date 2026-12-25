@@ -16,7 +16,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <q-card-section class="q-pa-md">
         <q-input
           v-model="localEmailSettings.subject"
-          label="Subject"
+          :label="$t('Subject')"
           dense
           filled
           hint="Default if left blank: 'Scheduled Report: <report name>'"
@@ -27,7 +27,7 @@ For details, see: https://license.tacticalrmm.com/ee
         <q-input
           v-model="localEmailSettings.body"
           type="textarea"
-          label="Body"
+          :label="$t('Body')"
           dense
           filled
           hint="Default if blank: 'Your report is attached.'"
@@ -37,10 +37,10 @@ For details, see: https://license.tacticalrmm.com/ee
       <q-card-section class="q-pa-md">
         <q-input
           v-model="localEmailSettings.attachment_name"
-          label="Attachment Name"
+          :label="$t('Attachment Name')"
           dense
           filled
-          hint="Do not include the extension."
+          :hint="$t('Do not include the extension.')"
         />
       </q-card-section>
 
@@ -51,7 +51,7 @@ For details, see: https://license.tacticalrmm.com/ee
       >
         <q-input
           v-model="localEmailSettings.attachment_extension"
-          label="Attachment Extension"
+          :label="$t('Attachment Extension')"
           dense
           filled
           prefix="."
@@ -64,17 +64,15 @@ For details, see: https://license.tacticalrmm.com/ee
           v-model="localEmailSettings.include_report_link"
           label="Include a direct link to view the report online (requires TRMM account authentication)."
         >
-          <q-tooltip class="text-caption">
-            The link will be automatically added at the end of the email body.
-          </q-tooltip>
+          <q-tooltip class="text-caption">{{ $t("The link will be automatically added at the end of the email body.") }}</q-tooltip>
         </q-checkbox>
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn flat label="Cancel" v-close-popup dense />
+        <q-btn flat :label="$t('Cancel')" v-close-popup dense />
         <q-btn
           flat
-          label="Save"
+          :label="$t('Save')"
           color="primary"
           class="q-ml-sm"
           @click="submit"

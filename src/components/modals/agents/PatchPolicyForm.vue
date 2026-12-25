@@ -1,12 +1,12 @@
 <template>
   <div class="q-pa-md">
     <!-- Auto Approval -->
-    <div class="text-subtitle2">Auto Approval</div>
+    <div class="text-subtitle2">{{ $t("Auto Approval") }}</div>
     <q-separator />
     <q-card-section class="row">
-      <div class="col-3">Severity</div>
+      <div class="col-3">{{ $t("Severity") }}</div>
       <div class="col-4"></div>
-      <div class="col-5">Action</div>
+      <div class="col-5">{{ $t("Action") }}</div>
     </q-card-section>
     <q-card-section class="row">
       <div class="col-3">Critical:</div>
@@ -74,7 +74,7 @@
       />
     </q-card-section>
     <!-- Installation Schedule -->
-    <div class="text-subtitle2">Installation Schedule</div>
+    <div class="text-subtitle2">{{ $t("Installation Schedule") }}</div>
     <q-separator />
     <q-card-section class="row">
       <div class="col-3">Schedule Frequency:</div>
@@ -130,42 +130,42 @@
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="0"
-          label="Monday"
+          :label="$t('Monday')"
         />
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="1"
-          label="Tuesday"
+          :label="$t('Tuesday')"
         />
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="2"
-          label="Wednesday"
+          :label="$t('Wednesday')"
         />
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="3"
-          label="Thursday"
+          :label="$t('Thursday')"
         />
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="4"
-          label="Friday"
+          :label="$t('Friday')"
         />
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="5"
-          label="Saturday"
+          :label="$t('Saturday')"
         />
         <q-checkbox
           v-model="winupdatepolicy.run_time_days"
           :val="6"
-          label="Sunday"
+          :label="$t('Sunday')"
         />
       </div>
     </q-card-section>
     <!-- Reboot After Installation -->
-    <div class="text-subtitle2">Reboot After Installation</div>
+    <div class="text-subtitle2">{{ $t("Reboot After Installation") }}</div>
     <q-separator />
     <q-card-section class="row">
       <div class="col-3"></div>
@@ -181,13 +181,13 @@
       />
     </q-card-section>
     <!-- Failed Patches -->
-    <div class="text-subtitle2">Failed Patches</div>
+    <div class="text-subtitle2">{{ $t("Failed Patches") }}</div>
     <q-separator />
     <q-card-section class="row" v-if="!policy">
       <div class="col-5">
         <q-checkbox
           v-model="winupdatepolicy.reprocess_failed_inherit"
-          label="Inherit failed patch settings"
+          :label="$t('Inherit failed patch settings')"
         />
       </div>
     </q-card-section>
@@ -198,7 +198,7 @@
       <div class="col-5">
         <q-checkbox
           v-model="winupdatepolicy.reprocess_failed"
-          label="Reprocess failed patches"
+          :label="$t('Reprocess failed patches')"
         />
       </div>
 
@@ -208,23 +208,23 @@
           v-model.number="winupdatepolicy.reprocess_failed_times"
           type="number"
           filled
-          label="Times"
+          :label="$t('Times')"
           :rules="[(val) => val > 0 || 'Must be greater than 0']"
         />
       </div>
       <div class="col-3"></div>
       <q-checkbox
         v-model="winupdatepolicy.email_if_fail"
-        label="Send an email when patch installation fails"
+        :label="$t('Send an email when patch installation fails')"
       />
     </q-card-section>
     <q-card-actions align="left" v-if="policy">
-      <q-btn label="Submit" color="primary" @click="submit" />
-      <q-btn label="Cancel" @click="$emit('hide')" />
+      <q-btn :label="$t('Submit')" color="primary" @click="submit" />
+      <q-btn :label="$t('Cancel')" @click="$emit('hide')" />
       <q-space />
       <q-btn
         v-if="editing"
-        label="Remove Policy"
+        :label="$t('Remove Policy')"
         color="negative"
         @click="deletePolicy(winupdatepolicy)"
       />

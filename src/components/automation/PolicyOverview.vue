@@ -12,7 +12,7 @@
         />Policy Overview
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-splitter v-model="splitterModel" style="height: 600px">
@@ -40,8 +40,8 @@
             narrow-indicator
             no-caps
           >
-            <q-tab name="checks" icon="fas fa-check-double" label="Checks" />
-            <q-tab name="tasks" icon="fas fa-tasks" label="Tasks" />
+            <q-tab name="checks" icon="fas fa-check-double" :label="$t('Checks')" />
+            <q-tab name="tasks" icon="fas fa-tasks" :label="$t('Tasks')" />
           </q-tabs>
           <q-tab-panels
             v-model="selectedTab"

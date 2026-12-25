@@ -39,7 +39,7 @@ For details, see: https://license.tacticalrmm.com/ee
           ></div>
         </template>
         <template v-slot:after>
-          <div class="q-pa-xs">Variables</div>
+          <div class="q-pa-xs">{{ $t("Variables") }}</div>
           <div
             id="variablesDiv"
             :style="{ height: `${splitterHeight - horizontalSplitter - 33}px` }"

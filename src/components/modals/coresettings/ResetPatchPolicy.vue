@@ -5,7 +5,7 @@
         Reset Agent Patch Policy
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section class="text-subtitle3">
@@ -28,7 +28,7 @@
         <q-card-section v-if="target == 'client'">
           <tactical-dropdown
             :rules="[(val) => !!val || '*Required']"
-            label="Clients"
+            :label="$t('Clients')"
             mapOptions
             filterable
             clearable
@@ -40,7 +40,7 @@
         <q-card-section v-if="target == 'site'">
           <tactical-dropdown
             :rules="[(val) => !!val || '*Required']"
-            label="Sites"
+            :label="$t('Sites')"
             mapOptions
             filterable
             clearable
@@ -50,7 +50,7 @@
           />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat push dense label="Cancel" v-close-popup />
+          <q-btn flat push dense :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             flat

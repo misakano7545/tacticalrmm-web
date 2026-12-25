@@ -96,7 +96,7 @@
         </q-card-section>
         <q-card-section>
           <q-checkbox
-            label="Deny Dashboard Logins"
+            :label="$t('Deny Dashboard Logins')"
             left-label
             v-model="localUser.block_dashboard_login"
             :disable="localUser.username === logged_in_user"
@@ -105,7 +105,7 @@
         <q-card-section class="row items-center">
           <q-btn
             :disable="!disableSave"
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

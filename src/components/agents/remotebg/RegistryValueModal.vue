@@ -8,10 +8,10 @@
       <q-card-section class="q-pb-none">
         <div class="text-subtitle1">
           {{ row.name ? "Edit" : "Create" }}
-          <span v-if="row.type === 'REG_DWORD'">DWORD (32-bit) Value</span>
-          <span v-else-if="row.type === 'REG_QWORD'">QWORD (64-bit) Value</span>
-          <span v-else-if="row.type === 'REG_MULTI_SZ'">Multi-String</span>
-          <span v-else>String</span>
+          <span v-if="row.type === 'REG_DWORD'">{{ $t("DWORD (32-bit) Value") }}</span>
+          <span v-else-if="row.type === 'REG_QWORD'">{{ $t("QWORD (64-bit) Value") }}</span>
+          <span v-else-if="row.type === 'REG_MULTI_SZ'">{{ $t("Multi-String") }}</span>
+          <span v-else>{{ $t("String") }}</span>
         </div>
       </q-card-section>
 
@@ -57,7 +57,7 @@
             />
           </div>
           <div class="col-5 q-py-none">
-            <div class="text-body2 q-mb-xs">Base</div>
+            <div class="text-body2 q-mb-xs">{{ $t("Base") }}</div>
             <q-option-group
               v-model="localBase"
               :options="[
@@ -75,14 +75,14 @@
       </q-card-section>
       <q-card-actions align="right" class="q-gutter-sm">
         <q-btn
-          label="OK"
+          :label="$t('OK')"
           color="primary"
           unelevated
           @click="onSave"
           :loading="isSaving"
           :disable="isSaving"
         />
-        <q-btn label="Cancel" flat v-close-popup :disable="isSaving" />
+        <q-btn :label="$t('Cancel')" flat v-close-popup :disable="isSaving" />
       </q-card-actions>
     </q-card>
   </q-dialog>

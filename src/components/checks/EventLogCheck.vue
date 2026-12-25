@@ -5,7 +5,7 @@
         {{ check ? "Edit Event Log Check" : "Add Event Log Check" }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -16,7 +16,7 @@
               dense
               outlined
               v-model="state.name"
-              label="Descriptive Name"
+              :label="$t('Descriptive Name')"
               :rules="[(val) => !!val || '*Required']"
             />
           </q-card-section>
@@ -27,7 +27,7 @@
               outlined
               v-model="state.log_name"
               :options="logNameOptions"
-              label="Event log to query"
+              :label="$t('Event log to query')"
             />
           </q-card-section>
           <q-card-section>
@@ -37,7 +37,7 @@
               outlined
               v-model="state.fail_when"
               :options="failWhenOptions"
-              label="Fail When"
+              :label="$t('Fail When')"
               emit-value
               map-options
             />
@@ -52,7 +52,7 @@
             />
           </q-card-section>
           <q-card-section>
-            <q-checkbox v-model="eventSource" label="Event source" />
+            <q-checkbox v-model="eventSource" :label="$t('Event source')" />
             <q-input
               dense
               outlined
@@ -63,7 +63,7 @@
           <q-card-section>
             <q-checkbox
               v-model="eventMessage"
-              label="Message contains string"
+              :label="$t('Message contains string')"
             />
             <q-input
               dense
@@ -77,7 +77,7 @@
               dense
               outlined
               v-model.number="state.search_last_days"
-              label="How many previous days to search (Enter 0 for the entire log)"
+              :label="$t('How many previous days to search (Enter 0 for the entire log)')"
               :rules="[
                 (val) => !!val.toString() || '*Required',
                 (val) => val >= 0 || 'Min 0',
@@ -92,31 +92,31 @@
                 dense
                 v-model="state.event_type"
                 val="INFO"
-                label="Information"
+                :label="$t('Information')"
               />
               <q-radio
                 dense
                 v-model="state.event_type"
                 val="WARNING"
-                label="Warning"
+                :label="$t('Warning')"
               />
               <q-radio
                 dense
                 v-model="state.event_type"
                 val="ERROR"
-                label="Error"
+                :label="$t('Error')"
               />
               <q-radio
                 dense
                 v-model="state.event_type"
                 val="AUDIT_SUCCESS"
-                label="Success Audit"
+                :label="$t('Success Audit')"
               />
               <q-radio
                 dense
                 v-model="state.event_type"
                 val="AUDIT_FAILURE"
-                label="Failure Audit"
+                :label="$t('Failure Audit')"
               />
             </div>
           </q-card-section>
@@ -129,12 +129,12 @@
               emit-value
               v-model="state.alert_severity"
               :options="severityOptions"
-              label="Alert Severity"
+              :label="$t('Alert Severity')"
             />
           </q-card-section>
           <q-card-section>
             <q-input
-              label="Number of events found before alert"
+              :label="$t('Number of events found before alert')"
               dense
               outlined
               type="number"
@@ -148,7 +148,7 @@
               options-dense
               v-model="state.fails_b4_alert"
               :options="failOptions"
-              label="Number of consecutive failures before alert"
+              :label="$t('Number of consecutive failures before alert')"
             />
           </q-card-section>
           <q-card-section>
@@ -157,18 +157,18 @@
               dense
               type="number"
               v-model.number="state.run_interval"
-              label="Run this check every (seconds)"
+              :label="$t('Run this check every (seconds)')"
               hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
             />
           </q-card-section>
         </div>
         <q-card-actions align="right">
-          <q-btn dense flat label="Cancel" v-close-popup />
+          <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             dense
             flat
-            label="Save"
+            :label="$t('Save')"
             color="primary"
             type="submit"
           />

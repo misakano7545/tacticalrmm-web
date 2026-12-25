@@ -21,7 +21,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-input
             v-if="!emailOnly"
             v-model="localSchedule.name"
-            label="Name"
+            :label="$t('Name')"
             dense
             filled
             :rules="[(val: string) => !!val || '*Required']"
@@ -30,7 +30,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-toggle
             v-if="!emailOnly"
             v-model="localSchedule.enabled"
-            label="Enabled"
+            :label="$t('Enabled')"
             dense
             dense-toggle
             class="q-mb-sm"
@@ -39,7 +39,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <tactical-dropdown
             v-model="localSchedule.report_template"
             :options="reportTemplateOptions"
-            label="Report Template"
+            :label="$t('Report Template')"
             dense
             filled
             map-options
@@ -55,7 +55,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 no-caps
                 :icon="!areDependenciesMet ? 'warning' : undefined"
                 :color="!areDependenciesMet ? 'warning' : 'primary'"
-                label="Dependencies"
+                :label="$t('Dependencies')"
                 @click="openDependenciesForm"
               />
             </template>
@@ -64,7 +64,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-option-group
             v-model="localSchedule.format"
             :options="formatOptions"
-            label="Format"
+            :label="$t('Format')"
             inline
             dense
             class="q-mb-sm"
@@ -75,7 +75,7 @@ For details, see: https://license.tacticalrmm.com/ee
             v-if="!emailOnly"
             v-model="localSchedule.schedule"
             :options="scheduleOptions"
-            label="Schedule"
+            :label="$t('Schedule')"
             map-options
             emit-value
             options-dense
@@ -92,7 +92,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 flat
                 no-caps
                 dense
-                label="Create New Schedule"
+                :label="$t('Create New Schedule')"
               />
             </template>
           </tactical-dropdown>
@@ -101,7 +101,7 @@ For details, see: https://license.tacticalrmm.com/ee
             v-if="!emailOnly"
             v-model="localSchedule.timezone"
             :options="settings?.all_timezones || []"
-            label="Timezone"
+            :label="$t('Timezone')"
             options-dense
             dense
             filled
@@ -129,7 +129,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 flat
                 icon="fas fa-plus"
                 color="primary"
-                label="Add email"
+                :label="$t('Add email')"
                 @click="toggleAddEmail"
               />
             </div>
@@ -167,7 +167,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-checkbox
             v-if="!emailOnly"
             v-model="localSchedule.send_report_email"
-            label="Send report via Email"
+            :label="$t('Send report via Email')"
             class="q-pt-md"
             dense
           />
@@ -178,12 +178,12 @@ For details, see: https://license.tacticalrmm.com/ee
             dense
             flat
             color="primary"
-            label=" Customize Email Content"
+            :label="$t('Customize Email Content')"
             @click="openEmailSettings"
           />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" v-close-popup dense />
+          <q-btn flat :label="$t('Cancel')" v-close-popup dense />
           <q-btn
             flat
             :label="!emailOnly ? 'Save' : 'Send'"

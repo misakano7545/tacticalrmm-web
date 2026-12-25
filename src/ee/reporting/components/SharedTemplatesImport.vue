@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         Shared Templates
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-table
@@ -37,7 +37,7 @@ For details, see: https://license.tacticalrmm.com/ee
         <template #top>
           <q-btn
             class="q-ml-sm"
-            label="Import"
+            :label="$t('Import')"
             icon="fa-solid fa-file-import"
             no-caps
             dense
@@ -48,14 +48,14 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-checkbox
             class="q-ml-sm"
             dense
-            label="Overwrite if name conflicts"
+            :label="$t('Overwrite if name conflicts')"
             v-model="overwrite"
           />
           <q-space />
           <q-input
             v-model="search"
             style="width: 300px"
-            label="Search"
+            :label="$t('Search')"
             dense
             outlined
             clearable

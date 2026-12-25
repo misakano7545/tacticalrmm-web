@@ -6,7 +6,7 @@
   >
     <q-card style="min-width: 420px; max-width: 560px">
       <q-card-section>
-        <div class="text-h6">Extract ZIP</div>
+        <div class="text-h6">{{ $t("Extract ZIP") }}</div>
         <div class="text-caption text-grey ellipsis">
           {{ item?.name }}<span v-if="item?.size"> · {{ item.size }}</span>
         </div>
@@ -21,8 +21,8 @@
           dense
           outlined
           autofocus
-          label="Extract to"
-          hint="The folder is created if it doesn't exist"
+          :label="$t('Extract to')"
+          :hint="$t('The folder is created if it doesn\'t exist')"
           :rules="destinationRules"
           @keyup.enter="onSubmit"
         />
@@ -36,10 +36,10 @@
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn flat label="Cancel" color="primary" v-close-popup />
+        <q-btn flat :label="$t('Cancel')" color="primary" v-close-popup />
         <q-btn
           unelevated
-          label="Extract"
+          :label="$t('Extract')"
           color="primary"
           :loading="saving"
           :disable="saving || !destination.trim()"

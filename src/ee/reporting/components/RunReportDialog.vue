@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         {{ download ? "Download" : "Run" }} {{ capitalize(type) }} Report
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -25,7 +25,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <tactical-dropdown
             v-model="reportTemplate"
             :options="reportTemplateOptions"
-            label="Report Template"
+            :label="$t('Report Template')"
             outlined
             mapOptions
             filterable
@@ -41,13 +41,13 @@ For details, see: https://license.tacticalrmm.com/ee
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn v-close-popup dense flat label="Cancel" />
+          <q-btn v-close-popup dense flat :label="$t('Cancel')" />
           <q-btn
             :loading="isLoading"
             :disable="!reportTemplate"
             dense
             flat
-            label="Run Report"
+            :label="$t('Run Report')"
             color="primary"
             @click="submit"
           />

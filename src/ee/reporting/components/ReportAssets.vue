@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         Report Assets
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <FileBrowser
@@ -25,7 +25,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-btn
             class="q-ml-sm"
             icon="add"
-            label="Upload"
+            :label="$t('Upload')"
             no-caps
             dense
             flat
@@ -33,7 +33,7 @@ For details, see: https://license.tacticalrmm.com/ee
           />
           <q-btn
             class="q-ml-sm"
-            label="New Folder"
+            :label="$t('New Folder')"
             no-caps
             dense
             flat
@@ -46,7 +46,7 @@ For details, see: https://license.tacticalrmm.com/ee
             outline
             dense
             no-caps
-            label="Bulk Actions"
+            :label="$t('Bulk Actions')"
           >
             <q-list>
               <q-item
@@ -59,7 +59,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   <q-icon name="delete" />
                 </q-item-section>
                 <q-item-section>
-                  <q-item-label>Delete</q-item-label>
+                  <q-item-label>{{ $t("Delete") }}</q-item-label>
                 </q-item-section>
               </q-item>
             </q-list>
@@ -73,13 +73,13 @@ For details, see: https://license.tacticalrmm.com/ee
                 <q-item-section side>
                   <q-icon name="edit" />
                 </q-item-section>
-                <q-item-section>Rename</q-item-section>
+                <q-item-section>{{ $t("Rename") }}</q-item-section>
               </q-item>
               <q-item v-close-popup clickable @click="downloadFile(item)">
                 <q-item-section side>
                   <q-icon name="cloud_download" />
                 </q-item-section>
-                <q-item-section>Download</q-item-section>
+                <q-item-section>{{ $t("Download") }}</q-item-section>
               </q-item>
 
               <q-item
@@ -90,13 +90,13 @@ For details, see: https://license.tacticalrmm.com/ee
                 <q-item-section side>
                   <q-icon name="delete" />
                 </q-item-section>
-                <q-item-section>Delete</q-item-section>
+                <q-item-section>{{ $t("Delete") }}</q-item-section>
               </q-item>
 
               <q-separator></q-separator>
 
               <q-item v-close-popup clickable>
-                <q-item-section>Close</q-item-section>
+                <q-item-section>{{ $t("Close") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>

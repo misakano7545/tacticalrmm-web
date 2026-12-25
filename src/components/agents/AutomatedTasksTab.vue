@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
   <div v-else>
     <q-table
       dense
@@ -30,7 +30,7 @@
         />
         <q-btn
           icon="add"
-          label="Add Task"
+          :label="$t('Add Task')"
           no-caps
           dense
           flat
@@ -47,7 +47,7 @@
       <template v-slot:header-cell-enabled="props">
         <q-th auto-width :props="props">
           <q-icon name="power_settings_new" size="1.5em">
-            <q-tooltip>Enabled</q-tooltip>
+            <q-tooltip>{{ $t("Enabled") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -55,7 +55,7 @@
       <template v-slot:header-cell-smsalert="props">
         <q-th auto-width :props="props">
           <q-icon name="phone_android" size="1.5em">
-            <q-tooltip>SMS Alert</q-tooltip>
+            <q-tooltip>{{ $t("SMS Alert") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -63,7 +63,7 @@
       <template v-slot:header-cell-emailalert="props">
         <q-th auto-width :props="props">
           <q-icon name="email" size="1.5em">
-            <q-tooltip>Email Alert</q-tooltip>
+            <q-tooltip>{{ $t("Email Alert") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -71,7 +71,7 @@
       <template v-slot:header-cell-dashboardalert="props">
         <q-th auto-width :props="props">
           <q-icon name="notifications" size="1.5em">
-            <q-tooltip>Dashboard Alert</q-tooltip>
+            <q-tooltip>{{ $t("Dashboard Alert") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -83,7 +83,7 @@
       <template v-slot:header-cell-collector="props">
         <q-th auto-width :props="props">
           <q-icon name="mdi-database-arrow-up" size="1.5em">
-            <q-tooltip>Collector Task</q-tooltip>
+            <q-tooltip>{{ $t("Collector Task") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -106,7 +106,7 @@
                 <q-item-section side>
                   <q-icon name="play_arrow" />
                 </q-item-section>
-                <q-item-section>Run task now</q-item-section>
+                <q-item-section>{{ $t("Run task now") }}</q-item-section>
               </q-item>
               <q-item
                 clickable
@@ -117,7 +117,7 @@
                 <q-item-section side>
                   <q-icon name="edit" />
                 </q-item-section>
-                <q-item-section>Edit</q-item-section>
+                <q-item-section>{{ $t("Edit") }}</q-item-section>
               </q-item>
               <q-item
                 clickable
@@ -128,11 +128,11 @@
                 <q-item-section side>
                   <q-icon name="delete" />
                 </q-item-section>
-                <q-item-section>Delete</q-item-section>
+                <q-item-section>{{ $t("Delete") }}</q-item-section>
               </q-item>
               <q-separator></q-separator>
               <q-item clickable v-close-popup>
-                <q-item-section>Close</q-item-section>
+                <q-item-section>{{ $t("Close") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
@@ -237,7 +237,7 @@
               style="font-size: 1.3rem"
               name="policy"
             >
-              <q-tooltip>This task is managed by a policy</q-tooltip>
+              <q-tooltip>{{ $t("This task is managed by a policy") }}</q-tooltip>
             </q-icon>
           </q-td>
 
@@ -261,7 +261,7 @@
               :color="dash_positive_color"
               name="check_circle"
             >
-              <q-tooltip>Passing</q-tooltip>
+              <q-tooltip>{{ $t("Passing") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td v-else-if="props.row.task_result.status === 'failing'">
@@ -271,7 +271,7 @@
               :color="dash_info_color"
               name="info"
             >
-              <q-tooltip>Informational</q-tooltip>
+              <q-tooltip>{{ $t("Informational") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.alert_severity === 'warning'"
@@ -279,7 +279,7 @@
               :color="dash_warning_color"
               name="warning"
             >
-              <q-tooltip>Warning</q-tooltip>
+              <q-tooltip>{{ $t("Warning") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else
@@ -287,7 +287,7 @@
               :color="dash_negative_color"
               name="error"
             >
-              <q-tooltip>Error</q-tooltip>
+              <q-tooltip>{{ $t("Error") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td v-else></q-td>

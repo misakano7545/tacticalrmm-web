@@ -18,7 +18,7 @@ For details, see: https://license.tacticalrmm.com/ee
         />Reports Manager
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-table
@@ -43,7 +43,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-btn-dropdown
             class="q-ml-sm"
             icon="add"
-            label="Template"
+            :label="$t('Template')"
             no-caps
             dense
             flat
@@ -55,7 +55,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 @click="openNewReportTemplateForm('markdown')"
               >
                 <q-item-section>
-                  <q-item-label>Markdown Template</q-item-label>
+                  <q-item-label>{{ $t("Markdown Template") }}</q-item-label>
                 </q-item-section>
               </q-item>
 
@@ -65,7 +65,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 @click="openNewReportTemplateForm('html')"
               >
                 <q-item-section>
-                  <q-item-label>HTML Template</q-item-label>
+                  <q-item-label>{{ $t("HTML Template") }}</q-item-label>
                 </q-item-section>
               </q-item>
 
@@ -75,7 +75,7 @@ For details, see: https://license.tacticalrmm.com/ee
                 @click="openNewReportTemplateForm('plaintext')"
               >
                 <q-item-section>
-                  <q-item-label>Plain Text Template</q-item-label>
+                  <q-item-label>{{ $t("Plain Text Template") }}</q-item-label>
                 </q-item-section>
               </q-item>
 
@@ -83,14 +83,14 @@ For details, see: https://license.tacticalrmm.com/ee
 
               <q-item clickable v-close-popup @click="importReportTemplate">
                 <q-item-section>
-                  <q-item-label>Import Report Template</q-item-label>
+                  <q-item-label>{{ $t("Import Report Template") }}</q-item-label>
                 </q-item-section>
               </q-item>
             </q-list>
           </q-btn-dropdown>
           <q-btn
             class="q-ml-sm"
-            label="Base Templates"
+            :label="$t('Base Templates')"
             no-caps
             dense
             flat
@@ -98,7 +98,7 @@ For details, see: https://license.tacticalrmm.com/ee
           />
           <q-btn
             class="q-ml-sm"
-            label="Report Assets"
+            :label="$t('Report Assets')"
             no-caps
             dense
             flat
@@ -106,7 +106,7 @@ For details, see: https://license.tacticalrmm.com/ee
           />
           <q-btn
             class="q-ml-sm"
-            label="Data Queries"
+            :label="$t('Data Queries')"
             no-caps
             dense
             flat
@@ -115,7 +115,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-btn
             @click="openReportSchedules"
             class="q-ml-sm"
-            label="Report Schedules"
+            :label="$t('Report Schedules')"
             no-caps
             dense
             flat
@@ -123,14 +123,14 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-btn
             @click="openReportHistory"
             class="q-ml-sm"
-            label="Report Run History"
+            :label="$t('Report Run History')"
             no-caps
             dense
             flat
           />
           <q-btn
             class="q-ml-sm"
-            label="Shared Templates"
+            :label="$t('Shared Templates')"
             no-caps
             dense
             flat
@@ -140,7 +140,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-input
             v-model="search"
             style="width: 300px"
-            label="Search"
+            :label="$t('Search')"
             dense
             outlined
             clearable
@@ -166,7 +166,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="openEditReportTemplateForm(props.row)"
                 >
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -174,7 +174,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="cloneTemplate(props.row)"
                 >
-                  <q-item-section>Clone</q-item-section>
+                  <q-item-section>{{ $t("Clone") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
@@ -186,7 +186,7 @@ For details, see: https://license.tacticalrmm.com/ee
                     openReport(props.row.id, 'pdf', props.row.depends_on, {})
                   "
                 >
-                  <q-item-section>Open PDF Report</q-item-section>
+                  <q-item-section>{{ $t("Open PDF Report") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -215,7 +215,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="downloadReport(props.row, 'pdf', {})"
                 >
-                  <q-item-section>Download PDF Report</q-item-section>
+                  <q-item-section>{{ $t("Download PDF Report") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -243,11 +243,11 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="scheduleReport(props.row)"
                 >
-                  <q-item-section>Schedule Report</q-item-section>
+                  <q-item-section>{{ $t("Schedule Report") }}</q-item-section>
                 </q-item>
 
                 <q-item v-close-popup clickable @click="emailReport(props.row)">
-                  <q-item-section>Email Report</q-item-section>
+                  <q-item-section>{{ $t("Email Report") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
@@ -257,7 +257,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="exportReport(props.row.id)"
                 >
-                  <q-item-section>Export</q-item-section>
+                  <q-item-section>{{ $t("Export") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
@@ -267,13 +267,13 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="deleteTemplate(props.row)"
                 >
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
 
                 <q-item v-close-popup clickable>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

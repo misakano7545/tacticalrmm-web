@@ -5,7 +5,7 @@
         Install Software
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
@@ -27,7 +27,7 @@
           row-key="name"
         >
           <template v-slot:top-left>
-            <q-input v-model="filter" outlined label="Search" dense clearable>
+            <q-input v-model="filter" outlined :label="$t('Search')" dense clearable>
               <template v-slot:prepend>
                 <q-icon name="search" />
               </template>

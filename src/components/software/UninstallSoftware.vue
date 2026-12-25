@@ -10,18 +10,18 @@
         <q-input class="q-mb-md" dense v-model="uninstallString" />
         <q-input
           style="max-width: 100px"
-          label="Timeout (seconds)"
+          :label="$t('Timeout (seconds)')"
           type="number"
           v-model.number="timeout"
           dense
           :rules="[(val) => !!val || 'Timeout is required']"
         />
-        <q-checkbox v-model="run_as_user" label="Run as user" class="q-mt-sm" />
+        <q-checkbox v-model="run_as_user" :label="$t('Run as user')" class="q-mt-sm" />
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn color="primary" flat label="Cancel" @click="onDialogCancel" />
-        <q-btn color="primary" label="Uninstall" @click="onOKClick" />
+        <q-btn color="primary" flat :label="$t('Cancel')" @click="onDialogCancel" />
+        <q-btn color="primary" :label="$t('Uninstall')" @click="onOKClick" />
       </q-card-actions>
     </q-card>
   </q-dialog>

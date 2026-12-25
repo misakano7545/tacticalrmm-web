@@ -1,14 +1,14 @@
 <template>
   <div>
     <div class="row">
-      <div class="text-subtitle2">Schedules</div>
+      <div class="text-subtitle2">{{ $t("Schedules") }}</div>
       <q-space />
       <q-btn
         size="sm"
         color="grey-5"
         icon="fas fa-plus"
         text-color="black"
-        label="Add Schedule"
+        :label="$t('Add Schedule')"
         @click="openAddScheduleForm"
       />
     </div>
@@ -36,13 +36,13 @@
                 @click="openEditScheduleForm(row)"
               >
                 <q-item-section>
-                  <q-item-label>Edit</q-item-label>
+                  <q-item-label>{{ $t("Edit") }}</q-item-label>
                 </q-item-section>
               </q-item>
 
               <q-item clickable v-close-popup @click="removeSchedule(row)">
                 <q-item-section>
-                  <q-item-label>Delete</q-item-label>
+                  <q-item-label>{{ $t("Delete") }}</q-item-label>
                 </q-item-section>
               </q-item>
 
@@ -50,7 +50,7 @@
 
               <q-item clickable v-close-popup>
                 <q-item-section>
-                  <q-item-label>Close</q-item-label>
+                  <q-item-label>{{ $t("Close") }}</q-item-label>
                 </q-item-section>
               </q-item>
             </q-list>

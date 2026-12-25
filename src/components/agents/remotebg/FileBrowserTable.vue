@@ -168,14 +168,14 @@
             <q-item-section avatar>
               <q-icon name="folder_open" size="18px" />
             </q-item-section>
-            <q-item-section>Open</q-item-section>
+            <q-item-section>{{ $t("Open") }}</q-item-section>
           </q-item>
 
           <q-item clickable v-close-popup @click="emit('download', menuRow!)">
             <q-item-section avatar>
               <q-icon name="download" size="18px" />
             </q-item-section>
-            <q-item-section>Download</q-item-section>
+            <q-item-section>{{ $t("Download") }}</q-item-section>
           </q-item>
 
           <q-item
@@ -194,14 +194,14 @@
             <q-item-section avatar>
               <q-icon name="edit" size="18px" />
             </q-item-section>
-            <q-item-section>Rename</q-item-section>
+            <q-item-section>{{ $t("Rename") }}</q-item-section>
           </q-item>
 
           <q-item clickable v-close-popup @click="emit('delete', menuRow!)">
             <q-item-section avatar>
               <q-icon name="delete" size="18px" color="negative" />
             </q-item-section>
-            <q-item-section class="text-negative">Delete</q-item-section>
+            <q-item-section class="text-negative">{{ $t("Delete") }}</q-item-section>
           </q-item>
 
           <q-separator />
@@ -210,14 +210,14 @@
             <q-item-section avatar>
               <q-icon name="info" size="18px" />
             </q-item-section>
-            <q-item-section>Properties</q-item-section>
+            <q-item-section>{{ $t("Properties") }}</q-item-section>
           </q-item>
 
           <q-item clickable v-close-popup @click="emit('copy-path', menuRow!)">
             <q-item-section avatar>
               <q-icon name="content_copy" size="18px" />
             </q-item-section>
-            <q-item-section>Copy Path</q-item-section>
+            <q-item-section>{{ $t("Copy Path") }}</q-item-section>
           </q-item>
         </q-list>
       </q-menu>
@@ -242,7 +242,7 @@
         dense
         no-caps
         color="primary"
-        label="Clear filter"
+        :label="$t('Clear filter')"
         class="file-browser-empty-state__clear"
         @click="emit('clear-filter')"
       />

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
   <div v-else>
     <q-table
       grid
@@ -26,7 +26,7 @@
         />
         <q-btn
           icon="add"
-          label="Add Note"
+          :label="$t('Add Note')"
           no-caps
           dense
           flat
@@ -63,7 +63,7 @@
                         <q-item-section side>
                           <q-icon name="edit" />
                         </q-item-section>
-                        <q-item-section>Edit</q-item-section>
+                        <q-item-section>{{ $t("Edit") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -74,7 +74,7 @@
                         <q-item-section side>
                           <q-icon name="delete" />
                         </q-item-section>
-                        <q-item-section>Delete</q-item-section>
+                        <q-item-section>{{ $t("Delete") }}</q-item-section>
                       </q-item>
                     </q-list>
                   </q-menu>

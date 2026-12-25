@@ -35,7 +35,7 @@
         :loading="loading"
       >
         <template v-slot:top>
-          <q-btn dense flat icon="add" label="New" @click="showAddDeployment" />
+          <q-btn dense flat icon="add" :label="$t('New')" @click="showAddDeployment" />
         </template>
 
         <template v-slot:body="props">
@@ -50,11 +50,11 @@
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item clickable>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -69,7 +69,7 @@
               formatDate(props.row.created)
             }}</q-td>
             <q-td key="flags" :props="props"
-              ><q-badge color="grey-8" label="View Flags" />
+              ><q-badge color="grey-8" :label="$t('View Flags')" />
               <q-tooltip style="font-size: 12px">{{
                 props.row.install_flags
               }}</q-tooltip>
@@ -81,7 +81,7 @@
                 size="sm"
                 color="primary"
                 icon="content_copy"
-                label="Copy"
+                :label="$t('Copy')"
                 @click="copyLink(props.row)"
               />
             </q-td>

@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         SSO Settings
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -19,7 +19,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <q-card-section>
         <q-checkbox
           dense
-          label="Enable SSO"
+          :label="$t('Enable SSO')"
           v-model="ssoSettings.sso_enabled"
         />
       </q-card-section>
@@ -28,7 +28,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <q-card-section>
         <q-checkbox
           dense
-          label="Block Local User Login"
+          :label="$t('Block Local User Login')"
           v-model="ssoSettings.block_local_user_logon"
           :disable="!ssoSettings.sso_enabled"
           hint="When enabled, only users with SSO accounts can log in, with the exception of local superuser accounts."
@@ -41,10 +41,10 @@ For details, see: https://license.tacticalrmm.com/ee
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn flat label="Cancel" v-close-popup />
+        <q-btn flat :label="$t('Cancel')" v-close-popup />
         <q-btn
           flat
-          label="Submit"
+          :label="$t('Submit')"
           color="primary"
           :loading="loading"
           @click="submit"

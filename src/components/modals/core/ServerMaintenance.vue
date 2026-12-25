@@ -2,7 +2,7 @@
   <q-card style="min-width: 400px">
     <q-card-section class="row">
       <q-card-actions align="left">
-        <div class="text-h6">Server Maintenance</div>
+        <div class="text-h6">{{ $t("Server Maintenance") }}</div>
       </q-card-actions>
       <q-space />
       <q-card-actions align="right">
@@ -16,7 +16,7 @@
             :rules="[(val) => !!val || '*Required']"
             outlined
             options-dense
-            label="Actions"
+            :label="$t('Actions')"
             v-model="action"
             :options="actions"
             emit-value
@@ -26,24 +26,24 @@
         </q-card-section>
 
         <q-card-section v-if="action === 'prune_db'">
-          <q-checkbox v-model="prune_tables" val="audit_logs" label="Audit Log">
-            <q-tooltip>Removes agent check results</q-tooltip>
+          <q-checkbox v-model="prune_tables" val="audit_logs" :label="$t('Audit Log')">
+            <q-tooltip>{{ $t("Removes agent check results") }}</q-tooltip>
           </q-checkbox>
           <q-checkbox
             v-model="prune_tables"
             val="pending_actions"
-            label="Pending Actions"
+            :label="$t('Pending Actions')"
           >
-            <q-tooltip>Removes completed pending actions</q-tooltip>
+            <q-tooltip>{{ $t("Removes completed pending actions") }}</q-tooltip>
           </q-checkbox>
-          <q-checkbox v-model="prune_tables" val="alerts" label="Alerts">
-            <q-tooltip>Removes all alerts</q-tooltip>
+          <q-checkbox v-model="prune_tables" val="alerts" :label="$t('Alerts')">
+            <q-tooltip>{{ $t("Removes all alerts") }}</q-tooltip>
           </q-checkbox>
         </q-card-section>
 
         <q-card-actions align="left">
           <q-btn
-            label="Submit"
+            :label="$t('Submit')"
             color="primary"
             type="submit"
             class="full-width"

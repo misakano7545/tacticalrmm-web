@@ -1,6 +1,6 @@
 <template>
   <div v-if="mode === 'active'" class="row q-gutter-xs" :class="wrapClass">
-    <q-btn dense flat no-caps size="sm" label="Pause" @click="emit('pause')">
+    <q-btn dense flat no-caps size="sm" :label="$t('Pause')" @click="emit('pause')">
       <q-tooltip v-if="pauseTooltip">{{ pauseTooltip }}</q-tooltip>
     </q-btn>
     <q-btn
@@ -9,7 +9,7 @@
       no-caps
       size="sm"
       color="negative"
-      label="Cancel"
+      :label="$t('Cancel')"
       @click="emit('cancel')"
     >
       <q-tooltip v-if="cancelTooltip">{{ cancelTooltip }}</q-tooltip>
@@ -24,7 +24,7 @@
       no-caps
       size="sm"
       color="primary"
-      label="Select file"
+      :label="$t('Select file')"
       :disable="resumeDisabled"
       @click="emit('select-file')"
     >
@@ -39,7 +39,7 @@
       no-caps
       size="sm"
       color="primary"
-      label="Resume"
+      :label="$t('Resume')"
       :disable="resumeDisabled"
       @click="emit('resume')"
     >
@@ -53,12 +53,12 @@
       no-caps
       size="sm"
       color="negative"
-      label="Cancel"
+      :label="$t('Cancel')"
       @click="emit('cancel')"
     >
       <q-tooltip v-if="cancelTooltip">{{ cancelTooltip }}</q-tooltip>
     </q-btn>
-    <q-btn dense flat no-caps size="sm" label="Hide" @click="emit('hide')">
+    <q-btn dense flat no-caps size="sm" :label="$t('Hide')" @click="emit('hide')">
       <q-tooltip>{{ TRANSFER_TOOLTIP_HIDE_PAUSED }}</q-tooltip>
     </q-btn>
   </div>

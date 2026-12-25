@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!selectedAgent" class="q-pa-sm">No agent selected</div>
+  <div v-if="!selectedAgent" class="q-pa-sm">{{ $t("No agent selected") }}</div>
   <div v-else-if="!summary && loading" class="q-pa-md flex flex-center">
     <q-circular-progress
       indeterminate
@@ -25,7 +25,7 @@
         :color="dash_negative_color"
         class="q-mr-sm"
       >
-        <q-tooltip>Agent overdue</q-tooltip>
+        <q-tooltip>{{ $t("Agent overdue") }}</q-tooltip>
       </q-icon>
       <q-icon
         v-else-if="summary.status === 'offline'"
@@ -54,7 +54,7 @@
       <q-btn
         dense
         flat
-        label="Popout"
+        :label="$t('Popout')"
         icon="open_in_new"
         size="md"
         no-caps
@@ -64,14 +64,14 @@
       <q-btn
         dense
         flat
-        label="Take Control"
+        :label="$t('Take Control')"
         icon="computer"
         size="md"
         no-caps
         class="q-mr-sm"
         @click="runTakeControl(selectedAgent)"
       />
-      <q-btn-dropdown dense flat size="md" no-caps label="Actions">
+      <q-btn-dropdown dense flat size="md" no-caps :label="$t('Actions')">
         <AgentActionMenu :agent="summary" />
       </q-btn-dropdown>
     </q-bar>
@@ -79,7 +79,7 @@
     <div class="row">
       <div class="col-4">
         <!-- left -->
-        <span class="text-subtitle2 text-bold">Hardware Details</span>
+        <span class="text-subtitle2 text-bold">{{ $t("Hardware Details") }}</span>
         <q-list dense>
           <q-item>
             <q-item-section avatar>
@@ -136,7 +136,7 @@
         </q-list>
       </div>
       <div class="col-2">
-        <span class="text-subtitle2 text-bold">Checks Status</span>
+        <span class="text-subtitle2 text-bold">{{ $t("Checks Status") }}</span>
         <br />
         <div v-if="summary.checks.total !== 0">
           <q-chip v-if="summary.checks.passing" square size="lg">
@@ -191,7 +191,7 @@
             synchronization</span
           >
         </div>
-        <div v-else>No checks</div>
+        <div v-else>{{ $t("No checks") }}</div>
 
         <span
           v-if="customFields.length > 0"
@@ -210,7 +210,7 @@
       <div class="col-1"></div>
       <!-- right -->
       <div class="col-3">
-        <span class="text-subtitle2 text-bold">Disks</span>
+        <span class="text-subtitle2 text-bold">{{ $t("Disks") }}</span>
         <div v-for="disk in disks" :key="disk.device">
           <span>{{ disk.device }} ({{ disk.fstype }})</span>
           <q-linear-progress

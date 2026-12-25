@@ -13,7 +13,7 @@
       <q-btn
         v-if="!!selectedPolicy"
         icon="add"
-        label="Add Task"
+        :label="$t('Add Task')"
         no-caps
         dense
         flat
@@ -42,20 +42,20 @@
             <span v-if="!selectedPolicy"
               >Click on a policy to see the tasks</span
             >
-            <span v-else>There are no tasks added to this policy</span>
+            <span v-else>{{ $t("There are no tasks added to this policy") }}</span>
           </div>
         </template>
         <!-- header slots -->
         <template v-slot:header-cell-enabled="props">
           <q-th auto-width :props="props">
-            <small>Enabled</small>
+            <small>{{ $t("Enabled") }}</small>
           </q-th>
         </template>
 
         <template v-slot:header-cell-smsalert="props">
           <q-th auto-width :props="props">
             <q-icon name="phone_android" size="1.5em">
-              <q-tooltip>SMS Alert</q-tooltip>
+              <q-tooltip>{{ $t("SMS Alert") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
@@ -63,14 +63,14 @@
         <template v-slot:header-cell-emailalert="props">
           <q-th auto-width :props="props">
             <q-icon name="email" size="1.5em">
-              <q-tooltip>Email Alert</q-tooltip>
+              <q-tooltip>{{ $t("Email Alert") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
         <template v-slot:header-cell-dashboardalert="props">
           <q-th auto-width :props="props">
             <q-icon name="notifications" size="1.5em">
-              <q-tooltip>Dashboard Alert</q-tooltip>
+              <q-tooltip>{{ $t("Dashboard Alert") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
@@ -78,7 +78,7 @@
         <template v-slot:header-cell-collector="props">
           <q-th auto-width :props="props">
             <q-icon name="mdi-database-arrow-up" size="1.5em">
-              <q-tooltip>Collector Task</q-tooltip>
+              <q-tooltip>{{ $t("Collector Task") }}</q-tooltip>
             </q-icon>
           </q-th>
         </template>
@@ -93,7 +93,7 @@
                   <q-item-section side>
                     <q-icon name="play_arrow" />
                   </q-item-section>
-                  <q-item-section>Run task now</q-item-section>
+                  <q-item-section>{{ $t("Run task now") }}</q-item-section>
                 </q-item>
                 <q-item
                   clickable
@@ -103,24 +103,24 @@
                   <q-item-section side>
                     <q-icon name="edit" />
                   </q-item-section>
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
                 <q-item clickable v-close-popup @click="deleteTask(props.row)">
                   <q-item-section side>
                     <q-icon name="delete" />
                   </q-item-section>
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item clickable v-close-popup @click="showStatus(props.row)">
                   <q-item-section side>
                     <q-icon name="sync" />
                   </q-item-section>
-                  <q-item-section>Policy Status</q-item-section>
+                  <q-item-section>{{ $t("Policy Status") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item clickable v-close-popup>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

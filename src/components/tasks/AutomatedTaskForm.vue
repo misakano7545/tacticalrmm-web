@@ -9,11 +9,11 @@
         }}
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section v-if="scriptOptions.length === 0">
-        <p>You need to upload a script first</p>
+        <p>{{ $t("You need to upload a script first") }}</p>
         <p>Settings -> Script Manager</p>
       </q-card-section>
       <q-stepper v-else v-model="step" ref="stepper" color="primary" animated>
@@ -30,7 +30,7 @@
                 filled
                 dense
                 v-model="state.name"
-                label="Descriptive name of task"
+                :label="$t('Descriptive name of task')"
                 hide-bottom-space
               />
             </q-card-section>
@@ -46,7 +46,7 @@
             <q-card-section>
               <q-checkbox
                 dense
-                label="Collector Task"
+                :label="$t('Collector Task')"
                 v-model="collector"
                 class="q-pb-sm"
                 @update:model-value="
@@ -59,7 +59,7 @@
                 :rules="[(val) => !!val || '*Required']"
                 v-model="state.custom_field"
                 :options="customFieldOptions"
-                label="Custom Field to update"
+                :label="$t('Custom Field to update')"
                 filled
                 mapOptions
                 :hint="
@@ -72,7 +72,7 @@
               <q-checkbox
                 v-if="collector"
                 dense
-                label="Save all output"
+                :label="$t('Save all output')"
                 v-model="state.collector_all_output"
                 class="q-py-sm"
               />
@@ -81,7 +81,7 @@
               <tactical-dropdown
                 v-model="state.alert_severity"
                 :options="severityOptions"
-                label="Alert Severity"
+                :label="$t('Alert Severity')"
                 filled
                 mapOptions
                 :rules="[(val) => !!val || '*Required']"
@@ -113,7 +113,7 @@
                 <tactical-dropdown
                   v-if="actionType === 'script'"
                   class="col-3"
-                  label="Select script"
+                  :label="$t('Select script')"
                   v-model="script"
                   :options="scriptOptions"
                   filled
@@ -125,7 +125,7 @@
                   v-if="actionType === 'script'"
                   class="col-3"
                   dense
-                  label="Script Arguments (press Enter after typing each argument)"
+                  :label="$t('Script Arguments (press Enter after typing each argument)')"
                   filled
                   v-model="defaultArgs"
                   use-input
@@ -158,12 +158,12 @@
                   dense
                   v-model.number="defaultTimeout"
                   type="number"
-                  label="Timeout (seconds)"
+                  :label="$t('Timeout (seconds)')"
                 />
 
                 <q-input
                   v-if="actionType === 'cmd'"
-                  label="Command"
+                  :label="$t('Command')"
                   v-model="command"
                   dense
                   filled
@@ -176,7 +176,7 @@
                   dense
                   v-model.number="defaultTimeout"
                   type="number"
-                  label="Timeout (seconds)"
+                  :label="$t('Timeout (seconds)')"
                 />
                 <q-option-group
                   v-if="actionType === 'cmd'"
@@ -197,7 +197,7 @@
                   flat
                   dense
                   icon="add"
-                  label="Add"
+                  :label="$t('Add')"
                   color="primary"
                 />
               </div>
@@ -206,7 +206,7 @@
               <q-input
                 v-model="custom_shell"
                 outlined
-                label="Custom shell"
+                :label="$t('Custom shell')"
                 stack-label
                 placeholder="/usr/bin/python3"
               />
@@ -215,11 +215,11 @@
               Actions:
               <q-checkbox
                 class="float-right"
-                label="Continue on Errors"
+                :label="$t('Continue on Errors')"
                 v-model="state.continue_on_error"
                 dense
               >
-                <q-tooltip>Continue task if an action fails</q-tooltip>
+                <q-tooltip>{{ $t("Continue task if an action fails") }}</q-tooltip>
               </q-checkbox>
             </div>
             <div class="q-pt-sm" style="height: 150px">
@@ -294,7 +294,7 @@
               <q-card-section>
                 <q-option-group
                   v-model="state.task_type"
-                  label="Task run type"
+                  :label="$t('Task run type')"
                   :options="taskTypeOptions"
                   dense
                   inline
@@ -339,10 +339,10 @@
                   type="datetime-local"
                   dense
                   stack-label
-                  label="Expires on"
+                  :label="$t('Expires on')"
                   filled
                   v-model="state.expire_date"
-                  hint="Agent timezone will be used"
+                  :hint="$t('Agent timezone will be used')"
                 />
               </q-card-section>
 
@@ -377,13 +377,13 @@
                   ]"
                   dense
                   type="number"
-                  label="Run every"
+                  :label="$t('Run every')"
                   v-model.number="state.daily_interval"
                   filled
                   class="col-6 q-pa-sm"
                 >
                   <template v-slot:append>
-                    <span class="text-subtitle2">days</span>
+                    <span class="text-subtitle2">{{ $t("days") }}</span>
                   </template>
                 </q-input>
                 <div class="col-6 q-pa-sm"></div>
@@ -402,12 +402,12 @@
                   ]"
                   class="col-6 q-pa-sm"
                   dense
-                  label="Run every"
+                  :label="$t('Run every')"
                   v-model="state.weekly_interval"
                   filled
                 >
                   <template v-slot:append>
-                    <span class="text-subtitle2">weeks</span>
+                    <span class="text-subtitle2">{{ $t("weeks") }}</span>
                   </template>
                 </q-input>
 
@@ -449,7 +449,7 @@
                   options-dense
                   v-model="state.monthly_months_of_year"
                   :options="monthOptions"
-                  label="Run on Months"
+                  :label="$t('Run on Months')"
                   multiple
                   emit-value
                   map-options
@@ -457,7 +457,7 @@
                   <template v-slot:before-options>
                     <q-item>
                       <q-item-section>
-                        <q-item-label>All months</q-item-label>
+                        <q-item-label>{{ $t("All months") }}</q-item-label>
                       </q-item-section>
                       <q-item-section side>
                         <q-checkbox
@@ -500,7 +500,7 @@
                   options-dense
                   v-model="state.monthly_days_of_month"
                   :options="dayOfMonthOptions"
-                  label="Run on Days"
+                  :label="$t('Run on Days')"
                   multiple
                   emit-value
                   map-options
@@ -508,7 +508,7 @@
                   <template v-slot:before-options>
                     <q-item>
                       <q-item-section>
-                        <q-item-label>All days</q-item-label>
+                        <q-item-label>{{ $t("All days") }}</q-item-label>
                       </q-item-section>
                       <q-item-section side>
                         <q-checkbox
@@ -553,7 +553,7 @@
                   options-dense
                   v-model="state.monthly_weeks_of_month"
                   :options="weekOptions"
-                  label="Run on weeks"
+                  :label="$t('Run on weeks')"
                   multiple
                   emit-value
                   map-options
@@ -586,7 +586,7 @@
                   options-dense
                   v-model="state.run_time_bit_weekdays"
                   :options="dayOfWeekOptions"
-                  label="Run on days"
+                  :label="$t('Run on days')"
                   multiple
                   emit-value
                   map-options
@@ -594,7 +594,7 @@
                   <template v-slot:before-options>
                     <q-item>
                       <q-item-section>
-                        <q-item-label>All days</q-item-label>
+                        <q-item-label>{{ $t("All days") }}</q-item-label>
                       </q-item-section>
                       <q-item-section side>
                         <q-checkbox
@@ -636,17 +636,15 @@
                 "
                 class="row"
               >
-                <div v-if="!isPosix" class="col-12 text-h6">
-                  Advanced Settings (Windows only)
-                </div>
+                <div v-if="!isPosix" class="col-12 text-h6">{{ $t("Advanced Settings (Windows only)") }}</div>
                 <q-input
                   v-if="!isPosix"
                   class="col-6 q-pa-sm"
                   dense
-                  label="Repeat task every"
+                  :label="$t('Repeat task every')"
                   filled
                   v-model="state.task_repetition_interval"
-                  placeholder="e.g. 30m (30 minutes) or 1h (1 hour)"
+                  :placeholder="$t('e.g. 30m (30 minutes) or 1h (1 hour)')"
                   lazy-rules
                   :rules="[
                     (val) =>
@@ -661,10 +659,10 @@
                   :disable="!state.task_repetition_interval"
                   class="col-6 q-pa-sm"
                   dense
-                  label="Task repeat duration"
+                  :label="$t('Task repeat duration')"
                   filled
                   v-model="state.task_repetition_duration"
-                  placeholder="e.g. 6h (6 hours) or 1d (1 day)"
+                  :placeholder="$t('e.g. 6h (6 hours) or 1d (1 day)')"
                   lazy-rules
                   :rules="[
                     (val) =>
@@ -686,7 +684,7 @@
                   class="col-6 q-pa-sm"
                   dense
                   v-model="state.stop_task_at_duration_end"
-                  label="Stop all tasks at the end of duration"
+                  :label="$t('Stop all tasks at the end of duration')"
                 />
                 <div class="col-6"></div>
 
@@ -694,10 +692,10 @@
                   v-if="!isPosix"
                   class="col-6 q-pa-sm"
                   dense
-                  label="Random task delay"
+                  :label="$t('Random task delay')"
                   filled
                   v-model="state.random_task_delay"
-                  placeholder="e.g. 2m (2 minutes) or 1h (1 hour)"
+                  :placeholder="$t('e.g. 2m (2 minutes) or 1h (1 hour)')"
                   lazy-rules
                   :rules="[
                     (val) =>
@@ -713,9 +711,9 @@
                   class="col-6 q-pa-sm"
                   dense
                   v-model="state.remove_if_not_scheduled"
-                  label="Delete task if not scheduled for 30 days"
+                  :label="$t('Delete task if not scheduled for 30 days')"
                 >
-                  <q-tooltip>Must set an expire date</q-tooltip>
+                  <q-tooltip>{{ $t("Must set an expire date") }}</q-tooltip>
                 </q-checkbox>
                 <div class="col-6"></div>
                 <q-checkbox
@@ -724,7 +722,7 @@
                   class="col-6 q-pa-sm"
                   dense
                   v-model="state.run_asap_after_missed"
-                  label="Run task ASAP after a scheduled start is missed"
+                  :label="$t('Run task ASAP after a scheduled start is missed')"
                 />
 
                 <div class="col-6"></div>
@@ -732,7 +730,7 @@
                 <tactical-dropdown
                   v-if="!isPosix"
                   class="col-6 q-pa-sm"
-                  label="Task instance policy"
+                  :label="$t('Task instance policy')"
                   :options="taskInstancePolicyOptions"
                   v-model="state.task_instance_policy"
                   filled
@@ -751,7 +749,7 @@
                   v-model="state.assigned_check"
                   filled
                   :options="checkOptions"
-                  label="Select Check"
+                  :label="$t('Select Check')"
                   mapOptions
                   filterable
                 />
@@ -761,10 +759,10 @@
         </q-step>
       </q-stepper>
       <q-card-actions align="right">
-        <q-btn flat label="Cancel" v-close-popup />
+        <q-btn flat :label="$t('Cancel')" v-close-popup />
         <q-btn
           v-if="step > 1"
-          label="Back"
+          :label="$t('Back')"
           @click="$refs.stepper.previous()"
           color="primary"
           flat
@@ -778,7 +776,7 @@
             )
           "
           color="primary"
-          label="Next"
+          :label="$t('Next')"
           flat
         />
         <q-btn

@@ -12,7 +12,7 @@
         <tactical-dropdown
           :rules="[(val) => !!val || '*Required']"
           outlined
-          label="Site"
+          :label="$t('Site')"
           v-model="state.site"
           :options="siteOptions"
           mapOptions
@@ -20,51 +20,51 @@
         />
       </q-card-section>
       <q-card-section>
-        <div class="q-pl-sm">Agent Type</div>
+        <div class="q-pl-sm">{{ $t("Agent Type") }}</div>
         <q-radio
           v-model="state.agenttype"
           val="server"
-          label="Server"
+          :label="$t('Server')"
           @update:model-value="power = false"
         />
         <q-radio
           v-model="state.agenttype"
           val="workstation"
-          label="Workstation"
+          :label="$t('Workstation')"
         />
       </q-card-section>
       <q-card-section>
         <q-input
           type="datetime-local"
           dense
-          label="Expiry"
+          :label="$t('Expiry')"
           stack-label
           filled
           v-model="state.expires"
         />
       </q-card-section>
       <q-card-section class="q-gutter-sm">
-        <q-checkbox v-model="state.rdp" dense label="Enable RDP" />
-        <q-checkbox v-model="state.ping" dense label="Enable Ping" />
+        <q-checkbox v-model="state.rdp" dense :label="$t('Enable RDP')" />
+        <q-checkbox v-model="state.ping" dense :label="$t('Enable Ping')" />
         <q-checkbox
           v-model="state.power"
           dense
           v-show="state.agenttype === 'workstation'"
-          label="Disable sleep/hibernate"
+          :label="$t('Disable sleep/hibernate')"
         />
       </q-card-section>
       <q-card-section>
-        <div class="q-pl-sm">Arch</div>
+        <div class="q-pl-sm">{{ $t("Arch") }}</div>
         <q-radio v-model="state.goarch" :val="GOARCH_AMD64" label="64 bit" />
         <q-radio v-model="state.goarch" :val="GOARCH_i386" label="32 bit" />
       </q-card-section>
       <q-card-actions align="right">
-        <q-btn dense flat label="Cancel" v-close-popup />
+        <q-btn dense flat :label="$t('Cancel')" v-close-popup />
         <q-btn
           :loading="loading"
           dense
           flat
-          label="Create"
+          :label="$t('Create')"
           color="primary"
           @click="submit"
         />

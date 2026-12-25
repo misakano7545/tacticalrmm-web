@@ -4,9 +4,7 @@
     :class="{ 'download-progress-section--dark': $q.dark.isActive }"
   >
     <div class="row items-center justify-between q-mb-xs">
-      <div class="text-subtitle2 text-weight-medium download-progress-title">
-        Download
-      </div>
+      <div class="text-subtitle2 text-weight-medium download-progress-title">{{ $t("Download") }}</div>
       <FileBrowserTransferQueueActions
         :mode="actionMode"
         :pause-tooltip="TRANSFER_TOOLTIP_PAUSE"

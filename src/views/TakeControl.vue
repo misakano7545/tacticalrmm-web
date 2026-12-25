@@ -10,14 +10,14 @@
         class="q-mr-md"
         color="primary"
         size="sm"
-        label="Restart Connection"
+        :label="$t('Restart Connection')"
         icon="refresh"
         @click="restartMeshService"
       />
       <q-btn
         :color="dash_negative_color"
         size="sm"
-        label="Recover Connection"
+        :label="$t('Recover Connection')"
         icon="fas fa-first-aid"
         @click="repairMeshCentral"
       />

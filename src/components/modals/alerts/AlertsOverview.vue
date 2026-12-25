@@ -13,17 +13,17 @@
         Alerts Overview
         <q-space />
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
-      <div class="text-h6 q-pl-sm q-pt-sm">Filter</div>
+      <div class="text-h6 q-pl-sm q-pt-sm">{{ $t("Filter") }}</div>
       <div class="row">
         <div class="q-pa-sm col-3">
           <q-select
             v-model="clientFilter"
             :options="clientsOptions"
-            label="Clients"
+            :label="$t('Clients')"
             multiple
             outlined
             dense
@@ -36,7 +36,7 @@
           <q-select
             v-model="severityFilter"
             :options="severityOptions"
-            label="Severity"
+            :label="$t('Severity')"
             multiple
             outlined
             dense
@@ -50,7 +50,7 @@
             outlined
             dense
             v-model="timeFilter"
-            label="Time"
+            :label="$t('Time')"
             emit-value
             map-options
             :options="timeOptions"
@@ -61,17 +61,17 @@
             outlined
             dense
             v-model="includeSnoozed"
-            label="Include snoozed"
+            :label="$t('Include snoozed')"
           />
           <q-checkbox
             outlined
             dense
             v-model="includeResolved"
-            label="Include resolved"
+            :label="$t('Include resolved')"
           />
         </div>
         <div class="q-pa-sm col-2">
-          <q-btn color="primary" label="Search" @click="search" />
+          <q-btn color="primary" :label="$t('Search')" @click="search" />
         </div>
       </div>
 
@@ -98,11 +98,11 @@
           virtual-scroll
         >
           <template v-slot:top>
-            <div class="col-1 q-table__title">Alerts</div>
+            <div class="col-1 q-table__title">{{ $t("Alerts") }}</div>
 
             <q-btn-dropdown
               flat
-              label="Bulk Actions"
+              :label="$t('Bulk Actions')"
               :disable="selectedAlerts.length === 0 || includeResolved"
             >
               <q-list dense>
@@ -115,7 +115,7 @@
                     <q-icon name="alarm_off" />
                   </q-item-section>
                   <q-item-section>
-                    <q-item-label>Snooze alerts</q-item-label>
+                    <q-item-label>{{ $t("Snooze alerts") }}</q-item-label>
                   </q-item-section>
                 </q-item>
                 <q-item
@@ -127,7 +127,7 @@
                     <q-icon name="flag" />
                   </q-item-section>
                   <q-item-section>
-                    <q-item-label>Resolve alerts</q-item-label>
+                    <q-item-label>{{ $t("Resolve alerts") }}</q-item-label>
                   </q-item-section>
                 </q-item>
               </q-list>
@@ -143,7 +143,7 @@
                 class="cursor-pointer"
                 @click="showScriptOutput(props.row, true)"
               >
-                <q-tooltip>Show failure action run results</q-tooltip>
+                <q-tooltip>{{ $t("Show failure action run results") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-if="props.row.resolved_action_run"
@@ -152,7 +152,7 @@
                 class="cursor-pointer"
                 @click="showScriptOutput(props.row, false)"
               >
-                <q-tooltip>Show resolved action run results</q-tooltip>
+                <q-tooltip>{{ $t("Show resolved action run results") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-if="!props.row.resolved && !props.row.snoozed"
@@ -161,7 +161,7 @@
                 class="cursor-pointer"
                 @click="snoozeAlert(props.row)"
               >
-                <q-tooltip>Snooze alert</q-tooltip>
+                <q-tooltip>{{ $t("Snooze alert") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-else-if="!props.row.resolved && props.row.snoozed"
@@ -170,7 +170,7 @@
                 class="cursor-pointer"
                 @click="unsnoozeAlert(props.row)"
               >
-                <q-tooltip>Unsnooze alert</q-tooltip>
+                <q-tooltip>{{ $t("Unsnooze alert") }}</q-tooltip>
               </q-icon>
               <q-icon
                 v-if="!props.row.resolved"
@@ -179,7 +179,7 @@
                 class="cursor-pointer"
                 @click="resolveAlert(props.row)"
               >
-                <q-tooltip>Resolve alert</q-tooltip>
+                <q-tooltip>{{ $t("Resolve alert") }}</q-tooltip>
               </q-icon>
             </q-td>
           </template>

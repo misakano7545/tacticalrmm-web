@@ -11,26 +11,26 @@ For details, see: https://license.tacticalrmm.com/ee
         Data Query Select
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-card-section>
         <tactical-dropdown
           v-model="selectedQuery"
           :options="queryOptions"
-          label="Data Queries"
+          :label="$t('Data Queries')"
           outlined
         />
       </q-card-section>
       <q-card-actions>
         <q-space />
-        <q-btn dense flat label="Cancel" v-close-popup />
+        <q-btn dense flat :label="$t('Cancel')" v-close-popup />
         <q-btn
           :loading="loading"
           @click="submit"
           dense
           flat
-          label="Select"
+          :label="$t('Select')"
           color="primary"
         />
       </q-card-actions>

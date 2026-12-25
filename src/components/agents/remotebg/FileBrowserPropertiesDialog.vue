@@ -5,7 +5,7 @@
   >
     <q-card class="fb-props-card">
       <q-card-section class="fb-props-header">
-        <div class="text-h6">Properties</div>
+        <div class="text-h6">{{ $t("Properties") }}</div>
         <div v-if="item?.name" class="fb-props-title-row">
           <div class="fb-props-title-leading" aria-hidden="true">
             <q-icon
@@ -29,7 +29,7 @@
               aria-label="Copy name"
               @click="copyText(item.name, 'Name copied to clipboard.')"
             >
-              <q-tooltip>Copy name</q-tooltip>
+              <q-tooltip>{{ $t("Copy name") }}</q-tooltip>
             </q-btn>
           </div>
         </div>
@@ -55,7 +55,7 @@
         <div class="fb-props-grid">
           <template v-if="item.type === 'folder'">
             <div class="fb-props-label">Type:</div>
-            <div class="fb-props-value">File folder</div>
+            <div class="fb-props-value">{{ $t("File folder") }}</div>
 
             <div class="fb-props-label">Location:</div>
             <div class="fb-props-value fb-props-path-row">
@@ -73,7 +73,7 @@
                 aria-label="Copy location"
                 @click="copyText(locationText, 'Path copied to clipboard.')"
               >
-                <q-tooltip>Copy location</q-tooltip>
+                <q-tooltip>{{ $t("Copy location") }}</q-tooltip>
               </q-btn>
             </div>
 
@@ -124,7 +124,7 @@
                 aria-label="Copy location"
                 @click="copyText(locationText, 'Path copied to clipboard.')"
               >
-                <q-tooltip>Copy location</q-tooltip>
+                <q-tooltip>{{ $t("Copy location") }}</q-tooltip>
               </q-btn>
             </div>
 
@@ -167,7 +167,7 @@
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn flat label="Close" color="primary" v-close-popup />
+        <q-btn flat :label="$t('Close')" color="primary" v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>

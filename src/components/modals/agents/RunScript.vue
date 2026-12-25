@@ -33,7 +33,7 @@
           >
         </q-btn>
         <q-btn dense flat icon="close" v-close-popup>
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit.prevent="sendScript">
@@ -42,7 +42,7 @@
             :rules="[(val: number) => !!val || '*Required']"
             v-model="state.script"
             :options="filterByPlatformOptions"
-            label="Select script"
+            :label="$t('Select script')"
             outlined
             mapOptions
             filterable
@@ -68,7 +68,7 @@
         <q-card-section>
           <tactical-dropdown
             v-model="state.args"
-            label="Script Arguments (press Enter after typing each argument)"
+            :label="$t('Script Arguments (press Enter after typing each argument)')"
             filled
             use-input
             multiple
@@ -104,13 +104,13 @@
               dense
               v-model="state.emailMode"
               val="default"
-              label="Use email addresses from global settings"
+              :label="$t('Use email addresses from global settings')"
             />
             <q-radio
               dense
               v-model="state.emailMode"
               val="custom"
-              label="Custom emails"
+              :label="$t('Custom emails')"
             />
           </div>
         </q-card-section>
@@ -119,7 +119,7 @@
         >
           <tactical-dropdown
             v-model="state.emails"
-            label="Email recipients (press Enter after typing each email)"
+            :label="$t('Email recipients (press Enter after typing each email)')"
             filled
             use-input
             multiple
@@ -134,17 +134,17 @@
             outlined
             v-model="state.custom_field"
             :options="customFieldOptions"
-            label="Select custom field"
+            :label="$t('Select custom field')"
             mapOptions
             filterable
           />
-          <q-checkbox v-model="state.save_all_output" label="Save all output" />
+          <q-checkbox v-model="state.save_all_output" :label="$t('Save all output')" />
         </q-card-section>
         <q-card-section>
           <q-checkbox
             v-if="agent.plat === 'windows' && !state.run_on_server"
             v-model="state.run_as_user"
-            label="Run As User"
+            :label="$t('Run As User')"
           >
             <q-tooltip>{{ runAsUserToolTip }}</q-tooltip>
           </q-checkbox>
@@ -152,7 +152,7 @@
             v-if="!hosted"
             :disable="!server_scripts_enabled"
             v-model="state.run_on_server"
-            label="Run On Server"
+            :label="$t('Run On Server')"
             @update:model-value="ret = null"
           >
             <q-tooltip v-if="!server_scripts_enabled"
@@ -172,7 +172,7 @@
             outlined
             type="number"
             style="max-width: 150px"
-            label="Timeout (seconds)"
+            :label="$t('Timeout (seconds)')"
             stack-label
             :rules="[
               (val) => !!val || '*Required',
@@ -181,11 +181,11 @@
           />
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn label="Cancel" v-close-popup />
+          <q-btn :label="$t('Cancel')" v-close-popup />
           <q-btn
             :loading="loading"
             :disabled="loading"
-            label="Run"
+            :label="$t('Run')"
             color="primary"
             type="submit"
           />

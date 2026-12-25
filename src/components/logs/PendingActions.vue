@@ -66,11 +66,11 @@
                   <q-item-section side>
                     <q-icon name="fas fa-trash-alt" size="xs" />
                   </q-item-section>
-                  <q-item-section>Cancel Action</q-item-section>
+                  <q-item-section>{{ $t("Cancel Action") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item clickable v-close-popup>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -108,7 +108,7 @@
                 color="primary"
                 icon="preview"
                 size="sm"
-                label="View output"
+                :label="$t('View output')"
                 @click="showOutput(props.row.details.output)"
               />
             </q-td>

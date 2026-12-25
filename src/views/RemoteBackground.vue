@@ -10,29 +10,29 @@
       align="left"
       narrow-indicator
     >
-      <q-tab name="terminal" icon="fas fa-terminal" label="Terminal" />
+      <q-tab name="terminal" icon="fas fa-terminal" :label="$t('Terminal')" />
       <q-tab
         name="filebrowser"
         icon="far fa-folder-open"
-        label="File Browser"
+        :label="$t('File Browser')"
       />
       <q-tab
         v-if="$route.query.agentPlatform === 'windows'"
         name="services"
         icon="fas fa-cogs"
-        label="Services"
+        :label="$t('Services')"
       />
-      <q-tab name="processes" icon="fas fa-chart-area" label="Processes" />
+      <q-tab name="processes" icon="fas fa-chart-area" :label="$t('Processes')" />
       <q-tab
         v-if="$route.query.agentPlatform === 'windows'"
         name="eventlog"
         icon="fas fa-clipboard-list"
-        label="Event Log"
+        :label="$t('Event Log')"
       />
       <q-tab v-if="$route.query.agentPlatform === 'windows'" name="registry">
         <div class="flex items-center text-weight-bold text-subtitle2">
           <q-icon :name="`img:${registryIcon}`" size="25px" />
-          <span class="q-ml-sm font">Registry</span>
+          <span class="q-ml-sm font">{{ $t("Registry") }}</span>
         </div>
       </q-tab>
     </q-tabs>
@@ -130,7 +130,7 @@
         unelevated
         no-caps
         color="primary"
-        label="Retry"
+        :label="$t('Retry')"
         @click="retryFileBrowserDefaults"
       />
     </div>

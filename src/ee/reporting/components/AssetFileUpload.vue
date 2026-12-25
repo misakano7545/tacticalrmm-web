@@ -11,13 +11,13 @@ For details, see: https://license.tacticalrmm.com/ee
         File Upload
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <div class="q-pa-md column items-start q-gutter-y-md">
         <q-file
           v-model="files"
-          label="Select files"
+          :label="$t('Select files')"
           outlined
           multiple
           :clearable="!loading"
@@ -41,10 +41,10 @@ For details, see: https://license.tacticalrmm.com/ee
         </q-file>
       </div>
       <q-card-actions align="right">
-        <q-btn v-close-popup dense flat label="Cancel" />
+        <q-btn v-close-popup dense flat :label="$t('Cancel')" />
         <q-btn
           color="primary"
-          label="Upload"
+          :label="$t('Upload')"
           dense
           flat
           :loading="loading"

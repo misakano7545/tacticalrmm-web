@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         Select Report Dependencies
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -56,12 +56,12 @@ For details, see: https://license.tacticalrmm.com/ee
       </q-card-section>
 
       <q-card-actions align="right">
-        <q-btn v-close-popup dense flat label="Cancel" />
+        <q-btn v-close-popup dense flat :label="$t('Cancel')" />
         <q-btn
           :loading="loading"
           dense
           flat
-          label="Submit"
+          :label="$t('Submit')"
           color="primary"
           @click="submit"
         />

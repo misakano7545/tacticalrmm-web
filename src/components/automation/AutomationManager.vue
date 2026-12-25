@@ -14,13 +14,13 @@
           />Automation Manager
           <q-space />
           <q-btn dense flat icon="close" v-close-popup>
-            <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+            <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
           </q-btn>
         </q-bar>
         <q-card-section>
           <div class="q-gutter-sm">
             <q-btn
-              label="New"
+              :label="$t('New')"
               dense
               flat
               push
@@ -30,7 +30,7 @@
               @click="showAddPolicyForm"
             />
             <q-btn
-              label="Policy Overview"
+              :label="$t('Policy Overview')"
               dense
               flat
               push
@@ -62,7 +62,7 @@
               <template v-slot:header-cell-active="props">
                 <q-th :props="props" auto-width>
                   <q-icon name="power_settings_new" size="1.5em">
-                    <q-tooltip>Enable Policy</q-tooltip>
+                    <q-tooltip>{{ $t("Enable Policy") }}</q-tooltip>
                   </q-icon>
                 </q-th>
               </template>
@@ -99,7 +99,7 @@
                         <q-item-section side>
                           <q-icon name="edit" />
                         </q-item-section>
-                        <q-item-section>Edit</q-item-section>
+                        <q-item-section>{{ $t("Edit") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -110,7 +110,7 @@
                         <q-item-section side>
                           <q-icon name="content_copy" />
                         </q-item-section>
-                        <q-item-section>Copy</q-item-section>
+                        <q-item-section>{{ $t("Copy") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -121,7 +121,7 @@
                         <q-item-section side>
                           <q-icon name="delete" />
                         </q-item-section>
-                        <q-item-section>Delete</q-item-section>
+                        <q-item-section>{{ $t("Delete") }}</q-item-section>
                       </q-item>
 
                       <q-separator></q-separator>
@@ -134,7 +134,7 @@
                         <q-item-section side>
                           <q-icon name="account_tree" />
                         </q-item-section>
-                        <q-item-section>Show Relations</q-item-section>
+                        <q-item-section>{{ $t("Show Relations") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -145,7 +145,7 @@
                         <q-item-section side>
                           <q-icon name="rule" />
                         </q-item-section>
-                        <q-item-section>Policy Exclusions</q-item-section>
+                        <q-item-section>{{ $t("Policy Exclusions") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -177,7 +177,7 @@
                       <q-separator></q-separator>
 
                       <q-item clickable v-close-popup>
-                        <q-item-section>Close</q-item-section>
+                        <q-item-section>{{ $t("Close") }}</q-item-section>
                       </q-item>
                     </q-list>
                   </q-menu>
@@ -261,7 +261,7 @@
                       size="1.5em"
                       @click="showCopyPolicyForm(props.row)"
                     >
-                      <q-tooltip>Create a copy of this policy</q-tooltip>
+                      <q-tooltip>{{ $t("Create a copy of this policy") }}</q-tooltip>
                     </q-icon>
                   </q-td>
                 </q-tr>
@@ -282,8 +282,8 @@
             narrow-indicator
             no-caps
           >
-            <q-tab name="checks" icon="fas fa-check-double" label="Checks" />
-            <q-tab name="tasks" icon="fas fa-tasks" label="Tasks" />
+            <q-tab name="checks" icon="fas fa-check-double" :label="$t('Checks')" />
+            <q-tab name="tasks" icon="fas fa-tasks" :label="$t('Tasks')" />
           </q-tabs>
           <q-separator />
           <q-tab-panels v-model="subtab" :animated="false">

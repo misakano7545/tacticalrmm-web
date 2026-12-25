@@ -5,7 +5,7 @@
       <q-space />Audit Manager
       <q-space />
       <q-btn dense flat icon="close" v-close-popup>
-        <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+        <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
     </q-bar>
     <q-table
@@ -54,7 +54,7 @@
           style="width: 200px"
           v-model="agentFilter"
           :options="agentOptions"
-          label="Agent"
+          :label="$t('Agent')"
           clearable
           mapOptions
           multiple
@@ -67,7 +67,7 @@
           style="width: 200px"
           v-model="clientFilter"
           :options="clientOptions"
-          label="Clients"
+          :label="$t('Clients')"
           clearable
           multiple
           filled
@@ -79,7 +79,7 @@
           style="width: 200px"
           v-model="userFilter"
           :options="userOptions"
-          label="Users"
+          :label="$t('Users')"
           clearable
           filled
           multiple
@@ -89,7 +89,7 @@
           style="width: 200px"
           v-model="actionFilter"
           :options="actionOptions"
-          label="Action"
+          :label="$t('Action')"
           clearable
           filled
           multiple
@@ -101,7 +101,7 @@
           v-if="!agent"
           v-model="objectFilter"
           :options="objectOptions"
-          label="Object"
+          :label="$t('Object')"
           clearable
           filled
           multiple
@@ -112,11 +112,11 @@
           style="width: 200px"
           v-model="timeFilter"
           :options="timeOptions"
-          label="Time"
+          :label="$t('Time')"
           filled
           mapOptions
         />
-        <q-btn v-if="!agent" color="primary" label="Search" @click="search" />
+        <q-btn v-if="!agent" color="primary" :label="$t('Search')" @click="search" />
 
         <q-space />
         <export-table-btn :data="auditLogs" :columns="columns" />

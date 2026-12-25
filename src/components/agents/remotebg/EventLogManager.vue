@@ -1,7 +1,5 @@
 <template>
-  <div v-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">
-    Only supported for Windows agents at this time
-  </div>
+  <div v-if="agentPlatform.toLowerCase() !== 'windows'" class="q-pa-sm">{{ $t("Only supported for Windows agents at this time") }}</div>
   <div v-else>
     <div class="row q-pt-sm q-pl-sm">
       <div class="col-2">
@@ -46,22 +44,22 @@
           v-model="logType"
           color="cyan"
           val="Application"
-          label="Application"
+          :label="$t('Application')"
           @update:model-value="getEventLog"
         />
-        <q-radio v-model="logType" color="cyan" val="System" label="System" />
+        <q-radio v-model="logType" color="cyan" val="System" :label="$t('System')" />
         <q-radio
           v-model="logType"
           color="cyan"
           val="Security"
-          label="Security"
+          :label="$t('Security')"
         />
         <q-space />
         <q-input
           v-model="filter"
           style="width: 300px"
           outlined
-          label="Search"
+          :label="$t('Search')"
           dense
           clearable
         >

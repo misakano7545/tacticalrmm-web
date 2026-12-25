@@ -18,7 +18,7 @@ For details, see: https://license.tacticalrmm.com/ee
         />Report Schedules
         <q-space />
         <q-btn v-close-popup dense flat icon="close">
-          <q-tooltip class="bg-white text-primary">Close</q-tooltip>
+          <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
@@ -48,7 +48,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-btn
             class="q-ml-sm"
             icon="add"
-            label="New"
+            :label="$t('New')"
             no-caps
             dense
             flat
@@ -58,7 +58,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-input
             v-model="search"
             style="width: 300px"
-            label="Search"
+            :label="$t('Search')"
             dense
             outlined
             clearable
@@ -80,7 +80,7 @@ For details, see: https://license.tacticalrmm.com/ee
             <q-menu context-menu>
               <q-list dense style="min-width: 200px">
                 <q-item v-close-popup clickable @click="runSchedule(props.row)">
-                  <q-item-section>Run Scheduled Report</q-item-section>
+                  <q-item-section>{{ $t("Run Scheduled Report") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
@@ -90,7 +90,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="openEditSchedule(props.row)"
                 >
-                  <q-item-section>Edit</q-item-section>
+                  <q-item-section>{{ $t("Edit") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -98,7 +98,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="openCloneSchedule(props.row)"
                 >
-                  <q-item-section>Clone</q-item-section>
+                  <q-item-section>{{ $t("Clone") }}</q-item-section>
                 </q-item>
 
                 <q-item
@@ -106,12 +106,12 @@ For details, see: https://license.tacticalrmm.com/ee
                   clickable
                   @click="deleteSchedule(props.row)"
                 >
-                  <q-item-section>Delete</q-item-section>
+                  <q-item-section>{{ $t("Delete") }}</q-item-section>
                 </q-item>
 
                 <q-separator />
                 <q-item v-close-popup clickable>
-                  <q-item-section>Close</q-item-section>
+                  <q-item-section>{{ $t("Close") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

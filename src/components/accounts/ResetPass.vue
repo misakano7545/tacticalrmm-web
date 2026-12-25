@@ -42,11 +42,11 @@
       <q-card-actions align="right">
         <q-btn
           color="primary"
-          label="Reset"
+          :label="$t('Reset')"
           @click="onOKClick"
           :disable="!pass || pass !== pass2"
         />
-        <q-btn color="negative" label="Cancel" @click="onDialogCancel" />
+        <q-btn color="negative" :label="$t('Cancel')" @click="onDialogCancel" />
       </q-card-actions>
     </q-card>
   </q-dialog>
