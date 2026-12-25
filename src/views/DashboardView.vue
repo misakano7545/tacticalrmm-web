@@ -250,19 +250,19 @@
                 align="left"
                 narrow-indicator
               >
-                <q-tab name="server" icon="fas fa-server" label="$t('Servers')" />
+                <q-tab name="server" icon="fas fa-server" :label="$t('Servers')" />
                 <q-tab
                   name="workstation"
                   icon="computer"
-                  label="$t('Workstations')"
+                  :label="$t('Workstations')"
                 />
-                <q-tab name="mixed" label="$t('Mixed')" />
+                <q-tab name="mixed" :label="$t('Mixed')" />
               </q-tabs>
               <q-space />
               <q-input
                 v-model="search"
                 style="width: 450px"
-                label="$t('Search')"
+                :label="$t('Search')"
                 dense
                 outlined
                 clearable
@@ -395,14 +395,14 @@
                         <div class="column">
                           <q-btn
                             v-close-popup
-                            label="$t('Apply')"
+                            :label="$t('Apply')"
                             color="primary"
                             @click="applyFilter"
                           />
                         </div>
                         <q-space />
                         <div class="column">
-                          <q-btn label="$t('Clear')" @click="clearFilter" />
+                          <q-btn :label="$t('Clear')" @click="clearFilter" />
                         </div>
                       </div>
                     </q-menu>
