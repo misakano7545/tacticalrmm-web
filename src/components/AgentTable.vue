@@ -18,7 +18,7 @@
       virtual-scroll
       v-model:pagination="pagination"
       :rows-per-page-options="[0]"
-      no-data-label="No Agents"
+      no-data-:label="$t('No Agents')"
       :loading="agentTableLoading"
     >
       <!-- header slots -->
@@ -52,35 +52,35 @@
       <template v-slot:header-cell-checks-status="props">
         <q-th :props="props">
           <q-icon name="fas fa-check-double" size="1.2em">
-            <q-tooltip>Checks Status</q-tooltip>
+            <q-tooltip>{{ $t("Checks Status") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
       <template v-slot:header-cell-patchespending="props">
         <q-th auto-width :props="props">
           <q-icon name="verified_user" size="1.5em">
-            <q-tooltip>Patches Pending</q-tooltip>
+            <q-tooltip>{{ $t("Patches Pending") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
       <template v-slot:header-cell-pendingactions="props">
         <q-th auto-width :props="props">
           <q-icon name="far fa-clock" size="1.5em">
-            <q-tooltip>Pending Actions</q-tooltip>
+            <q-tooltip>{{ $t("Pending Actions") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
       <template v-slot:header-cell-agentstatus="props">
         <q-th auto-width :props="props">
           <q-icon name="fas fa-signal" size="1.2em">
-            <q-tooltip>Agent Status</q-tooltip>
+            <q-tooltip>{{ $t("Agent Status") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
       <template v-slot:header-cell-needs_reboot="props">
         <q-th auto-width :props="props">
           <q-icon name="fas fa-power-off" size="1.2em">
-            <q-tooltip>Reboot</q-tooltip>
+            <q-tooltip>{{ $t("Reboot") }}</q-tooltip>
           </q-icon>
         </q-th>
       </template>
@@ -189,7 +189,7 @@
               size="sm"
               color="primary"
             >
-              <q-tooltip>Microsoft Windows</q-tooltip>
+              <q-tooltip>{{ $t("Microsoft Windows") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.plat === 'linux'"
@@ -197,7 +197,7 @@
               size="sm"
               color="primary"
             >
-              <q-tooltip>Linux</q-tooltip>
+              <q-tooltip>{{ $t("Linux") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.plat === 'darwin'"
@@ -205,7 +205,7 @@
               size="sm"
               color="primary"
             >
-              <q-tooltip>macOS</q-tooltip>
+              <q-tooltip>{{ $t("macOS") }}</q-tooltip>
             </q-icon>
           </q-td>
 
@@ -216,10 +216,10 @@
               size="sm"
               color="primary"
             >
-              <q-tooltip>Server</q-tooltip>
+              <q-tooltip>{{ $t("Server") }}</q-tooltip>
             </q-icon>
             <q-icon v-else name="computer" size="sm" color="primary">
-              <q-tooltip>Workstation</q-tooltip>
+              <q-tooltip>{{ $t("Workstation") }}</q-tooltip>
             </q-icon>
           </q-td>
 
@@ -230,7 +230,7 @@
               size="1.2em"
               :color="dash_positive_color"
             >
-              <q-tooltip>Maintenance Mode Enabled</q-tooltip>
+              <q-tooltip>{{ $t("Maintenance Mode Enabled") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.checks.failing > 0"
@@ -238,7 +238,7 @@
               size="1.2em"
               :color="dash_negative_color"
             >
-              <q-tooltip>Checks failing</q-tooltip>
+              <q-tooltip>{{ $t("Checks failing") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.checks.warning > 0"
@@ -246,7 +246,7 @@
               size="1.2em"
               :color="dash_warning_color"
             >
-              <q-tooltip>Checks warning</q-tooltip>
+              <q-tooltip>{{ $t("Checks warning") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.checks.info > 0"
@@ -254,7 +254,7 @@
               size="1.2em"
               :color="dash_info_color"
             >
-              <q-tooltip>Checks info</q-tooltip>
+              <q-tooltip>{{ $t("Checks info") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else
@@ -262,7 +262,7 @@
               size="1.2em"
               :color="dash_positive_color"
             >
-              <q-tooltip>Checks passing</q-tooltip>
+              <q-tooltip>{{ $t("Checks passing") }}</q-tooltip>
             </q-icon>
           </q-td>
 
@@ -287,7 +287,7 @@
               size="1.5em"
               color="primary"
             >
-              <q-tooltip>Patches Pending</q-tooltip>
+              <q-tooltip>{{ $t("Patches Pending") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td :props="props" key="pendingactions">
@@ -312,7 +312,7 @@
               name="fas fa-power-off"
               color="primary"
             >
-              <q-tooltip>Reboot required</q-tooltip>
+              <q-tooltip>{{ $t("Reboot required") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td key="agentstatus">
@@ -322,7 +322,7 @@
               size="1.2em"
               :color="dash_negative_color"
             >
-              <q-tooltip>Agent overdue</q-tooltip>
+              <q-tooltip>{{ $t("Agent overdue") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else-if="props.row.status === 'offline'"
@@ -330,7 +330,7 @@
               size="1.2em"
               :color="dash_warning_color"
             >
-              <q-tooltip>Agent offline</q-tooltip>
+              <q-tooltip>{{ $t("Agent offline") }}</q-tooltip>
             </q-icon>
             <q-icon
               v-else
@@ -338,7 +338,7 @@
               size="1.2em"
               :color="dash_positive_color"
             >
-              <q-tooltip>Agent online</q-tooltip>
+              <q-tooltip>{{ $t("Agent online") }}</q-tooltip>
             </q-icon>
           </q-td>
           <q-td key="last_seen" :props="props">{{

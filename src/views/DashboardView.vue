@@ -28,13 +28,13 @@
               <q-item-section avatar>
                 <q-icon name="fas fa-home" />
               </q-item-section>
-              <q-item-section>All Clients</q-item-section>
+              <q-item-section>{{ $t("All Clients") }}</q-item-section>
             </q-item>
             <q-tree
               ref="tree"
               :nodes="clientsTree"
               node-key="raw"
-              no-nodes-label="No Clients"
+              :label="$t('No Clients')"
               selected-color="primary"
               v-model:selected="selectedTree"
               @update:selected="$store.dispatch('refreshDashboard')"
@@ -69,7 +69,7 @@
                         <q-item-section side>
                           <q-icon name="edit" />
                         </q-item-section>
-                        <q-item-section>Edit</q-item-section>
+                        <q-item-section>{{ $t("Edit") }}</q-item-section>
                       </q-item>
                       <q-item
                         clickable
@@ -79,7 +79,7 @@
                         <q-item-section side>
                           <q-icon name="delete" />
                         </q-item-section>
-                        <q-item-section>Delete</q-item-section>
+                        <q-item-section>{{ $t("Delete") }}</q-item-section>
                       </q-item>
 
                       <q-separator></q-separator>
@@ -93,7 +93,7 @@
                         <q-item-section side>
                           <q-icon name="add" />
                         </q-item-section>
-                        <q-item-section>Add Site</q-item-section>
+                        <q-item-section>{{ $t("Add Site") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -120,7 +120,7 @@
                         <q-item-section side>
                           <q-icon name="cloud_download" />
                         </q-item-section>
-                        <q-item-section>Install Agent</q-item-section>
+                        <q-item-section>{{ $t("Install Agent") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -132,7 +132,7 @@
                           <q-icon name="policy" />
                         </q-item-section>
                         <q-item-section
-                          >Assign Automation Policy</q-item-section
+                          >{{ $t("Assign Automation Policy") }}</q-item-section
                         >
                       </q-item>
 
@@ -144,14 +144,14 @@
                         <q-item-section side>
                           <q-icon name="error" />
                         </q-item-section>
-                        <q-item-section>Assign Alert Template</q-item-section>
+                        <q-item-section>{{ $t("Assign Alert Template") }}</q-item-section>
                       </q-item>
 
                       <q-item clickable v-ripple @click="getURLActions">
                         <q-item-section side>
                           <q-icon name="open_in_new" />
                         </q-item-section>
-                        <q-item-section>Run URL Action</q-item-section>
+                        <q-item-section>{{ $t("Run URL Action") }}</q-item-section>
                         <q-item-section side>
                           <q-icon name="keyboard_arrow_right" />
                         </q-item-section>
@@ -186,7 +186,7 @@
                         <q-item-section side>
                           <q-icon name="fas fa-check-double" />
                         </q-item-section>
-                        <q-item-section>Run Checks</q-item-section>
+                        <q-item-section>{{ $t("Run Checks") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -202,7 +202,7 @@
                         <q-item-section side>
                           <q-icon name="analytics" />
                         </q-item-section>
-                        <q-item-section>Reporting</q-item-section>
+                        <q-item-section>{{ $t("Reporting") }}</q-item-section>
                         <q-item-section side>
                           <q-icon name="keyboard_arrow_right" />
                         </q-item-section>
@@ -215,7 +215,7 @@
                       <q-separator></q-separator>
 
                       <q-item clickable v-close-popup>
-                        <q-item-section>Close</q-item-section>
+                        <q-item-section>{{ $t("Close") }}</q-item-section>
                       </q-item>
                     </q-list>
                   </q-menu>
@@ -250,19 +250,19 @@
                 align="left"
                 narrow-indicator
               >
-                <q-tab name="server" icon="fas fa-server" label="Servers" />
+                <q-tab name="server" icon="fas fa-server" label="$t('Servers')" />
                 <q-tab
                   name="workstation"
                   icon="computer"
-                  label="Workstations"
+                  label="$t('Workstations')"
                 />
-                <q-tab name="mixed" label="Mixed" />
+                <q-tab name="mixed" label="$t('Mixed')" />
               </q-tabs>
               <q-space />
               <q-input
                 v-model="search"
                 style="width: 450px"
-                label="Search"
+                label="$t('Search')"
                 dense
                 outlined
                 clearable
@@ -282,7 +282,7 @@
                   >
                     <q-menu>
                       <q-list dense>
-                        <q-item-label header>Filter Agent Table</q-item-label>
+                        <q-item-label header>{{ $t("Filter Agent Table") }}</q-item-label>
 
                         <q-item>
                           <q-item-section side>
@@ -290,7 +290,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Checks Failing</q-item-label>
+                            <q-item-label>{{ $t("Checks Failing") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -300,7 +300,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Patches Pending</q-item-label>
+                            <q-item-label>{{ $t("Patches Pending") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -310,7 +310,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Actions Pending</q-item-label>
+                            <q-item-label>{{ $t("Actions Pending") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -320,11 +320,11 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Reboot Needed</q-item-label>
+                            <q-item-label>{{ $t("Reboot Needed") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
-                        <q-item-label header>Availability</q-item-label>
+                        <q-item-label header>{{ $t("Availability") }}</q-item-label>
 
                         <q-item>
                           <q-item-section side>
@@ -332,7 +332,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Show All Agents</q-item-label>
+                            <q-item-label>{{ $t("Show All Agents") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -345,7 +345,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Show Online Only</q-item-label>
+                            <q-item-label>{{ $t("Show Online Only") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -358,7 +358,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Show Offline Only</q-item-label>
+                            <q-item-label>{{ $t("Show Offline Only") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -371,7 +371,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>Show Overdue Only</q-item-label>
+                            <q-item-label>{{ $t("Show Overdue Only") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -385,7 +385,7 @@
 
                           <q-item-section>
                             <q-item-label
-                              >Show Offline for over 30 days</q-item-label
+                              >{{ $t("Show Offline for over 30 days") }}</q-item-label
                             >
                           </q-item-section>
                         </q-item>
@@ -395,14 +395,14 @@
                         <div class="column">
                           <q-btn
                             v-close-popup
-                            label="Apply"
+                            label="$t('Apply')"
                             color="primary"
                             @click="applyFilter"
                           />
                         </div>
                         <q-space />
                         <div class="column">
-                          <q-btn label="Clear" @click="clearFilter" />
+                          <q-btn label="$t('Clear')" @click="clearFilter" />
                         </div>
                       </div>
                     </q-menu>

@@ -5,7 +5,7 @@
     }}</q-badge>
     <q-menu :style="{ 'max-height': `${$q.screen.height - 100}px` }">
       <q-list separator>
-        <q-item v-if="alertsCount === 0">No New Alerts</q-item>
+        <q-item v-if="alertsCount === 0">{{ $t("No New Alerts") }}</q-item>
         <q-item v-for="alert in topAlerts" :key="alert.id">
           <q-item-section>
             <q-item-label overline
@@ -36,7 +36,7 @@
                 @click="snoozeAlert(alert)"
                 v-close-popup
               >
-                <q-tooltip>Snooze alert</q-tooltip>
+                <q-tooltip>{{ $t("Snooze alert") }}</q-tooltip>
               </q-icon>
               <q-icon
                 name="flag"
@@ -45,7 +45,7 @@
                 @click="resolveAlert(alert)"
                 v-close-popup
               >
-                <q-tooltip>Resolve alert</q-tooltip>
+                <q-tooltip>{{ $t("Resolve alert") }}</q-tooltip>
               </q-icon>
             </q-item-label>
           </q-item-section>

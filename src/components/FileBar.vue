@@ -2,93 +2,93 @@
   <div class="q-pb-sm">
     <q-bar>
       <q-btn-group flat>
-        <q-btn size="md" dense no-caps flat label="File">
+        <q-btn size="md" dense no-caps flat :label="$t('File')">
           <q-menu>
             <q-list dense style="min-width: 100px">
               <q-item clickable>
-                <q-item-section>Add</q-item-section>
+                <q-item-section>{{ $t("Add") }}</q-item-section>
                 <q-item-section side>
                   <q-icon name="keyboard_arrow_right" />
                 </q-item-section>
                 <q-menu anchor="top right" self="top left">
                   <q-list dense style="min-width: 100px">
                     <q-item clickable v-close-popup @click="showAddClientModal">
-                      <q-item-section>Client</q-item-section>
+                      <q-item-section>{{ $t("Client") }}</q-item-section>
                     </q-item>
                     <q-item clickable v-close-popup @click="showAddSiteModal">
-                      <q-item-section>Site</q-item-section>
+                      <q-item-section>{{ $t("Site") }}</q-item-section>
                     </q-item>
                   </q-list>
                 </q-menu>
               </q-item>
 
               <q-item clickable v-close-popup @click="showAuditManager">
-                <q-item-section>Audit Log</q-item-section>
+                <q-item-section>{{ $t("Audit Log") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="showDebugLog">
-                <q-item-section>Debug Log</q-item-section>
+                <q-item-section>{{ $t("Debug Log") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
         </q-btn>
         <!-- view -->
-        <q-btn size="md" dense no-caps flat label="View">
+        <q-btn size="md" dense no-caps flat :label="$t('View')">
           <q-menu auto-close>
             <q-list dense style="min-width: 100px">
               <q-item clickable v-close-popup @click="showPendingActions">
-                <q-item-section>Pending Actions</q-item-section>
+                <q-item-section>{{ $t("Pending Actions") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
         </q-btn>
         <!-- agents -->
-        <q-btn size="md" dense no-caps flat label="Agents">
+        <q-btn size="md" dense no-caps flat :label="$t('Agents')">
           <q-menu auto-close>
             <q-list dense style="min-width: 100px">
               <q-item clickable v-close-popup @click="showInstallAgent = true">
-                <q-item-section>Install Agent</q-item-section>
+                <q-item-section>{{ $t("Install Agent") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="showDeployments">
-                <q-item-section>Manage Deployments</q-item-section>
+                <q-item-section>{{ $t("Manage Deployments") }}</q-item-section>
               </q-item>
               <q-item
                 clickable
                 v-close-popup
                 @click="showUpdateAgentsModal = true"
               >
-                <q-item-section>Update Agents</q-item-section>
+                <q-item-section>{{ $t("Update Agents") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
         </q-btn>
 
         <!-- settings -->
-        <q-btn size="md" dense no-caps flat label="Settings">
+        <q-btn size="md" dense no-caps flat :label="$t('Settings')">
           <q-menu auto-close>
             <q-list dense style="min-width: 100px">
               <!-- clients manager -->
               <q-item clickable v-close-popup @click="showClientsManager">
-                <q-item-section>Clients Manager</q-item-section>
+                <q-item-section>{{ $t("Clients Manager") }}</q-item-section>
               </q-item>
               <!-- script manager -->
               <q-item clickable v-close-popup @click="showScriptManager">
-                <q-item-section>Script Manager</q-item-section>
+                <q-item-section>{{ $t("Script Manager") }}</q-item-section>
               </q-item>
               <!-- automation manager -->
               <q-item clickable v-close-popup @click="showAutomationManager">
-                <q-item-section>Automation Manager</q-item-section>
+                <q-item-section>{{ $t("Automation Manager") }}</q-item-section>
               </q-item>
               <!-- alerts manager -->
               <q-item clickable v-close-popup @click="showAlertsManager">
-                <q-item-section>Alerts Manager</q-item-section>
+                <q-item-section>{{ $t("Alerts Manager") }}</q-item-section>
               </q-item>
               <!-- permissions manager -->
               <q-item clickable v-close-popup @click="showPermissionsManager">
-                <q-item-section>Permissions Manager</q-item-section>
+                <q-item-section>{{ $t("Permissions Manager") }}</q-item-section>
               </q-item>
               <!-- admin manager -->
               <q-item clickable v-close-popup @click="showAdminManager = true">
-                <q-item-section>User Administration</q-item-section>
+                <q-item-section>{{ $t("User Administration") }}</q-item-section>
               </q-item>
               <!-- core settings -->
               <q-item
@@ -96,7 +96,7 @@
                 v-close-popup
                 @click="showEditCoreSettingsModal = true"
               >
-                <q-item-section>Global Settings</q-item-section>
+                <q-item-section>{{ $t("Global Settings") }}</q-item-section>
               </q-item>
               <!-- code sign -->
               <q-item
@@ -105,13 +105,13 @@
                 v-close-popup
                 @click="showCodeSign = true"
               >
-                <q-item-section>Code Signing</q-item-section>
+                <q-item-section>{{ $t("Code Signing") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
         </q-btn>
         <!-- tools -->
-        <q-btn size="md" dense no-caps flat label="Tools">
+        <q-btn size="md" dense no-caps flat :label="$t('Tools')">
           <q-menu auto-close>
             <q-list dense style="min-width: 100px">
               <!-- bulk command -->
@@ -120,15 +120,15 @@
                 v-close-popup
                 @click="showBulkAction('command')"
               >
-                <q-item-section>Bulk Command</q-item-section>
+                <q-item-section>{{ $t("Bulk Command") }}</q-item-section>
               </q-item>
               <!-- bulk script -->
               <q-item clickable v-close-popup @click="showBulkAction('script')">
-                <q-item-section>Bulk Script</q-item-section>
+                <q-item-section>{{ $t("Bulk Script") }}</q-item-section>
               </q-item>
               <!-- bulk patch management -->
               <q-item clickable v-close-popup @click="showBulkAction('patch')">
-                <q-item-section>Bulk Patch Management</q-item-section>
+                <q-item-section>{{ $t("Bulk Patch Management") }}</q-item-section>
               </q-item>
               <!-- server maintenance -->
               <q-item
@@ -136,21 +136,21 @@
                 v-close-popup
                 @click="showServerMaintenance = true"
               >
-                <q-item-section>Server Maintenance</q-item-section>
+                <q-item-section>{{ $t("Server Maintenance") }}</q-item-section>
               </q-item>
               <!-- clear cache -->
               <q-item clickable v-close-popup @click="clearCache">
-                <q-item-section>Clear Cache</q-item-section>
+                <q-item-section>{{ $t("Clear Cache") }}</q-item-section>
               </q-item>
               <!-- bulk recover agents -->
               <q-item clickable v-close-popup @click="bulkRecoverAgents">
-                <q-item-section>Recover All Agents</q-item-section>
+                <q-item-section>{{ $t("Recover All Agents") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
         </q-btn>
         <!-- integrations -->
-        <q-btn size="md" dense no-caps flat label="Reporting">
+        <q-btn size="md" dense no-caps flat :label="$t('Reporting')">
           <q-menu auto-close>
             <q-list
               v-if="
@@ -187,29 +187,29 @@
                   )
                 "
               >
-                <q-item-section>Reporting Manager</q-item-section>
+                <q-item-section>{{ $t("Reporting Manager") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>
         </q-btn>
         <!-- help -->
-        <q-btn v-if="!hosted" size="md" dense no-caps flat label="Help">
+        <q-btn v-if="!hosted" size="md" dense no-caps flat :label="$t('Help')">
           <q-menu auto-close>
             <q-list dense style="min-width: 100px">
               <q-item clickable v-close-popup @click="openHelp('docs')">
-                <q-item-section>Documentation</q-item-section>
+                <q-item-section>{{ $t("Documentation") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="openHelp('github')">
-                <q-item-section>GitHub Repo</q-item-section>
+                <q-item-section>{{ $t("GitHub Repo") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="openHelp('bug')">
-                <q-item-section>Bug Report</q-item-section>
+                <q-item-section>{{ $t("Bug Report") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="openHelp('feature')">
-                <q-item-section>Feature Request</q-item-section>
+                <q-item-section>{{ $t("Feature Request") }}</q-item-section>
               </q-item>
               <q-item clickable v-close-popup @click="openHelp('discord')">
-                <q-item-section>Join Discord</q-item-section>
+                <q-item-section>{{ $t("Join Discord") }}</q-item-section>
               </q-item>
             </q-list>
           </q-menu>

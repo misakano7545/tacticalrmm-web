@@ -5,6 +5,9 @@
         <q-card
           v-bind:style="$q.screen.lt.sm ? { width: '80%' } : { width: '30%' }"
         >
+          <q-card-section class="row justify-end q-pb-none">
+            <LocaleSwitcher />
+          </q-card-section>
           <q-card-section>
             <div class="text-center q-pt-lg">
               <div class="col text-h4 ellipsis">Tactical RMM</div>
@@ -15,22 +18,22 @@
               <q-input
                 filled
                 v-model="credentials.username"
-                label="Username"
+                :label="$t('Username')"
                 autocomplete="username"
                 lazy-rules
                 :rules="[
-                  (val) => (val && val.length > 0) || 'This field is required',
+                  (val) => (val && val.length > 0) || t('This field is required'),
                 ]"
               />
               <q-input
                 v-model="credentials.password"
                 filled
                 :type="showPassword ? 'password' : 'text'"
-                label="Password"
+                :label="$t('Password')"
                 autocomplete="current-password"
                 lazy-rules
                 :rules="[
-                  (val) => (val && val.length > 0) || 'This field is required',
+                  (val) => (val && val.length > 0) || t('This field is required'),
                 ]"
               >
                 <template v-slot:append>
@@ -43,7 +46,7 @@
               </q-input>
               <div>
                 <q-btn
-                  label="Login"
+                  :label="$t('Login')"
                   type="submit"
                   color="primary"
                   class="full-width"
@@ -53,7 +56,7 @@
           </q-card-section>
 
           <q-card-section v-if="ssoProviders?.length > 0">
-            <div class="text-h6 text-center q-mb-md">Log in with SSO</div>
+            <div class="text-h6 text-center q-mb-md">{{ $t("Log in with SSO") }}</div>
             <q-separator />
 
             <q-list dense bordered class="q-pa-sm">
@@ -84,7 +87,7 @@
           <q-card style="min-width: 400px">
             <q-form ref="formToken" @submit.prevent="onSubmit">
               <q-card-section class="text-center text-h6"
-                >Two-Factor Token</q-card-section
+                >{{ $t("Two-Factor Token") }}</q-card-section
               >
 
               <q-card-section>
@@ -96,14 +99,14 @@
                   inputmode="numeric"
                   :rules="[
                     (val) =>
-                      (val && val.length > 0) || 'This field is required',
+                      (val && val.length > 0) || t('This field is required'),
                   ]"
                 />
               </q-card-section>
 
               <q-card-actions align="right" class="text-primary">
-                <q-btn flat label="Cancel" v-close-popup />
-                <q-btn flat label="Submit" type="submit" />
+                <q-btn flat :label="$t('Cancel')" v-close-popup />
+                <q-btn flat :label="$t('Submit')" type="submit" />
               </q-card-actions>
             </q-form>
           </q-card>
@@ -118,6 +121,8 @@ import { ref, reactive, onMounted } from "vue";
 import { type QForm, useQuasar } from "quasar";
 import { useAuthStore } from "@/stores/auth";
 import { useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
+import LocaleSwitcher from "@/components/LocaleSwitcher.vue";
 import {
   openSSOProviderRedirect,
   getSSOConfig,
@@ -126,6 +131,7 @@ import {
 
 // setup quasar
 const $q = useQuasar();
+const { t } = useI18n();
 $q.dark.set(true);
 
 // setup auth store

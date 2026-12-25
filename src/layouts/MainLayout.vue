@@ -6,11 +6,11 @@
         inline-actions
         class="bg-red text-white text-center"
       >
-        You are viewing an outdated version of this page.
+        {{ $t("You are viewing an outdated version of this page.") }}
         <q-btn
           color="dark"
           icon="refresh"
-          label="Refresh"
+          :label="$t('Refresh')"
           @click="$store.dispatch('reload')"
         />
       </q-banner>
@@ -21,12 +21,15 @@
       >
         <q-icon size="xl" name="warning" />
         <span
-          ><br />Your license is currently inactive, usually due to a payment
-          issue.<br /><br />To restore access, please update your payment
-          method.<br /><br />
-          If you’ve intentionally cancelled your sponsorship, you can remove
-          your license key to stop seeing this message.<br /><br />
-          If you need help, please contact our support team at
+          ><br />{{ $t("Your license is currently inactive, usually due to a payment issue.") }}<br /><br />{{
+            $t("To restore access, please update your payment method.")
+          }}<br /><br />
+          {{
+            $t(
+              "If you’ve intentionally cancelled your sponsorship, you can remove your license key to stop seeing this message.",
+            )
+          }}<br /><br />
+          {{ $t("If you need help, please contact our support team at") }}
           <a
             href="https://support.amidaware.com"
             target="_blank"
@@ -38,7 +41,7 @@
         <q-btn
           color="dark"
           icon="refresh"
-          label="Refresh"
+          :label="$t('Refresh')"
           @click="$store.dispatch('reload')"
         />
       </q-banner>
@@ -57,7 +60,7 @@
           @click="$router.push({ name: 'Dashboard' })"
           icon="dashboard"
         >
-          <q-tooltip>Back to Dashboard</q-tooltip>
+          <q-tooltip>{{ $t("Back to Dashboard") }}</q-tooltip>
         </q-btn>
         <q-toolbar-title>
           Tactical RMM<span class="text-overline q-ml-sm"
@@ -71,7 +74,9 @@
             icon="update"
             dense
             ><a :href="latestReleaseURL" target="_blank"
-              >v{{ latestTRMMVersion }} available</a
+              >{{
+                $t("{version} available", { version: `v${latestTRMMVersion}` })
+              }}</a
             ></q-chip
           >
           <!-- cert expiring soon check -->
@@ -81,9 +86,14 @@
             :color="dash_negative_color"
             text-color="black"
             icon="warning"
-            >SSL certificate expires in {{ daysUntilCertExpires }} days</q-chip
+            >{{
+              $t("SSL certificate expires in {days} days", {
+                days: daysUntilCertExpires,
+              })
+            }}</q-chip
           >
         </q-toolbar-title>
+        <LocaleSwitcher class="q-mr-sm" />
         <!-- temp dark mode toggle -->
         <q-toggle
           v-model="darkMode"
@@ -105,19 +115,19 @@
         <q-chip class="cursor-pointer">
           <q-avatar size="md" icon="devices" color="primary" />
           <q-tooltip :delay="600" anchor="top middle" self="top middle"
-            >Agent Count</q-tooltip
+            >{{ $t("Agent Count") }}</q-tooltip
           >
           {{ serverCount + workstationCount }}
           <q-menu>
             <q-list dense>
-              <q-item-label header>Servers</q-item-label>
+              <q-item-label header>{{ $t("Servers") }}</q-item-label>
               <q-item>
                 <q-item-section avatar>
                   <q-icon name="dns" size="sm" color="primary" />
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>Total: {{ serverCount }}</q-item-label>
+                  <q-item-label>{{ $t("Total: {count}", { count: serverCount }) }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item>
@@ -130,17 +140,17 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>Offline: {{ serverOfflineCount }}</q-item-label>
+                  <q-item-label>{{ $t("Offline: {count}", { count: serverOfflineCount }) }}</q-item-label>
                 </q-item-section>
               </q-item>
-              <q-item-label header>Workstations</q-item-label>
+              <q-item-label header>{{ $t("Workstations") }}</q-item-label>
               <q-item>
                 <q-item-section avatar>
                   <q-icon name="computer" size="sm" color="primary" />
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>Total: {{ workstationCount }}</q-item-label>
+                  <q-item-label>{{ $t("Total: {count}", { count: workstationCount }) }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item>
@@ -154,7 +164,7 @@
 
                 <q-item-section no-wrap>
                   <q-item-label
-                    >Offline: {{ workstationOfflineCount }}</q-item-label
+                    >{{ $t("Offline: {count}", { count: workstationOfflineCount }) }}</q-item-label
                   >
                 </q-item-section>
               </q-item>
@@ -173,11 +183,11 @@
               v-close-popup
             >
               <q-item-section>
-                <q-item-label>Preferences</q-item-label>
+                <q-item-label>{{ $t("Preferences") }}</q-item-label>
               </q-item-section>
             </q-item>
             <q-item clickable>
-              <q-item-section>Account</q-item-section>
+              <q-item-section>{{ $t("Account") }}</q-item-section>
               <q-item-section side>
                 <q-icon name="keyboard_arrow_right" />
               </q-item-section>
@@ -191,12 +201,12 @@
                     v-close-popup
                   >
                     <q-item-section>
-                      <q-item-label>Reset Password</q-item-label>
+                      <q-item-label>{{ $t("Reset Password") }}</q-item-label>
                     </q-item-section>
                   </q-item>
                   <q-item clickable v-ripple @click="reset2FA" v-close-popup>
                     <q-item-section>
-                      <q-item-label>Reset 2FA</q-item-label>
+                      <q-item-label>{{ $t("Reset 2FA") }}</q-item-label>
                     </q-item-section>
                   </q-item>
                 </q-list>
@@ -204,7 +214,7 @@
             </q-item>
             <q-item to="/expired" exact>
               <q-item-section>
-                <q-item-label>Logout</q-item-label>
+                <q-item-label>{{ $t("Logout") }}</q-item-label>
               </q-item-section>
             </q-item>
           </q-list>
@@ -221,6 +231,7 @@
 import { computed, onMounted, onBeforeUnmount, ref } from "vue";
 import { useQuasar } from "quasar";
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 import { useDashboardStore } from "@/stores/dashboard";
 import { useAuthStore } from "@/stores/auth";
 import { storeToRefs } from "pinia";
@@ -233,11 +244,13 @@ import { checkWebTermPerms, openWebTerminal } from "@/api/core";
 
 // ui imports
 import AlertsIcon from "@/components/AlertsIcon.vue";
+import LocaleSwitcher from "@/components/LocaleSwitcher.vue";
 import UserPreferences from "@/components/modals/coresettings/UserPreferences.vue";
 import ResetPass from "@/components/accounts/ResetPass.vue";
 
 const store = useStore();
 const $q = useQuasar();
+const { t } = useI18n();
 
 const {
   serverCount,
@@ -287,8 +300,8 @@ function resetPassword() {
 
 function reset2FA() {
   $q.dialog({
-    title: "Reset 2FA",
-    message: "Are you sure you would like to reset your 2FA token?",
+    title: t("Reset 2FA"),
+    message: t("Are you sure you would like to reset your 2FA token?"),
     cancel: true,
     persistent: true,
   }).onOk(async () => {
