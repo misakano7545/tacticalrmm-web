@@ -47,7 +47,7 @@
       </q-icon>
       <b>{{ summary.hostname }}</b>
       <span v-if="summary.maintenance_mode">
-        &bull; <q-badge color="green"> Maintenance Mode </q-badge>
+        &bull; <q-badge color="green">{{ $t("Maintenance Mode") }}</q-badge>
       </span>
       &bull; {{ summary.operating_system }} &bull; Agent v{{ summary.version }}
       <q-space />
@@ -97,7 +97,7 @@
             <q-item-section avatar>
               <q-icon name="fas fa-memory" />
             </q-item-section>
-            <q-item-section>{{ summary.total_ram }} GB RAM</q-item-section>
+            <q-item-section>{{ $t("{0} GB RAM", [summary.total_ram]) }}</q-item-section>
           </q-item>
 
           <!-- physical disks -->
@@ -125,13 +125,13 @@
             <q-item-section avatar>
               <q-icon name="fas fa-globe-americas" />
             </q-item-section>
-            <q-item-section>Public IP: {{ summary.public_ip }}</q-item-section>
+            <q-item-section>{{ $t("Public IP: {0}", [summary.public_ip]) }}</q-item-section>
           </q-item>
           <q-item>
             <q-item-section avatar>
               <q-icon name="fas fa-network-wired" />
             </q-item-section>
-            <q-item-section>LAN IP: {{ summary.local_ips }}</q-item-section>
+            <q-item-section>{{ $t("LAN IP: {0}", [summary.local_ips]) }}</q-item-section>
           </q-item>
         </q-list>
       </div>
@@ -147,7 +147,7 @@
               :color="dash_positive_color"
               text-color="white"
             />
-            <small>{{ summary.checks.passing }} checks passing</small>
+            <small>{{ $t("{0} checks passing", [summary.checks.passing]) }}</small>
           </q-chip>
           <q-chip v-if="summary.checks.failing" square size="lg">
             <q-avatar
@@ -157,7 +157,7 @@
               :color="dash_negative_color"
               text-color="white"
             />
-            <small>{{ summary.checks.failing }} checks failing</small>
+            <small>{{ $t("{0} checks failing", [summary.checks.failing]) }}</small>
           </q-chip>
           <q-chip v-if="summary.checks.warning" square size="lg">
             <q-avatar
@@ -167,7 +167,7 @@
               :color="dash_warning_color"
               text-color="white"
             />
-            <small>{{ summary.checks.warning }} checks warning</small>
+            <small>{{ $t("{0} checks warning", [summary.checks.warning]) }}</small>
           </q-chip>
           <q-chip v-if="summary.checks.info" square size="lg">
             <q-avatar
@@ -177,7 +177,7 @@
               :color="dash_info_color"
               text-color="white"
             />
-            <small>{{ summary.checks.info }} checks info</small>
+            <small>{{ $t("{0} checks info", [summary.checks.info]) }}</small>
           </q-chip>
           <span
             v-if="
@@ -187,8 +187,7 @@
               summary.checks.warning === 0 &&
               summary.checks.info === 0
             "
-            >{{ summary.checks.total }} checks awaiting first
-            synchronization</span
+            >{{ $t("{0} checks awaiting first synchronization", [summary.checks.total]) }}</span
           >
         </div>
         <div v-else>{{ $t("No checks") }}</div>
@@ -196,7 +195,7 @@
         <span
           v-if="customFields.length > 0"
           class="text-subtitle2 text-bold block q-mt-xl"
-          >Custom Fields</span
+          >{{ $t("Custom Fields") }}</span
         >
         <q-list dense>
           <q-item v-for="(field, i) in customFields" :key="field + i">
@@ -220,7 +219,7 @@
             :color="diskBarColor(disk.percent)"
             class="q-mt-sm"
           />
-          <span>{{ disk.free }} free of {{ disk.total }}</span>
+          <span>{{ $t("{0} free of {1}", [disk.free, disk.total]) }}</span>
           <q-separator />
         </div>
       </div>

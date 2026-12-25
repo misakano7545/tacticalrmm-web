@@ -13,9 +13,7 @@ For details, see: https://license.tacticalrmm.com/ee
     @before-hide="cleanupEditors"
   >
     <q-card>
-      <q-bar>
-        New Report Template
-        <!-- <q-btn
+      <q-bar>{{ $t("New Report Template") }}<!-- <q-btn
           icon="help"
           round
           flat
@@ -67,7 +65,7 @@ For details, see: https://license.tacticalrmm.com/ee
         >
           <template v-slot:selected>
             <span v-if="state.depends_on && state.depends_on?.length > 0"
-              >{{ state.depends_on?.length }} Selected</span
+              >{{ $t("{0} Selected", [state.depends_on?.length]) }}</span
             >
           </template>
         </q-select>
@@ -229,9 +227,7 @@ For details, see: https://license.tacticalrmm.com/ee
                     @click="splitter = 35"
                   ></q-btn>
 
-                  <div v-if="splitter > 8" class="q-pl-xs text-subtitle">
-                    Variables
-                  </div>
+                  <div v-if="splitter > 8" class="q-pl-xs text-subtitle">{{ $t("Variables") }}</div>
                 </q-bar>
                 <div
                   ref="variablesDiv"
@@ -267,7 +263,7 @@ For details, see: https://license.tacticalrmm.com/ee
           :label="$t('Auto-save')"
           dense
         />
-        <span class="q-pl-sm" v-if="showSaved">Template Saved!</span>
+        <span class="q-pl-sm" v-if="showSaved">{{ $t("Template Saved!") }}</span>
         <q-space />
         <q-btn dense flat :label="$t('Cancel')" @click="openClosePrompt" />
         <q-btn
@@ -325,6 +321,7 @@ import type {
   ReportFormat,
   ReportDependencies,
 } from "../types/reporting";
+import { t } from "@/i18n";
 
 // props
 const props = defineProps<{
@@ -375,8 +372,8 @@ watch(
 function openClosePrompt() {
   if (edited.value) {
     $q.dialog({
-      title: "You have unsaved changes",
-      message: "Would you like to close?",
+      title: t("You have unsaved changes"),
+      message: t("Would you like to close?"),
       cancel: true,
       persistent: true,
     }).onOk(() => {
@@ -679,12 +676,12 @@ function validate(dontNotify = false): boolean {
   let isValid = true;
 
   if (!state.template_md) {
-    dontNotify || notifyError("Template Text is required");
+    dontNotify || notifyError(t("Template Text is required"));
     isValid = false;
   }
 
   if (!state.name) {
-    dontNotify || notifyError("Template Name is required");
+    dontNotify || notifyError(t("Template Name is required"));
     isNameValid.value = false;
     isValid = false;
   }
@@ -693,7 +690,7 @@ function validate(dontNotify = false): boolean {
   const doc = parseDocument(state.template_variables, { prettyErrors: true });
   if (doc.errors.length > 0) {
     dontNotify ||
-      notifyError("Error in variables: " + doc.errors[0].message, 5000);
+      notifyError(t("Error in variables: ") + doc.errors[0].message, 5000);
     isValid = false;
   }
 

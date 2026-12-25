@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide" persistent>
     <q-card class="q-dialog-plugin" style="width: 90vw; max-width: 600px">
-      <q-bar>
-        {{ schedule ? "Edit" : "Add" }} Schedule
-        <q-space />
+      <q-bar>{{ $t("{0} Schedule", [schedule ? "Edit" : "Add"]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup />
       </q-bar>
 
@@ -37,7 +35,7 @@
             class="q-pa-sm"
             type="time"
             dense
-            label="Hour:Minute"
+            :label="$t('Hour:Minute')"
             stack-label
             filled
             v-model="localSchedule.run_time"
@@ -47,9 +45,7 @@
 
         <!-- weekly options -->
         <q-card-section v-if="localSchedule.schedule_type === 'weekly'">
-          <!-- day of week input -->
-          Run on Days:
-          <span v-if="dayOfWeekValidationError" class="text-negative"
+          <!-- day of week input -->{{ $t("Run on Days:") }}<span v-if="dayOfWeekValidationError" class="text-negative"
             >*Required</span
           >
           <q-option-group
@@ -289,22 +285,23 @@ import { useDialogPluginComponent, date } from "quasar";
 import { useScheduleShared } from "../api";
 
 import type { Schedule } from "../types";
+import { t } from "@/i18n";
 
 // static data
 const taskTypeOptions = [
-  { label: "Daily", value: "daily" },
-  { label: "Weekly", value: "weekly" },
-  { label: "Monthly", value: "monthly" },
+  { label: t("Daily"), value: "daily" },
+  { label: t("Weekly"), value: "weekly" },
+  { label: t("Monthly"), value: "monthly" },
 ];
 
 const dayOfWeekOptions = [
-  { label: "Monday", value: 0 },
-  { label: "Tuesday", value: 1 },
-  { label: "Wednesday", value: 2 },
-  { label: "Thursday", value: 3 },
-  { label: "Friday", value: 4 },
-  { label: "Saturday", value: 5 },
-  { label: "Sunday", value: 6 },
+  { label: t("Monday"), value: 0 },
+  { label: t("Tuesday"), value: 1 },
+  { label: t("Wednesday"), value: 2 },
+  { label: t("Thursday"), value: 3 },
+  { label: t("Friday"), value: 4 },
+  { label: t("Saturday"), value: 5 },
+  { label: t("Sunday"), value: 6 },
 ];
 
 const dayOfMonthOptions = (() => {
@@ -314,31 +311,31 @@ const dayOfMonthOptions = (() => {
     result.push({ label: `${i}`, value: day });
     day = day + 1;
   }
-  result.push({ label: "Last Day", value: 32 });
+  result.push({ label: t("Last Day"), value: 32 });
   return result;
 })();
 
 const monthOptions = [
-  { label: "January", value: 1 },
-  { label: "February", value: 2 },
-  { label: "March", value: 3 },
-  { label: "April", value: 4 },
-  { label: "May", value: 5 },
-  { label: "June", value: 6 },
-  { label: "July", value: 7 },
-  { label: "August", value: 8 },
-  { label: "September", value: 9 },
-  { label: "October", value: 10 },
-  { label: "November", value: 11 },
-  { label: "December", value: 12 },
+  { label: t("January"), value: 1 },
+  { label: t("February"), value: 2 },
+  { label: t("March"), value: 3 },
+  { label: t("April"), value: 4 },
+  { label: t("May"), value: 5 },
+  { label: t("June"), value: 6 },
+  { label: t("July"), value: 7 },
+  { label: t("August"), value: 8 },
+  { label: t("September"), value: 9 },
+  { label: t("October"), value: 10 },
+  { label: t("November"), value: 11 },
+  { label: t("December"), value: 12 },
 ];
 
 const weekOptions = [
-  { label: "First Week", value: 1 },
-  { label: "Second Week", value: 2 },
-  { label: "Third Week", value: 3 },
-  { label: "Fourth Week", value: 4 },
-  { label: "Last Week", value: 5 },
+  { label: t("First Week"), value: 1 },
+  { label: t("Second Week"), value: 2 },
+  { label: t("Third Week"), value: 3 },
+  { label: t("Fourth Week"), value: 4 },
+  { label: t("Last Week"), value: 5 },
 ];
 
 const props = defineProps<{

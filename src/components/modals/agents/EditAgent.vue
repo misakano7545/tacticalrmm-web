@@ -13,7 +13,7 @@
         <template v-slot:after>
           <q-form @submit.prevent="editAgent">
             <q-card-section class="row items-center">
-              <div class="text-h6">Edit {{ agent.hostname }}</div>
+              <div class="text-h6">{{ $t("Edit {0}", [agent.hostname]) }}</div>
               <q-space />
               <q-btn icon="close" flat round dense v-close-popup />
             </q-card-section>
@@ -27,7 +27,7 @@
                 <!-- general -->
                 <q-tab-panel name="general">
                   <q-card-section class="row">
-                    <div class="col-2">Site:</div>
+                    <div class="col-2">{{ $t("Site:") }}</div>
                     <div class="col-2"></div>
                     <tactical-dropdown
                       class="col-8"
@@ -39,7 +39,7 @@
                     />
                   </q-card-section>
                   <q-card-section class="row">
-                    <div class="col-2">Type:</div>
+                    <div class="col-2">{{ $t("Type:") }}</div>
                     <div class="col-2"></div>
                     <q-select
                       dense
@@ -51,7 +51,7 @@
                     />
                   </q-card-section>
                   <q-card-section class="row">
-                    <div class="col-2">Description:</div>
+                    <div class="col-2">{{ $t("Description:") }}</div>
                     <div class="col-2"></div>
                     <q-input
                       outlined
@@ -61,7 +61,7 @@
                     />
                   </q-card-section>
                   <q-card-section class="row">
-                    <div class="col-2">Timezone:</div>
+                    <div class="col-2">{{ $t("Timezone:") }}</div>
                     <div class="col-2"></div>
                     <tactical-dropdown
                       filterable
@@ -103,7 +103,7 @@
                     </div>
                   </q-card-section>
                   <q-card-section class="row">
-                    <div class="col-10">Run checks every:</div>
+                    <div class="col-10">{{ $t("Run checks every:") }}</div>
                     <q-input
                       dense
                       type="number"
@@ -113,8 +113,8 @@
                       class="col-2"
                       :rules="[
                         (val) => !!val || '*Required',
-                        (val) => val >= 15 || 'Minimum is 15 seconds',
-                        (val) => val <= 86400 || 'Maximum is 86400 seconds',
+                        (val) => val >= 15 || $t('Minimum is 15 seconds'),
+                        (val) => val <= 86400 || $t('Maximum is 86400 seconds'),
                       ]"
                     />
                   </q-card-section>
@@ -125,11 +125,7 @@
                         name="fas fa-signal"
                         size="1.2em"
                         :color="dash_warning_color"
-                      />
-                      Mark an agent as
-                      <span class="text-weight-bold">{{ $t("offline") }}</span> if it has
-                      not checked in after:
-                    </div>
+                      />{{ $t("Mark an agent as") }}<span class="text-weight-bold">{{ $t("offline") }}</span>{{ $t("if it has not checked in after:") }}</div>
                     <q-input
                       dense
                       type="number"
@@ -139,8 +135,8 @@
                       class="col-2"
                       :rules="[
                         (val) => !!val || '*Required',
-                        (val) => val >= 2 || 'Minimum is 2 minutes',
-                        (val) => val < 9999999 || 'Maximum is 9999999 minutes',
+                        (val) => val >= 2 || $t('Minimum is 2 minutes'),
+                        (val) => val < 9999999 || $t('Maximum is 9999999 minutes'),
                       ]"
                     />
                   </q-card-section>
@@ -151,11 +147,7 @@
                         name="fas fa-signal"
                         size="1.2em"
                         :color="dash_negative_color"
-                      />
-                      Mark an agent as
-                      <span class="text-weight-bold">{{ $t("overdue") }}</span> if it has
-                      not checked in after:
-                    </div>
+                      />{{ $t("Mark an agent as") }}<span class="text-weight-bold">{{ $t("overdue") }}</span>{{ $t("if it has not checked in after:") }}</div>
                     <q-input
                       dense
                       type="number"
@@ -165,8 +157,8 @@
                       class="col-2"
                       :rules="[
                         (val) => !!val || '*Required',
-                        (val) => val >= 3 || 'Minimum is 3 minutes',
-                        (val) => val < 9999999 || 'Maximum is 9999999 minutes',
+                        (val) => val >= 3 || $t('Minimum is 3 minutes'),
+                        (val) => val < 9999999 || $t('Maximum is 9999999 minutes'),
                       ]"
                     />
                   </q-card-section>
@@ -316,13 +308,13 @@
                         "
                       >
                         <q-item-label>
-                          <b>week days:</b>
+                          <b>{{ $t("week days:") }}</b>
                           {{
                             weekDaystoString(
                               agent.effective_patch_policy.run_time_days,
                             )
                           }}
-                          <b>at hour:</b>
+                          <b>{{ $t("at hour:") }}</b>
                           {{ agent.effective_patch_policy.run_time_hour }}
                         </q-item-label>
                       </q-item-section>
@@ -333,9 +325,9 @@
                         "
                       >
                         <q-item-label>
-                          <b>Every month on day:</b>
+                          <b>{{ $t("Every month on day:") }}</b>
                           {{ agent.effective_patch_policy.run_time_day }}
-                          <b>at hour:</b>
+                          <b>{{ $t("at hour:") }}</b>
                           {{ agent.effective_patch_policy.run_time_hour }}
                         </q-item-label>
                       </q-item-section>
@@ -346,7 +338,7 @@
                     <q-item>
                       <q-item-section>
                         <q-item-label overline
-                          >Reboot after installation</q-item-label
+                          >{{ $t("Reboot after installation") }}</q-item-label
                         >
                         <q-item-label>{{
                           agent.effective_patch_policy.reboot_after_install !==
@@ -362,24 +354,24 @@
                     <q-item>
                       <q-item-section>
                         <q-item-label overline
-                          >Failed patch options</q-item-label
+                          >{{ $t("Failed patch options") }}</q-item-label
                         >
                         <q-item-label
                           v-if="
                             agent.effective_patch_policy
                               .reprocess_failed_inherit
                           "
-                          >Do Nothing</q-item-label
+                          >{{ $t("Do Nothing") }}</q-item-label
                         >
                         <q-item-label v-else>
-                          <b>Reprocess failed patches:</b>
+                          <b>{{ $t("Reprocess failed patches:") }}</b>
                           {{
                             agent.effective_patch_policy.reprocess_failed
                               ? agent.effective_patch_policy
                                   .reprocess_failed_times
                               : "Never"
                           }}
-                          <b>Email on fail:</b>
+                          <b>{{ $t("Email on fail:") }}</b>
                           {{
                             agent.effective_patch_policy.email_if_fail
                               ? "Yes"
@@ -410,6 +402,7 @@ import PatchPolicyForm from "@/components/modals/agents/PatchPolicyForm.vue";
 import CustomField from "@/components/ui/CustomField.vue";
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 import { capitalize } from "@/utils/format";
+import { t } from "@/i18n";
 
 export default {
   name: "EditAgent",
@@ -568,11 +561,11 @@ export default {
         .then(() => {
           this.$refs.dialogRef.hide();
           this.$emit("ok");
-          this.notifySuccess("Agent was edited!");
+          this.notifySuccess(t("Agent was edited!"));
         });
     },
     weekDaystoString(array) {
-      if (array.length === 0) return "not set";
+      if (array.length === 0) return t("not set");
 
       let result = "";
       for (let day in array) {
@@ -601,29 +594,29 @@ export default {
     },
     defaultShellOptions() {
       if (!this.agent?.plat) return [];
-      const inheritText = "Inherit from Global Setting";
+      const inheritText = t("Inherit from Global Setting");
       if (this.agent.plat === "windows") {
         return [
           { label: inheritText, value: "use_global" },
           { label: "CMD", value: "cmd" },
-          { label: "PowerShell", value: "powershell" },
-          { label: "Custom", value: "custom" },
+          { label: t("PowerShell"), value: "powershell" },
+          { label: t("Custom"), value: "custom" },
         ];
       }
 
       if (this.agent.plat === "linux") {
         return [
           { label: inheritText, value: "use_global" },
-          { label: "Bash", value: "bash" },
-          { label: "Custom", value: "custom" },
+          { label: t("Bash"), value: "bash" },
+          { label: t("Custom"), value: "custom" },
         ];
       }
 
       if (this.agent.plat === "darwin") {
         return [
           { label: inheritText, value: "use_global" },
-          { label: "Bash", value: "bash" },
-          { label: "Custom", value: "custom" },
+          { label: t("Bash"), value: "bash" },
+          { label: t("Custom"), value: "custom" },
         ];
       }
       return [];

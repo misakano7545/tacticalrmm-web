@@ -14,7 +14,7 @@
         color="grey-5"
         icon="fas fa-plus"
         text-color="black"
-        :label="`Add ${props.type === 'web' ? 'URL Action' : 'Web Hook'}`"
+        :label="`Add ${props.type === 'web' ? $t('URL Action') : $t('Web Hook')}`"
         @click="addURLAction"
       />
     </div>
@@ -29,7 +29,7 @@
       hide-pagination
       virtual-scroll
       :rows-per-page-options="[0]"
-      :no-data-label="`No ${props.type === 'web' ? 'URL Actions' : 'Web Hooks'} added yet`"
+      :no-data-label="`No ${props.type === 'web' ? $t('URL Actions') : $t('Web Hooks')} added yet`"
       :loading="loading"
     >
       <!-- body slots -->
@@ -97,6 +97,7 @@ import URLActionsForm from "@/components/modals/coresettings/URLActionsForm.vue"
 
 // types
 import { type URLActionType, type URLAction } from "@/types/core/urlactions";
+import { t } from "@/i18n";
 
 // define props
 const props = defineProps<{ type: URLActionType }>();
@@ -111,21 +112,21 @@ const actions = ref([] as URLAction[]);
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "desc",
-    label: "Description",
+    label: t("Description"),
     field: "desc",
     align: "left",
     sortable: true,
   },
   {
     name: "pattern",
-    label: "URL Pattern",
+    label: t("URL Pattern"),
     field: "pattern",
     align: "left",
     sortable: true,
@@ -167,15 +168,15 @@ function editURLAction(action: URLAction) {
 
 function deleteURLAction(action: URLAction) {
   $q.dialog({
-    title: `Delete URL Action: ${action.name}?`,
+    title:  t("Delete URL Action: {0}?", [action.name]),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(async () => {
     loading.value = true;
     try {
       await removeURLAction(action.id);
       await getURLActions();
-      notifySuccess(`URL Action: ${action.name} was deleted!`);
+      notifySuccess( t("URL Action: {0} was deleted!", [action.name]));
     } catch (e) {
       console.error(e);
     }

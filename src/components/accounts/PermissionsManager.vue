@@ -3,8 +3,7 @@
     <q-card style="min-width: 60vw; height: 75vh">
       <q-bar>
         <q-btn @click="getRoles" class="q-mr-sm" dense flat icon="refresh" />
-        <q-space />Manage Roles
-        <q-space />
+        <q-space />{{ $t("Manage Roles") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup />
       </q-bar>
       <q-table
@@ -21,7 +20,7 @@
         :columns="columns"
         row-key="id"
         :pagination="{ rowsPerPage: 0, sortBy: 'name', descending: false }"
-        no-data-label="No Roles"
+        :no-data-label="$t('No Roles')"
         :rows-per-page-options="[0]"
       >
         <template v-slot:top>
@@ -93,20 +92,21 @@ import { notifySuccess } from "@/utils/notify";
 
 // ui imports
 import RolesForm from "@/components/accounts/RolesForm.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
-  { name: "name", label: "Name", field: "name", align: "left", sortable: true },
+  { name: "name", label: t("Name"), field: "name", align: "left", sortable: true },
   {
     name: "is_superuser",
-    label: "Superuser",
+    label: t("Superuser"),
     field: "is_superuser",
     align: "left",
     sortable: true,
   },
   {
     name: "user_count",
-    label: "Assigned Users",
+    label: t("Assigned Users"),
     field: "user_count",
     align: "left",
     sortable: true,
@@ -148,9 +148,9 @@ export default {
 
     async function deleteRole(role) {
       $q.dialog({
-        title: `Delete role ${role.name}?`,
+        title:  t("Delete role {0}?", [role.name]),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         try {
           $q.loading.show();

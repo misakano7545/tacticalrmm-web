@@ -39,18 +39,14 @@
 
         <div class="flex flex-center q-ml-md">
           <q-icon name="fas fa-microchip" class="q-mr-xs" />
-          <div class="text-caption q-mr-sm">
-            CPU Usage:
-            <span class="text-body1 text-weight-medium"
+          <div class="text-caption q-mr-sm">{{ $t("CPU Usage:") }}<span class="text-body1 text-weight-medium"
               >{{ totalCpuUsage }}%</span
             >
           </div>
 
           <q-icon name="fas fa-memory" class="q-mr-xs" />
-          <div class="text-caption">
-            RAM Usage:
-            <span class="text-body1 text-weight-medium"
-              >{{ bytes2Human(totalRamUsage) }}/{{ total_ram }} GB</span
+          <div class="text-caption">{{ $t("RAM Usage:") }}<span class="text-body1 text-weight-medium"
+              >{{ $t("{0}/{1} GB", [bytes2Human(totalRamUsage), total_ram]) }}</span
             >
           </div>
         </div>
@@ -84,9 +80,7 @@
             class="text-h6"
             color="blue"
             :label="pollInterval"
-          />
-          Refresh interval (seconds)
-        </div>
+          />{{ $t("Refresh interval (seconds)") }}</div>
 
         <q-space />
 
@@ -135,11 +129,12 @@ import {
 } from "@/api/agents";
 import { bytes2Human } from "@/utils/format";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 const columns = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
@@ -154,14 +149,14 @@ const columns = [
   },
   {
     name: "membytes",
-    label: "Memory",
+    label: t("Memory"),
     field: "membytes",
     align: "left",
     sortable: true,
   },
   {
     name: "username",
-    label: "User",
+    label: t("User"),
     field: "username",
     align: "left",
     sortable: true,

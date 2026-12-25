@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" maximized @hide="onDialogHide">
     <q-card>
-      <q-bar>
-        Shared Templates
-        <q-space />
+      <q-bar>{{ $t("Shared Templates") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -78,18 +76,19 @@ import { until } from "@vueuse/shared";
 import { useQuasar, useDialogPluginComponent, type QTableColumn } from "quasar";
 import { useSharedReportTemplates } from "../api/reporting";
 import { truncateText } from "@/utils/format";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "url",
-    label: "Download Url",
+    label: t("Download Url"),
     field: "url",
     align: "left",
     sortable: true,

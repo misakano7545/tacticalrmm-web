@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialog" @hide="onHide">
     <q-card style="width: 50vw; max-width: 50vw">
-      <q-bar>
-        Alert Exclusions for {{ template.name }}
-        <q-space />
+      <q-bar>{{ $t("Alert Exclusions for {0}", [template.name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -69,6 +67,7 @@
 <script>
 import mixins from "@/mixins/mixins";
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 export default {
   name: "AlertExclusions",
   components: {
@@ -99,7 +98,7 @@ export default {
         .then(() => {
           this.$q.loading.hide();
           this.onOk();
-          this.notifySuccess("Alert Template exclusions added");
+          this.notifySuccess(t("Alert Template exclusions added"));
         })
         .catch(() => {
           this.$q.loading.hide();

@@ -7,6 +7,7 @@ import {
 } from "@/utils/format";
 import type { Script } from "@/types/scripts";
 import { AgentPlatformType } from "@/types/agents";
+import { t } from "@/i18n";
 
 export interface ScriptOption extends Script {
   label: string;
@@ -132,10 +133,10 @@ export function useScriptDropdown(opts?: useScriptDropdownParams) {
 }
 
 export const shellOptions = [
-  { label: "Powershell", value: "powershell" },
-  { label: "Batch", value: "cmd" },
-  { label: "Python", value: "python" },
-  { label: "Shell", value: "shell" },
-  { label: "Nushell", value: "nushell" },
-  { label: "Deno", value: "deno" },
+  { label: t("Powershell"), value: "powershell" },
+  { label: t("Batch"), value: "cmd" },
+  { label: t("Python"), value: "python" },
+  { label: t("Shell"), value: "shell" },
+  { label: t("Nushell"), value: "nushell" },
+  { label: t("Deno"), value: "deno" },
 ];

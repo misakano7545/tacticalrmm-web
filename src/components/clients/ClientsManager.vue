@@ -9,8 +9,7 @@
           flat
           push
           icon="refresh"
-        />Clients Manager
-        <q-space />
+        />{{ $t("Clients Manager") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -30,7 +29,7 @@
         binary-state-sort
         virtual-scroll
         :rows-per-page-options="[0]"
-        no-data-label="No Clients"
+        :no-data-label="$t('No Clients')"
         :loading="loading"
       >
         <!-- top slot -->
@@ -107,7 +106,7 @@
                 style="cursor: pointer; text-decoration: underline"
                 class="text-primary"
                 @click="showSitesTable(props.row)"
-                >Show Sites ({{ props.row.sites.length }})</span
+                >{{ $t("Show Sites ({0})", [props.row.sites.length]) }}</span
               >
             </q-td>
             <q-td>{{ props.row.agent_count }}</q-td>
@@ -130,14 +129,15 @@ import ClientsForm from "@/components/clients/ClientsForm.vue";
 import SitesForm from "@/components/clients/SitesForm.vue";
 import DeleteClient from "@/components/clients/DeleteClient.vue";
 import SitesTable from "@/components/clients/SitesTable.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
-  { name: "name", label: "Name", field: "name", align: "left" },
-  { name: "sites", label: "Sites", field: "sites", align: "left" },
+  { name: "name", label: t("Name"), field: "name", align: "left" },
+  { name: "sites", label: t("Sites"), field: "sites", align: "left" },
   {
     name: "agent_count",
-    label: "Total Agents",
+    label: t("Total Agents"),
     field: "agent_count",
     align: "left",
   },
@@ -175,10 +175,10 @@ export default {
         // can delete the client since there are no agents
       } else {
         $q.dialog({
-          title: "Are you sure?",
-          message: `Delete client: ${client.name}.`,
+          title: t("Are you sure?"),
+          message:  t("Delete client: {0}.", [client.name]),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         }).onOk(async () => {
           loading.value = true;
           try {

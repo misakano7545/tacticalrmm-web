@@ -15,8 +15,7 @@
         :loading="loading"
       >
         <q-tooltip
-          >Force all existing agents to be updated to the code-signed
-          version</q-tooltip
+          >{{ $t("Force all existing agents to be updated to the code-signed version") }}</q-tooltip
         >
         <template v-slot:loading>
           <q-spinner-facebook />
@@ -25,14 +24,14 @@
     </q-card-section>
     <q-form @submit.prevent="editToken">
       <q-card-section class="row">
-        <div class="col-2">Token:</div>
+        <div class="col-2">{{ $t("Token:") }}</div>
         <div class="col-1"></div>
         <q-input
           outlined
           dense
           v-model="settings.token"
           class="col-9 q-pa-none"
-          :rules="[(val) => !!val || 'Token is required']"
+          :rules="[(val) => !!val || $t('Token is required')]"
         />
       </q-card-section>
       <q-card-section class="row items-center">
@@ -49,6 +48,7 @@ import { ref, onMounted } from "vue";
 import { useQuasar } from "quasar";
 import axios from "axios";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 const endpoint = "/core/codesign/";
 
@@ -71,7 +71,7 @@ export default {
     async function deleteToken() {
       try {
         await axios.delete(endpoint);
-        notifySuccess("Token was deleted!");
+        notifySuccess(t("Token was deleted!"));
         await getToken();
       } catch (e) {
         console.error(e);
@@ -80,7 +80,7 @@ export default {
 
     function confirmDelete() {
       $q.dialog({
-        title: "Delete token?",
+        title: t("Delete token?"),
         cancel: true,
         persistent: true,
       }).onOk(() => {

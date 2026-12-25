@@ -1,4 +1,5 @@
 import { sha256 } from "js-sha256";
+import { t } from "@/i18n";
 
 export type Sha256WorkerRequest =
   | { type: "bytes"; bytes: ArrayBuffer | Uint8Array }
@@ -48,7 +49,7 @@ class WorkerSha256Hasher implements Sha256Hasher {
   }
 
   private post(msg: Sha256WorkerRequest): void {
-    if (!this.worker) throw new Error("SHA-256 hasher already released");
+    if (!this.worker) throw new Error(t("SHA-256 hasher already released"));
     this.worker.postMessage(msg);
   }
 

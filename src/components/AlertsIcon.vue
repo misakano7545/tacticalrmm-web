@@ -51,7 +51,7 @@
           </q-item-section>
         </q-item>
         <q-item clickable v-close-popup @click="showOverview"
-          >View All Alerts ({{ alertsCount }})</q-item
+          >{{ $t("View All Alerts ({0})", [alertsCount]) }}</q-item
         >
       </q-list>
     </q-menu>
@@ -63,6 +63,7 @@ import { mapState } from "vuex";
 import mixins from "@/mixins/mixins";
 import AlertsOverview from "@/components/modals/alerts/AlertsOverview.vue";
 import { getTimeLapse } from "@/utils/format";
+import { t } from "@/i18n";
 
 export default {
   name: "AlertsIcon",
@@ -112,8 +113,8 @@ export default {
     snoozeAlert(alert) {
       this.$q
         .dialog({
-          title: "Snooze Alert",
-          message: "How many days to snooze alert?",
+          title: t("Snooze Alert"),
+          message: t("How many days to snooze alert?"),
           prompt: {
             model: "",
             type: "number",
@@ -135,7 +136,7 @@ export default {
             .then(() => {
               this.getAlerts();
               this.$q.loading.hide();
-              this.notifySuccess(`The alert has been snoozed for ${days} days`);
+              this.notifySuccess( t("The alert has been snoozed for {0} days", [days]));
             })
             .catch(() => {
               this.$q.loading.hide();
@@ -155,7 +156,7 @@ export default {
         .then(() => {
           this.getAlerts();
           this.$q.loading.hide();
-          this.notifySuccess("The alert has been resolved");
+          this.notifySuccess(t("The alert has been resolved"));
         })
         .catch(() => {
           this.$q.loading.hide();

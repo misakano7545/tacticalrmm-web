@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialog" @hide="onHide">
     <q-card class="q-dialog-plugin" style="width: 60vw">
-      <q-bar>
-        Edit policies assigned to {{ type }}
-        <q-space />
+      <q-bar>{{ $t("Edit policies assigned to {0}", [type]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -47,14 +45,12 @@
             v-model="blockInheritance"
           >
             <q-tooltip
-              >This {{ type }} will not inherit from higher policies</q-tooltip
+              >{{ $t("This {0} will not inherit from higher policies", [type]) }}</q-tooltip
             >
           </q-checkbox>
         </q-card-section>
         <q-card-section v-else>
-          No Automation Policies have been setup. Go to Settings > Automation
-          Manager
-        </q-card-section>
+          No Automation Policies have been setup. Go to Settings >{{ $t("Automation Manager") }}</q-card-section>
         <q-card-actions align="right">
           <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
@@ -74,6 +70,7 @@
 <script>
 import mixins from "@/mixins/mixins";
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "PolicyAdd",
@@ -158,7 +155,7 @@ export default {
         .then(() => {
           this.$q.loading.hide();
           this.onOk();
-          this.notifySuccess("Policies Updated Successfully!");
+          this.notifySuccess(t("Policies Updated Successfully!"));
         })
         .catch(() => {
           this.$q.loading.hide();

@@ -2,6 +2,7 @@ import { Notify, date } from "quasar";
 import axios from "axios";
 
 import { formatAgentOptions } from "@/utils/format";
+import { t } from "@/i18n";
 
 function getTimeLapse(unixtime) {
   var previous = unixtime * 1000;
@@ -13,17 +14,17 @@ function getTimeLapse(unixtime) {
   var msPerYear = msPerDay * 365;
   var elapsed = current - previous;
   if (elapsed < msPerMinute) {
-    return Math.round(elapsed / 1000) + " seconds ago";
+    return Math.round(elapsed / 1000) + t(" seconds ago");
   } else if (elapsed < msPerHour) {
-    return Math.round(elapsed / msPerMinute) + " minutes ago";
+    return Math.round(elapsed / msPerMinute) + t(" minutes ago");
   } else if (elapsed < msPerDay) {
-    return Math.round(elapsed / msPerHour) + " hours ago";
+    return Math.round(elapsed / msPerHour) + t(" hours ago");
   } else if (elapsed < msPerMonth) {
-    return Math.round(elapsed / msPerDay) + " days ago";
+    return Math.round(elapsed / msPerDay) + t(" days ago");
   } else if (elapsed < msPerYear) {
-    return Math.round(elapsed / msPerMonth) + " months ago";
+    return Math.round(elapsed / msPerMonth) + t(" months ago");
   } else {
-    return Math.round(elapsed / msPerYear) + " years ago";
+    return Math.round(elapsed / msPerYear) + t(" years ago");
   }
 }
 
@@ -69,7 +70,7 @@ export default {
         Notify.create({
           type: "negative",
           timeout: 2000,
-          message: "Warning Threshold or Error Threshold need to be set",
+          message: t("Warning Threshold or Error Threshold need to be set"),
         });
         return false;
       }
@@ -78,7 +79,7 @@ export default {
         Notify.create({
           type: "negative",
           timeout: 2000,
-          message: "Warning Threshold must be less than Error Threshold",
+          message: t("Warning Threshold must be less than Error Threshold"),
         });
         return false;
       }
@@ -87,7 +88,7 @@ export default {
         Notify.create({
           type: "negative",
           timeout: 2000,
-          message: "Warning Threshold must be more than Error Threshold",
+          message: t("Warning Threshold must be more than Error Threshold"),
         });
         return false;
       }

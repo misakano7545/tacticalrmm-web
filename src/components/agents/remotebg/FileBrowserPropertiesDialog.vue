@@ -42,9 +42,7 @@
         class="column items-center q-pa-lg q-gutter-sm"
       >
         <q-spinner color="primary" size="32px" />
-        <div v-if="item?.type === 'folder'" class="text-caption text-grey-7">
-          Calculating folder size…
-        </div>
+        <div v-if="item?.type === 'folder'" class="text-caption text-grey-7">{{ $t("Calculating folder size…") }}</div>
       </q-card-section>
 
       <q-card-section v-else-if="error" class="text-negative fb-props-wrap">
@@ -54,10 +52,10 @@
       <q-card-section v-else-if="item" class="q-pa-md fb-props-body">
         <div class="fb-props-grid">
           <template v-if="item.type === 'folder'">
-            <div class="fb-props-label">Type:</div>
+            <div class="fb-props-label">{{ $t("Type:") }}</div>
             <div class="fb-props-value">{{ $t("File folder") }}</div>
 
-            <div class="fb-props-label">Location:</div>
+            <div class="fb-props-label">{{ $t("Location:") }}</div>
             <div class="fb-props-value fb-props-path-row">
               <div class="fb-props-path fb-props-wrap" :title="locationText">
                 {{ locationText }}
@@ -77,38 +75,38 @@
               </q-btn>
             </div>
 
-            <div class="fb-props-label">Size:</div>
+            <div class="fb-props-label">{{ $t("Size:") }}</div>
             <div class="fb-props-value fb-props-wrap">
               {{ formatSize(item) }}
             </div>
 
-            <div class="fb-props-label">Contains:</div>
+            <div class="fb-props-label">{{ $t("Contains:") }}</div>
             <div class="fb-props-value fb-props-wrap">
               {{ formatContains(item) }}
             </div>
 
             <div class="fb-props-sep" />
 
-            <div class="fb-props-label">Created:</div>
+            <div class="fb-props-label">{{ $t("Created:") }}</div>
             <div class="fb-props-value">{{ item.created || "—" }}</div>
 
-            <div class="fb-props-label">Modified:</div>
+            <div class="fb-props-label">{{ $t("Modified:") }}</div>
             <div class="fb-props-value">{{ item.modified || "—" }}</div>
 
             <div class="fb-props-sep" />
 
-            <div class="fb-props-label">Hidden:</div>
+            <div class="fb-props-label">{{ $t("Hidden:") }}</div>
             <div class="fb-props-value">{{ formatBool(item.hidden) }}</div>
 
-            <div class="fb-props-label">Read-only:</div>
+            <div class="fb-props-label">{{ $t("Read-only:") }}</div>
             <div class="fb-props-value">{{ formatBool(item.readonly) }}</div>
           </template>
 
           <template v-else>
-            <div class="fb-props-label">Type:</div>
+            <div class="fb-props-label">{{ $t("Type:") }}</div>
             <div class="fb-props-value">{{ fileTypeLabel(item) }}</div>
 
-            <div class="fb-props-label">Location:</div>
+            <div class="fb-props-label">{{ $t("Location:") }}</div>
             <div class="fb-props-value fb-props-path-row">
               <div class="fb-props-path fb-props-wrap" :title="locationText">
                 {{ locationText }}
@@ -128,31 +126,31 @@
               </q-btn>
             </div>
 
-            <div class="fb-props-label">Size:</div>
+            <div class="fb-props-label">{{ $t("Size:") }}</div>
             <div class="fb-props-value fb-props-wrap">
               {{ formatSize(item) }}
             </div>
 
             <div class="fb-props-sep" />
 
-            <div class="fb-props-label">Created:</div>
+            <div class="fb-props-label">{{ $t("Created:") }}</div>
             <div class="fb-props-value">{{ item.created || "—" }}</div>
 
-            <div class="fb-props-label">Modified:</div>
+            <div class="fb-props-label">{{ $t("Modified:") }}</div>
             <div class="fb-props-value">{{ item.modified || "—" }}</div>
 
-            <div class="fb-props-label">Accessed:</div>
+            <div class="fb-props-label">{{ $t("Accessed:") }}</div>
             <div class="fb-props-value">{{ item.accessed || "—" }}</div>
 
             <div class="fb-props-sep" />
 
-            <div class="fb-props-label">Hidden:</div>
+            <div class="fb-props-label">{{ $t("Hidden:") }}</div>
             <div class="fb-props-value">{{ formatBool(item.hidden) }}</div>
 
-            <div class="fb-props-label">Read-only:</div>
+            <div class="fb-props-label">{{ $t("Read-only:") }}</div>
             <div class="fb-props-value">{{ formatBool(item.readonly) }}</div>
 
-            <div class="fb-props-label">System:</div>
+            <div class="fb-props-label">{{ $t("System:") }}</div>
             <div class="fb-props-value">{{ formatBool(item.system) }}</div>
           </template>
         </div>
@@ -160,10 +158,7 @@
         <div
           v-if="item.type === 'folder' && item.summaryTruncated"
           class="text-caption text-warning q-mt-md fb-props-wrap"
-        >
-          Summary is partial — this folder is very large or deep. Size and
-          Contains may undercount.
-        </div>
+        >{{ $t("Summary is partial — this folder is very large or deep. Size and Contains may undercount.") }}</div>
       </q-card-section>
 
       <q-card-actions align="right">

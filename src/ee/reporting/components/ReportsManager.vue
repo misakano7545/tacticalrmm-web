@@ -15,8 +15,7 @@ For details, see: https://license.tacticalrmm.com/ee
           push
           icon="refresh"
           @click="getReportTemplates()"
-        />Reports Manager
-        <q-space />
+        />{{ $t("Reports Manager") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -315,25 +314,26 @@ import ReportScheduleForm from "./ReportScheduleForm.vue";
 
 // type imports
 import type { ReportTemplate } from "../types/reporting";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "type",
-    label: "Template Type",
+    label: t("Template Type"),
     field: "type",
     align: "left",
     sortable: true,
   },
   {
     name: "depends_on",
-    label: "Template Dependencies",
+    label: t("Template Dependencies"),
     field: "depends_on",
     align: "left",
     sortable: true,
@@ -430,9 +430,9 @@ function emailReport(template: ReportTemplate) {
 
 function deleteTemplate(template: ReportTemplate) {
   $q.dialog({
-    title: `Delete template: ${template.name}?`,
+    title:  t("Delete template: {0}?", [template.name]),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(() => {
     deleteReportTemplate(template.id);
   });

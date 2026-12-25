@@ -153,6 +153,7 @@ import {
   transferQueueProgressColor,
   transferQueueStatusLabelWithSlotWait,
 } from "@/utils/filebrowser";
+import { t } from "@/i18n";
 
 const $q = useQuasar();
 
@@ -174,7 +175,7 @@ const emit = defineEmits<{
 
 function pausedCaption(item: DownloadQueueItem): string | null {
   if (item.ownedByOtherTab) {
-    return "Open in another tab";
+    return t("Open in another tab");
   }
   const parts: string[] = [];
   if (item.errorMessage) parts.push(item.errorMessage);

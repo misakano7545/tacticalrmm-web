@@ -156,6 +156,7 @@ import EventLogManager from "@/components/agents/remotebg/EventLogManager.vue";
 import RegistryManager from "@/components/agents/remotebg/RegistryManager.vue";
 import registryIcon from "../assets/windows-registry.png";
 import TerminalManager from "@/components/agents/remotebg/TerminalManager.vue";
+import { t } from "@/i18n";
 
 const FileBrowserManager = defineAsyncComponent(
   () => import("@/components/agents/remotebg/FileBrowserManager.vue"),
@@ -197,7 +198,7 @@ export default {
       terminal.value = data.terminal;
       file.value = data.file;
       useMeta({
-        title: `${data.hostname} - ${data.client} - ${data.site} | Remote Background`,
+        title:  t("{0} - {1} - {2} | Remote Background", [data.hostname, data.client, data.site]),
       });
     }
 
@@ -222,7 +223,7 @@ export default {
           $q.notify({
             type: "warning",
             message:
-              "New terminal mode requires agent version 2.11.0 or higher. Reverting to legacy terminal mode. Please update the agent to use the new terminal.",
+              t("New terminal mode requires agent version 2.11.0 or higher. Reverting to legacy terminal mode. Please update the agent to use the new terminal."),
             timeout: 6000,
           });
           return;
@@ -235,7 +236,7 @@ export default {
         $q.notify({
           type: "negative",
           message:
-            e?.response?.data?.detail || "Failed to load terminal settings",
+            e?.response?.data?.detail || t("Failed to load terminal settings"),
         });
       }
     }
@@ -255,7 +256,7 @@ export default {
           $q.notify({
             type: "warning",
             message:
-              "New file browser mode requires agent version 2.12.0 or higher. Reverting to legacy file browser mode. Please update the agent to use the new file browser.",
+              t("New file browser mode requires agent version 2.12.0 or higher. Reverting to legacy file browser mode. Please update the agent to use the new file browser."),
             timeout: 6000,
           });
           return;
@@ -276,7 +277,7 @@ export default {
           fileBrowserError.value =
             typeof detail === "string" && detail.trim()
               ? detail
-              : "Failed to load file browser settings";
+              : t("Failed to load file browser settings");
         }
 
         $q.notify({

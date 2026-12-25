@@ -19,6 +19,7 @@ import type {
   FileTransferUploadChunkResponse,
   ResumableFileTransfersResponse,
 } from "@/types/fileTransfer";
+import { t } from "@/i18n";
 
 const baseUrl = "/agents";
 
@@ -245,7 +246,7 @@ export async function getAgentFileDownloadChunk(
   );
   if (response.status === 204) {
     throw new TransferNotReadyError(
-      "Timed out waiting for agent to push chunk",
+      t("Timed out waiting for agent to push chunk"),
     );
   }
   const contentRange =

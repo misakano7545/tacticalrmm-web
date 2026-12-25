@@ -7,19 +7,13 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 400px">
-      <q-bar>
-        {{ download ? "Download" : "Run" }} {{ capitalize(type) }} Report
-        <q-space />
+      <q-bar>{{ $t("{0} {1} Report", [download ? "Download" : "Run", capitalize(type)]) }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
 
-      <q-card-section v-if="reportTemplates.length === 0">
-        There are no report templates that depend on {{ capitalize(type) }}. You
-        must select a dependency in the Report Template of type {{ type }} using
-        the dependencies dropdown.
-      </q-card-section>
+      <q-card-section v-if="reportTemplates.length === 0">{{ $t("There are no report templates that depend on {0}. You must select a dependency in the Report Template of type {1} using the dependencies dropdown.", [capitalize(type), type]) }}</q-card-section>
       <div v-else>
         <q-card-section>
           <tactical-dropdown
@@ -70,6 +64,7 @@ import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 
 // types
 import { type ReportFormat } from "../types/reporting";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -119,14 +114,14 @@ const reportFormatOptions = computed(() => {
     else
       return [
         { label: "PDF", value: "pdf" },
-        { label: "Text", value: "plaintext" },
+        { label: t("Text"), value: "plaintext" },
       ];
   } else return [];
 });
 
 async function submit() {
   if (reportTemplate.value === null) {
-    notifyError("Report Template is required.");
+    notifyError(t("Report Template is required."));
     return;
   }
 

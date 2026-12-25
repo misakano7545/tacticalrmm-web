@@ -28,9 +28,9 @@ For details, see: https://license.tacticalrmm.com/ee
             (val) => !!val || '*Required',
             (val) =>
               /^[a-zA-Z0-9_-]+$/.test(val) ||
-              'Only letters, numbers, hyphens, and underscores are allowed',
+              $t('Only letters, numbers, hyphens, and underscores are allowed'),
           ]"
-          hint="A unique identifier for the SSO provider. Avoid spaces and special characters, as this will be part of the callback URL."
+          :hint="$t('A unique identifier for the SSO provider. Avoid spaces and special characters, as this will be part of the callback URL.')"
         />
       </q-card-section>
 
@@ -42,7 +42,7 @@ For details, see: https://license.tacticalrmm.com/ee
           dense
           v-model="localProvider.server_url"
           :rules="[(val) => !!val || '*Required']"
-          hint="The OpenID Connect Issuer URL provided by the SSO provider. This is typically the base URL where the provider hosts their OIDC configuration."
+          :hint="$t('The OpenID Connect Issuer URL provided by the SSO provider. This is typically the base URL where the provider hosts their OIDC configuration.')"
         />
       </q-card-section>
 
@@ -119,6 +119,7 @@ import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 
 // types
 import type { SSOProvider } from "@/ee/sso/types/sso";
+import { t } from "@/i18n";
 
 // define emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -152,7 +153,7 @@ async function submit() {
       ? await editSSOProvider(localProvider.id, localProvider)
       : await addSSOProvider(localProvider);
     onDialogOK();
-    notifySuccess("SSO Provider was edited!");
+    notifySuccess(t("SSO Provider was edited!"));
   } catch (e) {}
 
   loading.value = false;

@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="width: 40vw; max-width: 50vw">
-      <q-bar>
-        Install Software
-        <q-space />
+      <q-bar>{{ $t("Install Software") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -62,14 +60,15 @@ import { ref, onMounted } from "vue";
 import { useDialogPluginComponent, useQuasar } from "quasar";
 import { fetchChocosSoftware, installAgentSoftware } from "@/api/software";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
-  { name: "install", align: "left", label: "Install", sortable: false },
+  { name: "install", align: "left", label: t("Install"), sortable: false },
   {
     name: "name",
     align: "left",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     sortable: true,
   },
@@ -105,9 +104,9 @@ export default {
     function installSoftware(name) {
       const data = { name: name };
       $q.dialog({
-        title: `Install ${name}?`,
+        title:  t("Install {0}?", [name]),
         persistent: true,
-        ok: { label: "Install" },
+        ok: { label: t("Install") },
         cancel: true,
       }).onOk(async () => {
         $q.loading.show();

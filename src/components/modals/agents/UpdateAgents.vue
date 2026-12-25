@@ -1,8 +1,6 @@
 <template>
   <q-card>
-    <q-bar>
-      Update Agents
-      <q-space />
+    <q-bar>{{ $t("Update Agents") }}<q-space />
       <q-btn dense flat icon="close" v-close-popup>
         <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
@@ -13,15 +11,9 @@
     <q-banner class="bg-primary">
       <template v-slot:avatar>
         <q-icon name="info" />
-      </template>
-      If agent auto update is enabled in Global Settings, agents will
-      automatically self update at 35 min past the hour, every hour. Use this
-      tool to manually trigger an agent update cycle.
-    </q-banner>
+      </template>{{ $t("If agent auto update is enabled in Global Settings, agents will automatically self update at 35 min past the hour, every hour. Use this tool to manually trigger an agent update cycle.") }}</q-banner>
 
-    <q-card-section>
-      Select Version
-      <q-select
+    <q-card-section>{{ $t("Select Version") }}<q-select
         square
         disable
         dense
@@ -32,9 +24,7 @@
       />
     </q-card-section>
 
-    <q-card-section v-show="version !== null">
-      Select Agent
-      <br />
+    <q-card-section v-show="version !== null">{{ $t("Select Agent") }}<br />
       <q-separator />
 
       <q-input
@@ -81,6 +71,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "UpdateAgents",
@@ -122,7 +113,7 @@ export default {
       const data = { agent_ids: this.group };
       this.$axios.post("/agents/update/", data).then(() => {
         this.$emit("close");
-        this.notifySuccess("Agents will now be updated");
+        this.notifySuccess(t("Agents will now be updated"));
       });
     },
   },

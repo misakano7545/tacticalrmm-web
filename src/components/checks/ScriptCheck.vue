@@ -10,7 +10,7 @@
       </q-bar>
       <q-card-section v-if="filterByPlatformOptions.length === 0">
         <p>{{ $t("You need to upload a script first") }}</p>
-        <p>Settings -> Script Manager</p>
+        <p>Settings ->{{ $t("Script Manager") }}</p>
       </q-card-section>
 
       <q-form v-else @submit.prevent="submit(onDialogOK)">
@@ -116,7 +116,7 @@
             type="number"
             v-model.number="state.run_interval"
             :label="$t('Run this check every (seconds)')"
-            hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
+            :hint="$t('Setting this value to anything other than 0 will override the \'Run checks every\' setting on the agent')"
           />
         </q-card-section>
         <q-card-actions align="right">

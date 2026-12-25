@@ -10,13 +10,10 @@
       </q-bar>
       <q-form @submit="submit">
         <q-card-section v-if="copyPolicy">
-          <div class="text-subtitle1">
-            You are copying checks and tasks from Policy:
-            <b>{{ copyPolicy.name }}</b> into a new policy.
-          </div>
+          <div class="text-subtitle1">{{ $t("You are copying checks and tasks from Policy:") }}<b>{{ copyPolicy.name }}</b>{{ $t("into a new policy.") }}</div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Name:</div>
+          <div class="col-2">{{ $t("Name:") }}</div>
           <div class="col-10">
             <q-input
               outlined
@@ -27,19 +24,19 @@
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Description:</div>
+          <div class="col-2">{{ $t("Description:") }}</div>
           <div class="col-10">
             <q-input outlined dense v-model="localPolicy.desc" />
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Active:</div>
+          <div class="col-2">{{ $t("Active:") }}</div>
           <div class="col-10">
             <q-toggle v-model="localPolicy.active" color="green" />
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Enforced:</div>
+          <div class="col-2">{{ $t("Enforced:") }}</div>
           <div class="col-10">
             <q-toggle v-model="localPolicy.enforced" color="green" />
           </div>
@@ -55,6 +52,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "PolicyForm",
@@ -73,7 +71,7 @@ export default {
   },
   computed: {
     title() {
-      return this.editing ? "Edit Policy" : "Add Policy";
+      return this.editing ? t("Edit Policy") : t("Add Policy");
     },
     editing() {
       return !!this.policy;
@@ -93,7 +91,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess("Policy edited!");
+            this.notifySuccess(t("Policy edited!"));
           })
           .catch(() => {
             this.$q.loading.hide();
@@ -108,8 +106,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess(
-              "Policy added. Now you can add Tasks and Checks!"
+            this.notifySuccess(t("Policy added. Now you can add Tasks and Checks!")
             );
           })
           .catch(() => {

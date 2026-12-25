@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card>
-      <q-bar>
-        File Upload
-        <q-space />
+      <q-bar>{{ $t("File Upload") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -61,6 +59,7 @@ import { ref } from "vue";
 import { useDialogPluginComponent } from "quasar";
 import { uploadAssets } from "../api/reporting";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -84,7 +83,7 @@ async function upload() {
 
   try {
     const result = await uploadAssets(formData, props.parentPath);
-    notifySuccess("Files uploaded successfully");
+    notifySuccess(t("Files uploaded successfully"));
     onDialogOK({ files: files.value, response: result });
   } finally {
     loading.value = false;

@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 400px">
-      <q-bar>
-        Report Asset Select
-        <q-space />
+      <q-bar>{{ $t("Report Asset Select") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -36,10 +34,7 @@ For details, see: https://license.tacticalrmm.com/ee
         style="max-height: 50vh"
         class="scroll"
       >
-        <div v-if="tree.length === 0">
-          No Report Assets found. Go to Reporting Manager and use the Report
-          Assets button to upload
-        </div>
+        <div v-if="tree.length === 0">{{ $t("No Report Assets found. Go to Reporting Manager and use the Report Assets button to upload") }}</div>
         <q-tree
           v-else
           ref="qtree"

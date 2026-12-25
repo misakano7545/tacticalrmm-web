@@ -60,7 +60,7 @@
               type="number"
               v-model.number="state.run_interval"
               :label="$t('Run this check every (seconds)')"
-              hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
+              :hint="$t('Setting this value to anything other than 0 will override the \'Run checks every\' setting on the agent')"
             />
           </q-card-section>
         </div>

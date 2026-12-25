@@ -9,9 +9,7 @@
     <q-card>
       <q-bar>
         <q-btn @click="search" class="q-mr-sm" dense flat push icon="refresh" />
-        <q-space />
-        Alerts Overview
-        <q-space />
+        <q-space />{{ $t("Alerts Overview") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -202,6 +200,7 @@ import mixins from "@/mixins/mixins";
 import ScriptOutput from "@/components/checks/ScriptOutput.vue";
 import { computed } from "vue";
 import { useStore } from "vuex";
+import { t } from "@/i18n";
 
 export default {
   name: "AlertsOverview",
@@ -227,23 +226,23 @@ export default {
       searched: false,
       clientsOptions: [],
       severityOptions: [
-        { label: "Informational", value: "info" },
-        { label: "Warning", value: "warning" },
-        { label: "Error", value: "error" },
+        { label: t("Informational"), value: "info" },
+        { label: t("Warning"), value: "warning" },
+        { label: t("Error"), value: "error" },
       ],
       timeOptions: [
-        { value: 1, label: "1 Day Ago" },
-        { value: 7, label: "1 Week Ago" },
-        { value: 30, label: "30 Days Ago" },
-        { value: 90, label: "3 Months Ago" },
-        { value: 180, label: "6 Months Ago" },
-        { value: 365, label: "1 Year Ago" },
-        { value: 0, label: "Everything" },
+        { value: 1, label: t("1 Day Ago") },
+        { value: 7, label: t("1 Week Ago") },
+        { value: 30, label: t("30 Days Ago") },
+        { value: 90, label: t("3 Months Ago") },
+        { value: 180, label: t("6 Months Ago") },
+        { value: 365, label: t("1 Year Ago") },
+        { value: 0, label: t("Everything") },
       ],
       columns: [
         {
           name: "alert_time",
-          label: "Time",
+          label: t("Time"),
           field: "alert_time",
           align: "left",
           sortable: true,
@@ -251,28 +250,28 @@ export default {
         },
         {
           name: "client",
-          label: "Client",
+          label: t("Client"),
           field: "client",
           align: "left",
           sortable: true,
         },
         {
           name: "site",
-          label: "Site",
+          label: t("Site"),
           field: "site",
           align: "left",
           sortable: true,
         },
         {
           name: "hostname",
-          label: "Agent",
+          label: t("Agent"),
           field: "hostname",
           align: "left",
           sortable: true,
         },
         {
           name: "alert_type",
-          label: "Type",
+          label: t("Type"),
           field: "alert_type",
           align: "left",
           sortable: true,
@@ -280,7 +279,7 @@ export default {
         },
         {
           name: "severity",
-          label: "Severity",
+          label: t("Severity"),
           field: "severity",
           align: "left",
           sort: (a, b) => {
@@ -295,14 +294,14 @@ export default {
         },
         {
           name: "message",
-          label: "Message",
+          label: t("Message"),
           field: "message",
           align: "left",
           sortable: true,
         },
         {
           name: "resolved_on",
-          label: "Resolved On",
+          label: t("Resolved On"),
           field: "resolved_on",
           align: "left",
           sortable: true,
@@ -310,13 +309,13 @@ export default {
         },
         {
           name: "snoozed_until",
-          label: "Snoozed Until",
+          label: t("Snoozed Until"),
           field: "snoozed_until",
           align: "left",
           sortable: true,
           format: (a) => this.formatDate(a),
         },
-        { name: "actions", label: "Actions", align: "left" },
+        { name: "actions", label: t("Actions"), align: "left" },
       ],
       pagination: {
         rowsPerPage: 50,
@@ -328,8 +327,8 @@ export default {
   computed: {
     noDataText() {
       return this.searched
-        ? "No data found. Try to refine you search"
-        : "Click search to find alerts";
+        ? t("No data found. Try to refine you search")
+        : t("Click search to find alerts");
     },
     visibleColumns() {
       return this.columns.map((column) => {
@@ -381,8 +380,8 @@ export default {
     snoozeAlert(alert) {
       this.$q
         .dialog({
-          title: "Snooze Alert",
-          message: "How many days to snooze alert?",
+          title: t("Snooze Alert"),
+          message: t("How many days to snooze alert?"),
           prompt: {
             model: "",
             type: "number",
@@ -404,7 +403,7 @@ export default {
             .then(() => {
               this.search();
               this.$q.loading.hide();
-              this.notifySuccess(`The alert has been snoozed for ${days} days`);
+              this.notifySuccess( t("The alert has been snoozed for {0} days", [days]));
             })
             .catch(() => {
               this.$q.loading.hide();
@@ -424,7 +423,7 @@ export default {
         .then(() => {
           this.search();
           this.$q.loading.hide();
-          this.notifySuccess("The alert has been unsnoozed");
+          this.notifySuccess(t("The alert has been unsnoozed"));
         })
         .catch(() => {
           this.$q.loading.hide();
@@ -443,7 +442,7 @@ export default {
         .then(() => {
           this.search();
           this.$q.loading.hide();
-          this.notifySuccess("The alert has been resolved");
+          this.notifySuccess(t("The alert has been resolved"));
         })
         .catch(() => {
           this.$q.loading.hide();
@@ -462,7 +461,7 @@ export default {
         .then(() => {
           this.search();
           this.$q.loading.hide();
-          this.notifySuccess("Alerts were resolved");
+          this.notifySuccess(t("Alerts were resolved"));
         })
         .catch(() => {
           this.$q.loading.hide();
@@ -471,8 +470,8 @@ export default {
     snoozeAlertBulk(alerts) {
       this.$q
         .dialog({
-          title: "Snooze Alert",
-          message: "How many days to snooze alert?",
+          title: t("Snooze Alert"),
+          message: t("How many days to snooze alert?"),
           prompt: {
             model: "",
             type: "number",
@@ -494,7 +493,7 @@ export default {
             .then(() => {
               this.search();
               this.$q.loading.hide();
-              this.notifySuccess(`Alerts were snoozed for ${days} days`);
+              this.notifySuccess( t("Alerts were snoozed for {0} days", [days]));
             })
             .catch(() => {
               this.$q.loading.hide();

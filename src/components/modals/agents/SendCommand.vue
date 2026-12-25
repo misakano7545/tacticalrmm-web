@@ -9,9 +9,7 @@
       class="q-dialog-plugin"
       :style="{ 'min-width': ret || streamOutput ? '70vw' : '40vw' }"
     >
-      <q-bar>
-        Send command on {{ agent.hostname }}
-        <q-space />
+      <q-bar>{{ $t("Send command on {0}", [agent.hostname]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -77,8 +75,8 @@
             stack-label
             :rules="[
               (val) => !!val || '*Required',
-              (val) => val >= 10 || 'Minimum is 10 seconds',
-              (val) => val <= 3600 || 'Maximum is 3600 seconds',
+              (val) => val >= 10 || $t('Minimum is 10 seconds'),
+              (val) => val <= 3600 || $t('Maximum is 3600 seconds'),
             ]"
           />
         </q-card-section>
@@ -108,7 +106,7 @@
           </div>
         </q-card-actions>
         <q-card-section v-if="ret !== null"
-          ><script-output-copy-clip label="Output" :data="ret" /> <q-separator
+          ><script-output-copy-clip :label="$t('Output')" :data="ret" /> <q-separator
         /></q-card-section>
         <q-card-section
           v-if="ret !== null"

@@ -16,10 +16,10 @@
               outlined
               type="number"
               v-model.number="state.warning_threshold"
-              label="Warning Threshold (%)"
+              :label="$t('Warning Threshold (%)')"
               :rules="[
-                (val) => val >= 0 || 'Minimum threshold is 0',
-                (val) => val < 100 || 'Maximum threshold is 99',
+                (val) => val >= 0 || $t('Minimum threshold is 0'),
+                (val) => val < 100 || $t('Maximum threshold is 99'),
               ]"
             />
           </q-card-section>
@@ -29,10 +29,10 @@
               outlined
               type="number"
               v-model.number="state.error_threshold"
-              label="Error Threshold (%)"
+              :label="$t('Error Threshold (%)')"
               :rules="[
-                (val) => val >= 0 || 'Minimum threshold is 0',
-                (val) => val < 100 || 'Maximum threshold is 99',
+                (val) => val >= 0 || $t('Minimum threshold is 0'),
+                (val) => val < 100 || $t('Maximum threshold is 99'),
               ]"
             />
           </q-card-section>
@@ -53,7 +53,7 @@
               type="number"
               v-model.number="state.run_interval"
               :label="$t('Run this check every (seconds)')"
-              hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
+              :hint="$t('Setting this value to anything other than 0 will override the \'Run checks every\' setting on the agent')"
             />
           </q-card-section>
         </div>

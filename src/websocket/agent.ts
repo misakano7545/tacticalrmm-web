@@ -21,7 +21,7 @@ export function useAgentCmdWSConnection(agentId: string, cmdId: string) {
       try {
         const parsed = JSON.parse(ev.data);
         if (parsed?.error) {
-          const msg = `${parsed.error ? parsed.error : "Unknown WebSocket error"}`;
+          const msg = `${parsed.error ? parsed.error : t("Unknown WebSocket error")}`;
           const caption = parsed.status
             ? `${parsed.status}: Forbidden`
             : "Error";
@@ -48,7 +48,7 @@ export function useAgentCmdWSConnection(agentId: string, cmdId: string) {
       } catch {
         lines.value.push({
           cmd_id,
-          output: "[Error] Unable to parse server output",
+          output: t("[Error] Unable to parse server output"),
         });
       }
     },

@@ -8,7 +8,7 @@
       class="row items-center q-px-lg q-py-xs bg-grey-9 text-white"
     >
       <div class="row items-center">
-        <div class="text-subtitle1 text-body2 q-mr-md">Shell:</div>
+        <div class="text-subtitle1 text-body2 q-mr-md">{{ $t("Shell:") }}</div>
         <q-option-group
           dense
           v-model="selectedShell"
@@ -41,7 +41,7 @@
       </div>
 
       <div v-if="isWindows" class="row items-center q-ml-lg">
-        <div class="text-subtitle1 text-body2 q-mr-md q-ml-md">Run as:</div>
+        <div class="text-subtitle1 text-body2 q-mr-md q-ml-md">{{ $t("Run as:") }}</div>
 
         <q-option-group
           dense
@@ -122,9 +122,7 @@
   <q-dialog v-model="showCustomShellDialog" persistent>
     <q-card style="min-width: 400px">
       <q-form @submit.prevent="startCustomShell">
-        <q-card-section class="text-h6">
-          Enter Custom Shell Path
-        </q-card-section>
+        <q-card-section class="text-h6">{{ $t("Enter Custom Shell Path") }}</q-card-section>
 
         <q-card-section>
           <q-input
@@ -213,8 +211,8 @@ const pendingCustomShell = ref<string | null>(null);
 const runAsUser = ref(false);
 const isWindows = computed(() => props.agentPlatform === "windows");
 const runAsOptions = [
-  { label: "System", value: false },
-  { label: "User", value: true },
+  { label: t("System"), value: false },
+  { label: t("User"), value: true },
 ];
 
 const shellOptions = computed<ShellOption[]>(() => {
@@ -222,15 +220,15 @@ const shellOptions = computed<ShellOption[]>(() => {
   const base: ShellOption[] = isWindows
     ? [
         { label: "CMD", value: "cmd" },
-        { label: "PowerShell", value: "powershell" },
+        { label: t("PowerShell"), value: "powershell" },
       ]
-    : [{ label: "Bash", value: "bash" }];
+    : [{ label: t("Bash"), value: "bash" }];
 
-  let customLabel = "Custom Shell";
+  let customLabel = t("Custom Shell");
   if (loading.value && pendingCustomShell.value) {
-    customLabel = "Custom (Shell loading...)";
+    customLabel = t("Custom (Shell loading...)");
   } else if (invalidCustomShell.value) {
-    customLabel = "Custom (Shell path doesn't exist)";
+    customLabel = t("Custom (Shell path doesn't exist)");
   } else if (customShellPath.value) {
     customLabel = `Custom (${customShellPath.value})`;
   }
@@ -366,7 +364,7 @@ function initWS(shell: string) {
 
       $q.notify({
         type: "negative",
-        message: msg.error || msg.data?.error || "Failed to start terminal",
+        message: msg.error || msg.data?.error || t("Failed to start terminal"),
       });
 
       if (isCustomAttempt) {
@@ -381,7 +379,7 @@ function initWS(shell: string) {
       runAsUser.value = false;
       $q.notify({
         type: "warning",
-        message: msg.message || "Run as user was not available..",
+        message: msg.message || t("Run as user was not available.."),
       });
 
       return;
@@ -750,12 +748,12 @@ async function copyTerminalOutput() {
 
     $q.notify({
       type: "positive",
-      message: "Terminal output copied to clipboard.",
+      message: t("Terminal output copied to clipboard."),
     });
   } catch {
     $q.notify({
       type: "negative",
-      message: "Failed to copy terminal output.",
+      message: t("Failed to copy terminal output."),
     });
   }
 }
@@ -817,3 +815,5 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 </style>
+
+import { t } from "@/i18n";

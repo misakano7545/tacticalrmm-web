@@ -8,7 +8,7 @@ For details, see: https://license.tacticalrmm.com/ee
   <div class="fixed-center text-center" v-if="error">
     <p class="text-faded">{{ $t("There was an error logging into your provider.") }}</p>
     <q-btn color="secondary" style="width: 200px" to="/login"
-      >Go back to Login</q-btn
+      >{{ $t("Go back to Login") }}</q-btn
     >
   </div>
 </template>

@@ -279,6 +279,7 @@ import PermissionsManager from "@/components/accounts/PermissionsManager.vue";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { notifyWarning } from "@/utils/notify";
+import { t } from "@/i18n";
 
 export default {
   name: "FileBar",
@@ -315,9 +316,9 @@ export default {
     bulkRecoverAgents() {
       this.$q
         .dialog({
-          title: "Bulk Recover All Agents?",
+          title: t("Bulk Recover All Agents?"),
           message:
-            "This will attempt to reinstall/repair the Tactical and Mesh Agents on all endpoints.",
+            t("This will attempt to reinstall/repair the Tactical and Mesh Agents on all endpoints."),
           cancel: true,
         })
         .onOk(() => {

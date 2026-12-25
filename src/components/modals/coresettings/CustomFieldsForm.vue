@@ -159,6 +159,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "CustomFieldsForm",
@@ -180,23 +181,23 @@ export default {
         hide_in_summary: false,
       },
       modelOptions: [
-        { label: "Client", value: "client" },
-        { label: "Site", value: "site" },
-        { label: "Agent", value: "agent" },
+        { label: t("Client"), value: "client" },
+        { label: t("Site"), value: "site" },
+        { label: t("Agent"), value: "agent" },
       ],
       typeOptions: [
-        { label: "Text", value: "text" },
-        { label: "Number", value: "number" },
-        { label: "Dropdown Single", value: "single" },
-        { label: "Dropdown Multiple", value: "multiple" },
-        { label: "DateTime", value: "datetime" },
-        { label: "Checkbox", value: "checkbox" },
+        { label: t("Text"), value: "text" },
+        { label: t("Number"), value: "number" },
+        { label: t("Dropdown Single"), value: "single" },
+        { label: t("Dropdown Multiple"), value: "multiple" },
+        { label: t("DateTime"), value: "datetime" },
+        { label: t("Checkbox"), value: "checkbox" },
       ],
     };
   },
   computed: {
     title() {
-      return this.editing ? "Edit Custom Field" : "Add Custom Field";
+      return this.editing ? t("Edit Custom Field") : t("Add Custom Field");
     },
     editing() {
       return !!this.field;
@@ -204,7 +205,7 @@ export default {
     defaultValueRules() {
       if (this.localField.required) {
         return [
-          (val) => !!val || "Default Value needs to be set for required fields",
+          (val) => !!val || t("Default Value needs to be set for required fields"),
         ];
       } else {
         return [];
@@ -225,7 +226,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess("Custom field edited!");
+            this.notifySuccess(t("Custom field edited!"));
           })
           .catch(() => {
             this.$q.loading.hide();
@@ -236,7 +237,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess("Custom field added!");
+            this.notifySuccess(t("Custom field added!"));
           })
           .catch(() => {
             this.$q.loading.hide();

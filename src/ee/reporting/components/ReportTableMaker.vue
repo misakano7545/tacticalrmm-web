@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 80vw">
-      <q-bar>
-        Insert Table
-        <q-space />
+      <q-bar>{{ $t("Insert Table") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -47,6 +45,7 @@ import { ref, computed, watch } from "vue";
 import { useDialogPluginComponent } from "quasar";
 import { useSharedReportTemplates } from "../api/reporting";
 import { capitalize } from "@/utils/format";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -57,8 +56,8 @@ const { variableAnalysis } = useSharedReportTemplates;
 const { dialogRef, onDialogHide, onDialogOK } = useDialogPluginComponent();
 
 const tableTypeOptions = [
-  { value: "blank", label: "Blank" },
-  { value: "variables", label: "From Variables" },
+  { value: "blank", label: t("Blank") },
+  { value: "variables", label: t("From Variables") },
 ];
 
 const blankOutput = `<table>

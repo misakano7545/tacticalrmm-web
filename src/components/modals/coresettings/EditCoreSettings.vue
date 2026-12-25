@@ -50,8 +50,7 @@
                     :label="$t('Enable server side scripts')"
                   >
                     <q-tooltip
-                      >Allow running scripts on TRMM server for alert
-                      failure/resolve actions</q-tooltip
+                      >{{ $t("Allow running scripts on TRMM server for alert failure/resolve actions") }}</q-tooltip
                     >
                   </q-checkbox>
                   <q-btn
@@ -90,7 +89,7 @@
                   </q-btn>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Default agent timezone:</div>
+                  <div class="col-4">{{ $t("Default agent timezone:") }}</div>
                   <div class="col-2"></div>
                   <tactical-dropdown
                     filterable
@@ -103,7 +102,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Default date format:</div>
+                  <div class="col-4">{{ $t("Default date format:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     outlined
@@ -130,7 +129,7 @@
                   </q-input>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Default server policy:</div>
+                  <div class="col-4">{{ $t("Default server policy:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     clearable
@@ -145,7 +144,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Default workstation policy:</div>
+                  <div class="col-4">{{ $t("Default workstation policy:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     clearable
@@ -160,7 +159,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Default alert template:</div>
+                  <div class="col-4">{{ $t("Default alert template:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     clearable
@@ -175,9 +174,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4 flex items-center">
-                    Receive notifications on:
-                  </div>
+                  <div class="col-4 flex items-center">{{ $t("Receive notifications on:") }}</div>
                   <div class="col-2"></div>
                   <q-checkbox
                     dense
@@ -193,7 +190,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Agent Debug Level:</div>
+                  <div class="col-4">{{ $t("Agent Debug Level:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     emit-value
@@ -207,9 +204,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">
-                    Clear faults on agents that haven't checked in after (days):
-                  </div>
+                  <div class="col-4">{{ $t("Clear faults on agents that haven't checked in after (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     :hint="$t('Setting this value to 0 disables this feature')"
@@ -217,7 +212,7 @@
                     dense
                     v-model.number="settings.clear_faults_days"
                     class="col-6"
-                    :rules="[(val) => val >= 0 || 'Minimum is 0']"
+                    :rules="[(val) => val >= 0 || $t('Minimum is 0')]"
                   />
                 </q-card-section>
                 <q-card-section class="row items-start content-between">
@@ -267,10 +262,7 @@
                       bottom-slots
                     >
                       <template v-slot:hint>
-                        <span style="font-size: 1.2em">
-                          Enter custom shell path (e.g. C:\Program
-                          Files\PowerShell\7\pwsh.exe)
-                        </span>
+                        <span style="font-size: 1.2em">{{ $t("Enter custom shell path (e.g. C:\\Program Files\\PowerShell\\7\\pwsh.exe)") }}</span>
                       </template>
                     </q-input>
                   </div>
@@ -318,7 +310,7 @@
                   </div>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Reset Patch Policy on Agents:</div>
+                  <div class="col-4">{{ $t("Reset Patch Policy on Agents:") }}</div>
                   <div class="col-2"></div>
                   <q-btn
                     color="negative"
@@ -380,18 +372,18 @@
                 <div class="text-subtitle2">{{ $t("SMTP Settings") }}</div>
                 <q-separator />
                 <q-card-section class="row">
-                  <div class="col-2">From email:</div>
+                  <div class="col-2">{{ $t("From email:") }}</div>
                   <div class="col-4"></div>
                   <q-input
                     outlined
                     dense
                     v-model="settings.smtp_from_email"
                     class="col-6 q-pa-none"
-                    :rules="[(val) => isValidEmail(val) || 'Invalid email']"
+                    :rules="[(val) => isValidEmail(val) || $t('Invalid email')]"
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">From name:</div>
+                  <div class="col-2">{{ $t("From name:") }}</div>
                   <div class="col-4"></div>
                   <q-input
                     outlined
@@ -401,7 +393,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Host:</div>
+                  <div class="col-2">{{ $t("Host:") }}</div>
                   <div class="col-4"></div>
                   <q-input
                     outlined
@@ -411,7 +403,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Port:</div>
+                  <div class="col-2">{{ $t("Port:") }}</div>
                   <div class="col-4"></div>
                   <q-input
                     dense
@@ -420,7 +412,7 @@
                     filled
                     class="q-pa-none"
                     :rules="[
-                      (val) => (val > 0 && val <= 65535) || 'Invalid Port',
+                      (val) => (val > 0 && val <= 65535) || $t('Invalid Port'),
                     ]"
                   />
                 </q-card-section>
@@ -435,7 +427,7 @@
                   class="row"
                   v-show="settings.smtp_requires_auth"
                 >
-                  <div class="col-2">Username:</div>
+                  <div class="col-2">{{ $t("Username:") }}</div>
                   <div class="col-4"></div>
                   <q-input
                     outlined
@@ -448,7 +440,7 @@
                   class="row"
                   v-show="settings.smtp_requires_auth"
                 >
-                  <div class="col-2">Password:</div>
+                  <div class="col-2">{{ $t("Password:") }}</div>
                   <div class="col-4"></div>
                   <q-input
                     outlined
@@ -518,7 +510,7 @@
                 <div class="text-subtitle2">{{ $t("Twilio Settings") }}</div>
                 <q-separator />
                 <q-card-section class="row">
-                  <div class="col-3">Twilio Number:</div>
+                  <div class="col-3">{{ $t("Twilio Number:") }}</div>
                   <div class="col-3"></div>
                   <q-input
                     outlined
@@ -529,7 +521,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-3">Twilio Account SID:</div>
+                  <div class="col-3">{{ $t("Twilio Account SID:") }}</div>
                   <div class="col-3"></div>
                   <q-input
                     outlined
@@ -539,7 +531,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-3">Twilio Auth Token:</div>
+                  <div class="col-3">{{ $t("Twilio Auth Token:") }}</div>
                   <div class="col-3"></div>
                   <q-input
                     outlined
@@ -554,7 +546,7 @@
                 <div class="text-subtitle2">{{ $t("MeshCentral Settings") }}</div>
                 <q-separator />
                 <q-card-section class="row" v-if="!hosted">
-                  <div class="col-4">Username:</div>
+                  <div class="col-4">{{ $t("Username:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -565,12 +557,12 @@
                       (val) =>
                         (val == val.toLowerCase() &&
                           val != val.toUpperCase()) ||
-                        'Username must be all lowercase',
+                        $t('Username must be all lowercase'),
                     ]"
                   />
                 </q-card-section>
                 <q-card-section class="row" v-if="!hosted">
-                  <div class="col-4">Mesh Site:</div>
+                  <div class="col-4">{{ $t("Mesh Site:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -580,7 +572,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row" v-if="!hosted">
-                  <div class="col-4">Mesh Token:</div>
+                  <div class="col-4">{{ $t("Mesh Token:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -590,7 +582,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row" v-if="!hosted">
-                  <div class="col-4">Mesh Device Group Name:</div>
+                  <div class="col-4">{{ $t("Mesh Device Group Name:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -600,19 +592,13 @@
                   />
                 </q-card-section>
                 <q-card-section class="row" v-if="!hosted">
-                  <div class="col-4 flex items-center">
-                    Sync Mesh Perms with TRMM:
-                    <q-icon
+                  <div class="col-4 flex items-center">{{ $t("Sync Mesh Perms with TRMM:") }}<q-icon
                       right
                       name="ion-information-circle-outline"
                       size="sm"
                       class="cursor-pointer"
                     >
-                      <q-tooltip class="text-caption">
-                        It is recommended to keep this option enabled;
-                        otherwise, all TRMM users will have full permissions in
-                        MeshCentral regardless of their permissions in TRMM.
-                      </q-tooltip>
+                      <q-tooltip class="text-caption">{{ $t("It is recommended to keep this option enabled; otherwise, all TRMM users will have full permissions in MeshCentral regardless of their permissions in TRMM.") }}</q-tooltip>
                     </q-icon>
                   </div>
                   <div class="col-2"></div>
@@ -625,19 +611,12 @@
                 </q-card-section>
 
                 <q-card-section class="row items-center">
-                  <div class="col-4 flex items-center">
-                    Company Name:
-                    <q-icon
+                  <div class="col-4 flex items-center">{{ $t("Company Name:") }}<q-icon
                       name="ion-information-circle-outline"
                       size="sm"
                       class="q-ml-sm cursor-pointer"
                     >
-                      <q-tooltip class="text-caption">
-                        Adding your company name here will append it to the
-                        user's full name that appears when doing a remote
-                        control session, for example: 'John Doe - Amidaware
-                        Inc.'
-                      </q-tooltip>
+                      <q-tooltip class="text-caption">{{ $t("Adding your company name here will append it to the user's full name that appears when doing a remote control session, for example: 'John Doe - Amidaware Inc.'") }}</q-tooltip>
                     </q-icon>
                   </div>
 
@@ -676,7 +655,7 @@
               <!-- retention -->
               <q-tab-panel name="retention">
                 <q-card-section class="row">
-                  <div class="col-4">Check History (days):</div>
+                  <div class="col-4">{{ $t("Check History (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -687,7 +666,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Resolved Alerts (days):</div>
+                  <div class="col-4">{{ $t("Resolved Alerts (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -698,7 +677,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Agent History (days):</div>
+                  <div class="col-4">{{ $t("Agent History (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -709,7 +688,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Debug Logs (days):</div>
+                  <div class="col-4">{{ $t("Debug Logs (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -720,7 +699,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Audit Logs (days):</div>
+                  <div class="col-4">{{ $t("Audit Logs (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -731,7 +710,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Report History (days):</div>
+                  <div class="col-4">{{ $t("Report History (days):") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -762,7 +741,7 @@
                 <div class="text-subtitle2">{{ $t("Open AI") }}</div>
                 <q-separator />
                 <q-card-section class="row">
-                  <div class="col-4">API Key:</div>
+                  <div class="col-4">{{ $t("API Key:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -772,7 +751,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Open AI Model:</div>
+                  <div class="col-4">{{ $t("Open AI Model:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     dense
@@ -848,6 +827,7 @@ import APIKeysTable from "@/components/core/APIKeysTable.vue";
 import SSOProvidersTable from "@/ee/sso/components/SSOProvidersTable.vue";
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 import ScheduleTable from "@/core/settings/components/ScheduleTable.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "EditCoreSettings",
@@ -883,10 +863,10 @@ export default {
       },
       alertTemplateOptions: [],
       logLevelOptions: [
-        { label: "Info", value: "info" },
-        { label: "Warning", value: "warning" },
-        { label: "Error", value: "error" },
-        { label: "Critical", value: "critical" },
+        { label: t("Info"), value: "info" },
+        { label: t("Warning"), value: "warning" },
+        { label: t("Error"), value: "error" },
+        { label: t("Critical"), value: "critical" },
       ],
     };
   },
@@ -896,33 +876,33 @@ export default {
     },
     terminalModeOptions() {
       return [
-        { label: "Use new terminal", value: "new" },
-        { label: "Use legacy terminal", value: "legacy" },
+        { label: t("Use new terminal"), value: "new" },
+        { label: t("Use legacy terminal"), value: "legacy" },
       ];
     },
     fileBrowserModeOptions() {
       return [
-        { label: "Use new file browser", value: "new" },
-        { label: "Use legacy file browser", value: "legacy" },
+        { label: t("Use new file browser"), value: "new" },
+        { label: t("Use legacy file browser"), value: "legacy" },
       ];
     },
     windowsShellOptions() {
       return [
         { label: "CMD", value: "cmd" },
-        { label: "PowerShell", value: "powershell" },
-        { label: "Custom", value: "custom" },
+        { label: t("PowerShell"), value: "powershell" },
+        { label: t("Custom"), value: "custom" },
       ];
     },
     linuxShellOptions() {
       return [
-        { label: "Bash", value: "bash" },
-        { label: "Custom", value: "custom" },
+        { label: t("Bash"), value: "bash" },
+        { label: t("Custom"), value: "custom" },
       ];
     },
     darwinShellOptions() {
       return [
-        { label: "Bash", value: "bash" },
-        { label: "Custom", value: "custom" },
+        { label: t("Bash"), value: "bash" },
+        { label: t("Custom"), value: "custom" },
       ];
     },
   },
@@ -970,11 +950,11 @@ export default {
     confirmSyncChange(newValue) {
       this.$q
         .dialog({
-          title: "Are you sure?",
+          title: t("Are you sure?"),
           message:
-            "This operation may take several minutes to complete in the background and can be very CPU/disk intensive, depending on your hardware and number of agents. Please allow time for the sync to fully complete.",
-          ok: { label: "Yes", color: "primary" },
-          cancel: { label: "No", color: "negative" },
+            t("This operation may take several minutes to complete in the background and can be very CPU/disk intensive, depending on your hardware and number of agents. Please allow time for the sync to fully complete."),
+          ok: { label: t("Yes"), color: "primary" },
+          cancel: { label: t("No"), color: "negative" },
         })
         .onOk(() => {
           this.settings.sync_mesh_with_trmm = newValue;
@@ -988,14 +968,14 @@ export default {
     toggleAddEmail() {
       this.$q
         .dialog({
-          title: "Add email",
+          title: t("Add email"),
           prompt: {
             model: "",
             isValid: (val) => this.isValidEmail(val),
             type: "email",
           },
           cancel: true,
-          ok: { label: "Add", color: "primary" },
+          ok: { label: t("Add"), color: "primary" },
           persistent: false,
         })
         .onOk((data) => {
@@ -1005,15 +985,15 @@ export default {
     toggleAddSMSNumber() {
       this.$q
         .dialog({
-          title: "Add number",
+          title: t("Add number"),
           message:
-            "Use E.164 format: must have the <b>+</b> symbol and <span class='text-red'>country code</span>, followed by the <span class='text-green'>phone number</span> e.g. <b>+<span class='text-red'>1</span><span class='text-green'>2131231234</span></b>",
+            t("Use E.164 format: must have the <b>+</b> symbol and <span class='text-red'>country code</span>, followed by the <span class='text-green'>phone number</span> e.g. <b>+<span class='text-red'>1</span><span class='text-green'>2131231234</span></b>"),
           prompt: {
             model: "",
           },
           html: true,
           cancel: true,
-          ok: { label: "Add", color: "primary" },
+          ok: { label: t("Add"), color: "primary" },
           persistent: false,
         })
         .onOk((data) => {
@@ -1040,7 +1020,7 @@ export default {
         .then(() => {
           this.$q.loading.hide();
           if (this.emailTest) {
-            this.$q.loading.show({ message: "Sending test email..." });
+            this.$q.loading.show({ message: t("Sending test email...") });
             this.$axios
               .post("/core/emailtest/")
               .then((r) => {
@@ -1054,7 +1034,7 @@ export default {
                 this.$q.loading.hide();
               });
           } else if (this.smsTest) {
-            this.$q.loading.show({ message: "Sending test SMS..." });
+            this.$q.loading.show({ message: t("Sending test SMS...") });
             this.$axios
               .post("/core/smstest/")
               .then((r) => {
@@ -1070,7 +1050,7 @@ export default {
           } else {
             this.$emit("close");
             this.$store.dispatch("getDashInfo", false);
-            this.notifySuccess("Settings were edited!");
+            this.notifySuccess(t("Settings were edited!"));
           }
         })
         .catch(() => {

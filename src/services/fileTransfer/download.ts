@@ -65,6 +65,7 @@ import {
   withTransferSessionRetry,
   withTransientRetry,
 } from "./sessionLimit";
+import { t } from "@/i18n";
 
 export interface RunFileDownloadOptions {
   signal?: AbortSignal;
@@ -166,7 +167,7 @@ async function waitForArchiveReady(
   let retryAttempt = 0;
   for (;;) {
     if (signal?.aborted) {
-      throw new DOMException("Download aborted", "AbortError");
+      throw new DOMException(t("Download aborted"), "AbortError");
     }
     try {
       const status = await getAgentDownloadStatus(agentId, sessionId, signal);
@@ -198,7 +199,7 @@ async function waitForArchiveReady(
     }
     if (Date.now() >= deadline) {
       throw new Error(
-        "Timed out waiting for the archive to build on the agent.",
+        t("Timed out waiting for the archive to build on the agent."),
       );
     }
     await sleepAbortable(ARCHIVE_STATUS_POLL_INTERVAL_MS, signal);
@@ -214,13 +215,13 @@ function assertMemoryDownloadAllowed(
     throw new Error(
       `This download (${Math.ceil(totalSize / (1024 * 1024))} MiB) is too large ` +
         `for this browser, which must buffer it in memory (limit ${limitMiB} MiB). ` +
-        "Use Chrome or Edge to stream large downloads directly to disk.",
+        t("Use Chrome or Edge to stream large downloads directly to disk."),
     );
   }
 }
 
 const SAVE_PICKER_UNAVAILABLE_MESSAGE =
-  "Could not open the save dialog. Click download again and choose where to save the file.";
+  t("Could not open the save dialog. Click download again and choose where to save the file.");
 
 function rethrowSavePickerError(
   err: unknown,
@@ -324,7 +325,7 @@ async function streamDownloadChunks(
   try {
     while (committedOffset < totalSize) {
       if (signal?.aborted) {
-        throw new DOMException("Download aborted", "AbortError");
+        throw new DOMException(t("Download aborted"), "AbortError");
       }
 
       topUp();
@@ -336,7 +337,7 @@ async function streamDownloadChunks(
         fetched = await fetchChunk(pending.offset, true);
       }
       if (!fetched) {
-        throw new RetryableTransferError("Download chunk was not received");
+        throw new RetryableTransferError(t("Download chunk was not received"));
       }
       const { data: chunkBuf, newCommitted } = fetched;
       if (queue.length && queue[0].offset !== newCommitted) {
@@ -433,7 +434,7 @@ async function createDownloadSink(
       await openExistingHandle(existingHandle);
     } catch (err) {
       if (isAbortError(err)) throw err;
-      console.warn("file browser: could not reopen the download file", err);
+      console.warn(t("file browser: could not reopen the download file"), err);
       throw new Error(
         "Could not reopen the saved download file. Click Resume and allow file access.",
       );
@@ -478,7 +479,7 @@ async function createDownloadSink(
       buffers = trimBuffersToOffset(stored?.buffers || [], resumeOffset);
     } else if (canFS) {
       if (signal?.aborted) {
-        throw new DOMException("Download aborted", "AbortError");
+        throw new DOMException(t("Download aborted"), "AbortError");
       }
       await beforeSavePicker?.();
       try {
@@ -813,7 +814,7 @@ export async function runFileDownloadTransfer(
     const integrityOk = !agentSha || agentSha === localSha256;
 
     if (!integrityOk) {
-      throw new Error("Download integrity check failed (SHA-256 mismatch).");
+      throw new Error(t("Download integrity check failed (SHA-256 mismatch)."));
     }
 
     clearDownloadResume(agentId, sourcePath);
@@ -1080,7 +1081,7 @@ export async function runArchiveDownloadTransfer(
     const integrityOk = !agentSha || agentSha === localSha256;
 
     if (!integrityOk) {
-      throw new Error("Download integrity check failed (SHA-256 mismatch).");
+      throw new Error(t("Download integrity check failed (SHA-256 mismatch)."));
     }
 
     clearDownloadResume(agentId, resumeScopeKey);

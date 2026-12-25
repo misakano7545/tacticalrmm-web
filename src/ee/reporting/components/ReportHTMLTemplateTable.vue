@@ -15,8 +15,7 @@ For details, see: https://license.tacticalrmm.com/ee
           push
           icon="refresh"
           @click="getReportHTMLTemplates"
-        />Base Templates
-        <q-space />
+        />{{ $t("Base Templates") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -126,11 +125,12 @@ import ReportHTMLTemplateForm from "./ReportHTMLTemplateForm.vue";
 
 // type imports
 import type { ReportHTMLTemplate } from "../types/reporting";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
@@ -169,11 +169,11 @@ function openEditHTMLTemplate(template: ReportHTMLTemplate) {
 
 function deleteHTMLTemplate(template: ReportHTMLTemplate) {
   $q.dialog({
-    title: `Delete HTML Template: ${template.name}?`,
+    title:  t("Delete HTML Template: {0}?", [template.name]),
     message:
-      "If this template is in use you will need to change it in every report template",
+      t("If this template is in use you will need to change it in every report template"),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(() => {
     deleteReportHTMLTemplate(template.id);
   });

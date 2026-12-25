@@ -9,7 +9,7 @@
     hide-pagination
     virtual-scroll
     :rows-per-page-options="[0]"
-    no-data-label="No Custom Fields"
+    :no-data-label="$t('No Custom Fields')"
   >
     <!-- body slots -->
     <template v-slot:body="props">
@@ -48,7 +48,7 @@
         <!-- name -->
         <q-td>
           {{ props.row.name }}
-          <q-tooltip :delay="600">ID: {{ props.row.id }}</q-tooltip>
+          <q-tooltip :delay="600">{{ $t("ID: {0}", [props.row.id]) }}</q-tooltip>
         </q-td>
         <!-- type -->
         <q-td>
@@ -91,6 +91,7 @@
 <script>
 import CustomFieldsForm from "@/components/modals/coresettings/CustomFieldsForm.vue";
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "CustomFieldsTable",
@@ -109,42 +110,42 @@ export default {
       columns: [
         {
           name: "name",
-          label: "Name",
+          label: t("Name"),
           field: "name",
           align: "left",
           sortable: true,
         },
         {
           name: "type",
-          label: "Field Type",
+          label: t("Field Type"),
           field: "type",
           align: "left",
           sortable: true,
         },
         {
           name: "hide_in_ui",
-          label: "Hide in UI",
+          label: t("Hide in UI"),
           field: "hide_in_ui",
           align: "left",
           sortable: true,
         },
         {
           name: "hide_in_summary",
-          label: "Hide in Summary Tab",
+          label: t("Hide in Summary Tab"),
           field: "hide_in_summary",
           align: "left",
           sortable: true,
         },
         {
           name: "default_value",
-          label: "Default Value",
+          label: t("Default Value"),
           field: "default_value",
           align: "left",
           sortable: true,
         },
         {
           name: "required",
-          label: "Required",
+          label: t("Required"),
           field: "required",
           align: "left",
           sortable: true,
@@ -168,9 +169,9 @@ export default {
     deleteCustomField(field) {
       this.$q
         .dialog({
-          title: `Delete custom field ${field.name}?`,
+          title:  t("Delete custom field {0}?", [field.name]),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         })
         .onOk(() => {
           this.$q.loading.show();
@@ -179,7 +180,7 @@ export default {
             .then(() => {
               this.refresh();
               this.$q.loading.hide();
-              this.notifySuccess(`Custom Field ${field.name} was deleted!`);
+              this.notifySuccess( t("Custom Field {0} was deleted!", [field.name]));
             })
             .catch(() => {
               this.$q.loading.hide();

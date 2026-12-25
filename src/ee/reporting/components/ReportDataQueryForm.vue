@@ -65,6 +65,7 @@ const $q = useQuasar();
 // type imports
 import { type ReportDataQuery } from "../types/reporting";
 import { notifyError } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // props
 const props = defineProps<{
@@ -96,7 +97,7 @@ async function submit() {
   try {
     state.json_query = JSON.parse(json_string.value);
   } catch (e) {
-    notifyError(`There was an error parsing the json: ${e}`);
+    notifyError( t("There was an error parsing the json: {0}", [e]));
     return;
   }
 

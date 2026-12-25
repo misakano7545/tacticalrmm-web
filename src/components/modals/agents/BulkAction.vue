@@ -214,7 +214,7 @@
             stack-label
             :rules="[
               (val) => !!val || '*Required',
-              (val) => val >= 5 || 'Minimum is 5 seconds',
+              (val) => val >= 5 || $t('Minimum is 5 seconds'),
             ]"
           />
         </q-card-section>
@@ -237,8 +237,7 @@
             :label="$t('Offline Agents (Run on next checkin)')"
           >
             <q-tooltip
-              >If the agent is offline, a pending action will be created to run
-              on agent checkin</q-tooltip
+              >{{ $t("If the agent is offline, a pending action will be created to run on agent checkin") }}</q-tooltip
             >
           </q-checkbox>
         </q-card-section>
@@ -280,31 +279,32 @@ import { envVarsLabel, runAsUserToolTip } from "@/constants/constants";
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 // static data
 const monTypeOptions = [
-  { label: "All", value: "all" },
-  { label: "Servers", value: "servers" },
-  { label: "Workstations", value: "workstations" },
+  { label: t("All"), value: "all" },
+  { label: t("Servers"), value: "servers" },
+  { label: t("Workstations"), value: "workstations" },
 ];
 
 const osTypeOptions = [
-  { label: "Windows", value: "windows" },
-  { label: "Linux", value: "linux" },
-  { label: "macOS", value: "darwin" },
-  { label: "All", value: "all" },
+  { label: t("Windows"), value: "windows" },
+  { label: t("Linux"), value: "linux" },
+  { label: t("macOS"), value: "darwin" },
+  { label: t("All"), value: "all" },
 ];
 
 const targetOptions = [
-  { label: "Client", value: "client" },
-  { label: "Site", value: "site" },
-  { label: "Selected Agents", value: "agents" },
-  { label: "All", value: "all" },
+  { label: t("Client"), value: "client" },
+  { label: t("Site"), value: "site" },
+  { label: t("Selected Agents"), value: "agents" },
+  { label: t("All"), value: "all" },
 ];
 
 const patchModeOptions = [
-  { label: "Scan", value: "scan" },
-  { label: "Install", value: "install" },
+  { label: t("Scan"), value: "scan" },
+  { label: t("Install"), value: "install" },
 ];
 
 export default defineComponent({
@@ -319,12 +319,12 @@ export default defineComponent({
       if (state.osType === "windows") {
         return [
           { label: "CMD", value: "cmd" },
-          { label: "Powershell", value: "powershell" },
+          { label: t("Powershell"), value: "powershell" },
         ];
       } else {
         return [
-          { label: "Bash", value: "/bin/bash" },
-          { label: "Custom", value: "custom" },
+          { label: t("Bash"), value: "/bin/bash" },
+          { label: t("Custom"), value: "custom" },
         ];
       }
     });
@@ -436,9 +436,9 @@ export default defineComponent({
     // set modal title and caption
     const modalTitle = computed(() => {
       return props.mode === "command"
-        ? "Run Bulk Command"
+        ? t("Run Bulk Command")
         : props.mode === "script"
-          ? "Run Bulk Script"
+          ? t("Run Bulk Script")
           : props.mode === "patch"
             ? "Bulk Patch Management"
             : "";

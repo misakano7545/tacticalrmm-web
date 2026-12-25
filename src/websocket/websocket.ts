@@ -112,7 +112,7 @@ export function useTerminalWSConnection(agentId: string, sessionId: string) {
       parsedData.value = {
         action: "",
         data: {},
-        error: "Invalid websocket payload",
+        error: t("Invalid websocket payload"),
       };
     }
   });

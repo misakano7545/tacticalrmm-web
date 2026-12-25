@@ -1,18 +1,13 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin">
-      <q-bar>
-        Delete {{ object.name }}
-        <q-space />
+      <q-bar>{{ $t("Delete {0}", [object.name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
       <q-form @submit="submit">
-        <q-card-section v-if="siteOptions.length === 0">
-          There are no valid sites to move agents to. Add another site and try
-          again
-        </q-card-section>
+        <q-card-section v-if="siteOptions.length === 0">{{ $t("There are no valid sites to move agents to. Add another site and try again") }}</q-card-section>
         <q-card-section v-if="siteOptions.length > 0">
           <tactical-dropdown
             :label="$t('Site to move agents to')"
@@ -22,9 +17,9 @@
             mapOptions
             :rules="[
               (val) =>
-                !!val || 'Select the site that the agents should be moved to',
+                !!val || $t('Select the site that the agents should be moved to'),
             ]"
-            hint="The client you are deleting has agents assigned to it. Select a Site below to move the agents to."
+            :hint="$t('The client you are deleting has agents assigned to it. Select a Site below to move the agents to.')"
             filterable
           />
         </q-card-section>
@@ -56,6 +51,7 @@ import { formatSiteOptions } from "@/utils/format";
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "DeleteClient",
@@ -79,10 +75,10 @@ export default {
 
     function submit() {
       $q.dialog({
-        title: "Are you sure?",
-        message: `Deleting ${props.type} ${props.object.name}. ${props.object.agent_count} agents will be moved to the selected site`,
+        title: t("Are you sure?"),
+        message:  t("Deleting {0} {1}. {2} agents will be moved to the selected site", [t(props.type), props.object.name, props.object.agent_count]),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {

@@ -27,9 +27,7 @@
                 >,
               </span></span
             >
-            <span v-if="preview.remainingCount > 0">
-              , and {{ preview.remainingCount }} more
-            </span>
+            <span v-if="preview.remainingCount > 0">{{ $t(", and {0} more", [preview.remainingCount]) }}</span>
           </template>
           <ul v-else class="upload-conflict-name-list q-mb-none">
             <li v-for="(name, idx) in conflictNames" :key="`${name}-${idx}`">
@@ -46,14 +44,11 @@
           size="sm"
           color="primary"
           class="q-mt-xs q-ml-none"
-          :label="showAllNames ? 'Show less' : 'Show all'"
+          :label="showAllNames ? $t('Show less') : $t('Show all')"
           @click="showAllNames = !showAllNames"
         />
 
-        <div class="text-body2 q-mt-md text-grey-7">
-          Choose how to handle these conflicts. Other files in this upload will
-          continue normally.
-        </div>
+        <div class="text-body2 q-mt-md text-grey-7">{{ $t("Choose how to handle these conflicts. Other files in this upload will continue normally.") }}</div>
       </q-card-section>
 
       <q-separator />
@@ -93,6 +88,7 @@ import {
   formatUploadConflictNamePreview,
   type UploadConflictAction,
 } from "@/utils/filebrowser";
+import { t } from "@/i18n";
 
 defineEmits([...useDialogPluginComponent.emits]);
 
@@ -111,7 +107,7 @@ const preview = computed(() =>
 
 const title = computed(() => {
   const count = props.conflictNames.length;
-  return count === 1 ? "1 file already exists" : `${count} files already exist`;
+  return count === 1 ? t("1 file already exists") : `${count} files already exist`;
 });
 
 function choose(action: UploadConflictAction) {

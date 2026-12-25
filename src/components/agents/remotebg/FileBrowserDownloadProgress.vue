@@ -61,6 +61,7 @@ import {
   downloadStatusLabel,
   transferQueueProgressColor,
 } from "@/utils/filebrowser";
+import { t } from "@/i18n";
 
 const $q = useQuasar();
 
@@ -127,16 +128,16 @@ const statusLabel = computed(() => {
   }
 
   if (props.status === "initializing" && props.buildingArchive) {
-    return "Building archive…";
+    return t("Building archive…");
   }
   if (props.status === "completed") {
     return "Complete";
   }
   if (props.status === "failed") {
-    return props.errorMessage || "Download failed";
+    return props.errorMessage || t("Download failed");
   }
   if (props.status === "paused" && props.ownedByOtherTab) {
-    return "Open in another tab";
+    return t("Open in another tab");
   }
   if (props.status === "idle") {
     return "";

@@ -1,18 +1,12 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="min-width: 40vw">
-      <q-bar>
-        Reset Agent Patch Policy
-        <q-space />
+      <q-bar>{{ $t("Reset Agent Patch Policy") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
       </q-bar>
-      <q-card-section class="text-subtitle3">
-        Reset the patch policies for agents in a specific client or site. You
-        can also leave the client and site blank to reset the patch policy for
-        all agents. (This might take a while)
-      </q-card-section>
+      <q-card-section class="text-subtitle3">{{ $t("Reset the patch policies for agents in a specific client or site. You can also leave the client and site blank to reset the patch policy for all agents. (This might take a while)") }}</q-card-section>
 
       <q-card-section>
         <q-option-group
@@ -58,8 +52,8 @@
             push
             :label="
               target == 'all'
-                ? 'Clear Policies for ALL Agents'
-                : 'Clear Policies'
+                ? $t('Clear Policies for ALL Agents')
+                : $t('Clear Policies')
             "
             color="primary"
             type="submit"
@@ -80,12 +74,13 @@ import { notifySuccess } from "@/utils/notify";
 
 //ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 // static data
 const targetOptions = [
-  { label: "All", value: "all" },
-  { label: "Client", value: "client" },
-  { label: "Site", value: "site" },
+  { label: t("All"), value: "all" },
+  { label: t("Client"), value: "client" },
+  { label: t("Site"), value: "site" },
 ];
 
 export default {

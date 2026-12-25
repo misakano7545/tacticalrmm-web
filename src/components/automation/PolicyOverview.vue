@@ -9,8 +9,7 @@
           flat
           push
           icon="refresh"
-        />Policy Overview
-        <q-space />
+        />{{ $t("Policy Overview") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>

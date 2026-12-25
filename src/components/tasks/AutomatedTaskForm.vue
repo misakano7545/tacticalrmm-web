@@ -14,7 +14,7 @@
       </q-bar>
       <q-card-section v-if="scriptOptions.length === 0">
         <p>{{ $t("You need to upload a script first") }}</p>
-        <p>Settings -> Script Manager</p>
+        <p>Settings ->{{ $t("Script Manager") }}</p>
       </q-card-section>
       <q-stepper v-else v-model="step" ref="stepper" color="primary" animated>
         <q-step
@@ -34,9 +34,7 @@
                 hide-bottom-space
               />
             </q-card-section>
-            <q-card-section v-show="!isAgentTask">
-              Supported Platforms
-              <q-option-group
+            <q-card-section v-show="!isAgentTask">{{ $t("Supported Platforms") }}<q-option-group
                 v-model="state.task_supported_platforms"
                 :options="plat_options"
                 type="checkbox"
@@ -64,8 +62,8 @@
                 mapOptions
                 :hint="
                   state.collector_all_output
-                    ? 'All script output will be saved to custom field selected'
-                    : 'The last line of script output will be saved to custom field selected'
+                    ? $t('All script output will be saved to custom field selected')
+                    : $t('The last line of script output will be saved to custom field selected')
                 "
                 filterable
               />
@@ -99,7 +97,7 @@
           <div class="scroll" style="max-height: 60vh">
             <q-form @submit.prevent="addAction">
               <div class="row q-pa-sm q-gutter-x-xs items-center">
-                <div class="text-subtitle2 col-12">Action Type:</div>
+                <div class="text-subtitle2 col-12">{{ $t("Action Type:") }}</div>
                 <q-option-group
                   class="col-12"
                   inline
@@ -211,9 +209,7 @@
                 placeholder="/usr/bin/python3"
               />
             </div>
-            <div class="text-subtitle2 q-pa-sm">
-              Actions:
-              <q-checkbox
+            <div class="text-subtitle2 q-pa-sm">{{ $t("Actions:") }}<q-checkbox
                 class="float-right"
                 :label="$t('Continue on Errors')"
                 v-model="state.continue_on_error"
@@ -244,15 +240,9 @@
                         <q-icon size="sm" name="description" color="primary" />
                         &nbsp; {{ element.name }}
                       </q-item-label>
-                      <q-item-label caption>
-                        Arguments: {{ element.script_args }}
-                      </q-item-label>
-                      <q-item-label caption>
-                        Env Vars: {{ element.env_vars }}
-                      </q-item-label>
-                      <q-item-label caption>
-                        Timeout: {{ element.timeout }}
-                      </q-item-label>
+                      <q-item-label caption>{{ $t("Arguments: {0}", [element.script_args]) }}</q-item-label>
+                      <q-item-label caption>{{ $t("Env Vars: {0}", [element.env_vars]) }}</q-item-label>
+                      <q-item-label caption>{{ $t("Timeout: {0}", [element.timeout]) }}</q-item-label>
                     </q-item-section>
                     <q-item-section v-else>
                       <q-item-label>
@@ -269,9 +259,7 @@
                         />
                         {{ element.command }}
                       </q-item-label>
-                      <q-item-label caption>
-                        Timeout: {{ element.timeout }}
-                      </q-item-label>
+                      <q-item-label caption>{{ $t("Timeout: {0}", [element.timeout]) }}</q-item-label>
                     </q-item-section>
                     <q-item-section side>
                       <q-icon
@@ -318,16 +306,16 @@
                   dense
                   :label="
                     isPosix && state.task_type !== 'runonce'
-                      ? 'Run at'
-                      : 'Start time'
+                      ? $t('Run at')
+                      : $t('Start time')
                   "
                   stack-label
                   filled
                   v-model="state.run_time_date"
                   :hint="
                     isPosix && state.task_type !== 'runonce'
-                      ? 'Agent timezone will be used. On Linux and macOS, the selected date is ignored—only the hour and minute are used.'
-                      : 'Agent timezone will be used'
+                      ? $t('Agent timezone will be used. On Linux and macOS, the selected date is ignored—only the hour and minute are used.')
+                      : $t('Agent timezone will be used')
                   "
                   :rules="[(val) => !!val || '*Required']"
                 />
@@ -354,11 +342,10 @@
                 class="row"
               >
                 <span v-if="state.task_type === 'onboarding'"
-                  >This task will run as soon as it's created on the
-                  agent.</span
+                  >{{ $t("This task will run as soon as it's created on the agent.") }}</span
                 >
                 <span v-else-if="state.task_type === 'runonce'"
-                  >Start Time must be in the future for run once tasks.</span
+                  >{{ $t("Start Time must be in the future for run once tasks.") }}</span
                 >
               </q-card-section>
 
@@ -373,7 +360,7 @@
                     (val) => !!val || '*Required',
                     (val) =>
                       (val > 0 && val < 256) ||
-                      'Daily interval must be greater than 0 and less than 3',
+                      $t('Daily interval must be greater than 0 and less than 3'),
                   ]"
                   dense
                   type="number"
@@ -398,7 +385,7 @@
                     (val) => !!val || '*Required',
                     (val) =>
                       (val > 0 && val < 53) ||
-                      'Weekly interval must be greater than 0 and less than 3',
+                      $t('Weekly interval must be greater than 0 and less than 3'),
                   ]"
                   class="col-6 q-pa-sm"
                   dense
@@ -414,9 +401,7 @@
                 <div class="col-6 q-pa-sm"></div>
 
                 <div class="col-12 q-pa-sm">
-                  <!-- day of week input -->
-                  Run on Days:
-                  <q-option-group
+                  <!-- day of week input -->{{ $t("Run on Days:") }}<q-option-group
                     :rules="[(val) => val.length > 0 || '*Required']"
                     inline
                     dense
@@ -650,7 +635,7 @@
                     (val) =>
                       !val ||
                       validateTimePeriod(val) ||
-                      'Valid values are 1-3 digits followed by (D|d|H|h|M|m|S|s)',
+                      $t('Valid values are 1-3 digits followed by (D|d|H|h|M|m|S|s)'),
                   ]"
                 />
 
@@ -667,14 +652,14 @@
                   :rules="[
                     (val) =>
                       validateTimePeriod(val) ||
-                      'Valid values are 1-3 digits followed by (D|d|H|h|M|m|S|s)',
+                      $t('Valid values are 1-3 digits followed by (D|d|H|h|M|m|S|s)'),
                     (val) => (state.task_repetition_interval ? !!val : true), // field is required if repetition interval is set
                     (val) =>
                       convertPeriodToSeconds(val) >=
                         convertPeriodToSeconds(
                           state.task_repetition_interval,
                         ) ||
-                      'Repetition duration must be greater than repetition interval',
+                      $t('Repetition duration must be greater than repetition interval'),
                   ]"
                 />
 
@@ -701,7 +686,7 @@
                     (val) =>
                       !val ||
                       validateTimePeriod(val) ||
-                      'Valid values are 1-3 digits followed by (D|d|H|h|M|m|S|s)',
+                      $t('Valid values are 1-3 digits followed by (D|d|H|h|M|m|S|s)'),
                   ]"
                 />
                 <div class="col-6"></div>
@@ -781,7 +766,7 @@
         />
         <q-btn
           v-else
-          :label="task ? 'Edit Task' : 'Add Task'"
+          :label="task ? $t('Edit Task') : $t('Add Task')"
           color="primary"
           @click="validateStep($refs.taskDetailForm, $refs.stepper)"
           :loading="loading"
@@ -822,32 +807,33 @@ import {
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 // static data
 const severityOptions = [
-  { label: "Informational", value: "info" },
-  { label: "Warning", value: "warning" },
-  { label: "Error", value: "error" },
+  { label: t("Informational"), value: "info" },
+  { label: t("Warning"), value: "warning" },
+  { label: t("Error"), value: "error" },
 ];
 
 const taskTypeOptions = [
-  { label: "Daily", value: "daily" },
-  { label: "Weekly", value: "weekly" },
-  { label: "Monthly", value: "monthly" },
-  { label: "Run Once", value: "runonce" },
-  { label: "On check failure", value: "checkfailure" },
-  { label: "Onboarding", value: "onboarding" },
-  { label: "Manual", value: "manual" },
+  { label: t("Daily"), value: "daily" },
+  { label: t("Weekly"), value: "weekly" },
+  { label: t("Monthly"), value: "monthly" },
+  { label: t("Run Once"), value: "runonce" },
+  { label: t("On check failure"), value: "checkfailure" },
+  { label: t("Onboarding"), value: "onboarding" },
+  { label: t("Manual"), value: "manual" },
 ];
 
 const dayOfWeekOptions = [
-  { label: "Monday", value: 0x2 },
-  { label: "Tuesday", value: 0x4 },
-  { label: "Wednesday", value: 0x8 },
-  { label: "Thursday", value: 0x10 },
-  { label: "Friday", value: 0x20 },
-  { label: "Saturday", value: 0x40 },
-  { label: "Sunday", value: 0x1 },
+  { label: t("Monday"), value: 0x2 },
+  { label: t("Tuesday"), value: 0x4 },
+  { label: t("Wednesday"), value: 0x8 },
+  { label: t("Thursday"), value: 0x10 },
+  { label: t("Friday"), value: 0x20 },
+  { label: t("Saturday"), value: 0x40 },
+  { label: t("Sunday"), value: 0x1 },
 ];
 
 const dayOfMonthOptions = (() => {
@@ -857,44 +843,44 @@ const dayOfMonthOptions = (() => {
     result.push({ label: `${i}`, value: day });
     day = day << 1;
   }
-  result.push({ label: "Last Day", value: 0x80000000 });
+  result.push({ label: t("Last Day"), value: 0x80000000 });
   return result;
 })();
 
 const monthOptions = [
-  { label: "January", value: 0x1 },
-  { label: "February", value: 0x2 },
-  { label: "March", value: 0x4 },
-  { label: "April", value: 0x8 },
-  { label: "May", value: 0x10 },
-  { label: "June", value: 0x20 },
-  { label: "July", value: 0x40 },
-  { label: "August", value: 0x80 },
-  { label: "September", value: 0x100 },
-  { label: "October", value: 0x200 },
-  { label: "November", value: 0x400 },
-  { label: "December", value: 0x800 },
+  { label: t("January"), value: 0x1 },
+  { label: t("February"), value: 0x2 },
+  { label: t("March"), value: 0x4 },
+  { label: t("April"), value: 0x8 },
+  { label: t("May"), value: 0x10 },
+  { label: t("June"), value: 0x20 },
+  { label: t("July"), value: 0x40 },
+  { label: t("August"), value: 0x80 },
+  { label: t("September"), value: 0x100 },
+  { label: t("October"), value: 0x200 },
+  { label: t("November"), value: 0x400 },
+  { label: t("December"), value: 0x800 },
 ];
 
 const weekOptions = [
-  { label: "First Week", value: 0x1 },
-  { label: "Second Week", value: 0x2 },
-  { label: "Third Week", value: 0x4 },
-  { label: "Fourth Week", value: 0x8 },
-  { label: "Last Week", value: 0x10 },
+  { label: t("First Week"), value: 0x1 },
+  { label: t("Second Week"), value: 0x2 },
+  { label: t("Third Week"), value: 0x4 },
+  { label: t("Fourth Week"), value: 0x8 },
+  { label: t("Last Week"), value: 0x10 },
 ];
 
 const taskInstancePolicyOptions = [
-  { label: "Run in Parallel", value: 0 },
-  { label: "Queue Task", value: 1 },
-  { label: "Ignore", value: 2 },
-  { label: "Stop Existing", value: 3 },
+  { label: t("Run in Parallel"), value: 0 },
+  { label: t("Queue Task"), value: 1 },
+  { label: t("Ignore"), value: 2 },
+  { label: t("Stop Existing"), value: 3 },
 ];
 
 const plat_options = [
-  { label: "Windows", value: "windows" },
-  { label: "Linux", value: "linux" },
-  { label: "macOS", value: "darwin" },
+  { label: t("Windows"), value: "windows" },
+  { label: t("Linux"), value: "linux" },
+  { label: t("macOS"), value: "darwin" },
 ];
 
 export default defineComponent({
@@ -1028,13 +1014,13 @@ export default defineComponent({
         actionType.value === "script" &&
         (!script.value || !defaultTimeout.value)
       ) {
-        notifyError("Script and timeout must be set");
+        notifyError(t("Script and timeout must be set"));
         return;
       } else if (
         actionType.value === "cmd" &&
         (!command.value || !defaultTimeout.value)
       ) {
-        notifyError("A command and timeout must be set");
+        notifyError(t("A command and timeout must be set"));
         return;
       }
 
@@ -1196,7 +1182,7 @@ export default defineComponent({
 
     function validateStep(form, stepper) {
       if (step.value === 1 && localTask.task_supported_platforms.length === 0) {
-        notifyError("There must be at least one supported platform");
+        notifyError(t("There must be at least one supported platform"));
         return;
       }
 
@@ -1206,7 +1192,7 @@ export default defineComponent({
           stepper.next();
           return;
         } else {
-          notifyError("There must be at least one action");
+          notifyError(t("There must be at least one action"));
         }
 
         // steps 1 or 3

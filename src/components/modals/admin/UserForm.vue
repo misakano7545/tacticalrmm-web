@@ -9,7 +9,7 @@
         </q-card-section>
 
         <q-card-section class="row">
-          <div class="col-2">Username:</div>
+          <div class="col-2">{{ $t("Username:") }}</div>
           <div class="col-10">
             <q-input
               outlined
@@ -21,7 +21,7 @@
           </div>
         </q-card-section>
         <q-card-section class="row" v-if="!user">
-          <div class="col-2">Password:</div>
+          <div class="col-2">{{ $t("Password:") }}</div>
           <div class="col-10">
             <q-input
               outlined
@@ -42,31 +42,31 @@
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Email:</div>
+          <div class="col-2">{{ $t("Email:") }}</div>
           <div class="col-10">
             <q-input
               outlined
               dense
               v-model="localUser.email"
-              :rules="[(val) => isValidEmail(val) || 'Invalid email']"
+              :rules="[(val) => isValidEmail(val) || $t('Invalid email')]"
               class="q-pa-none"
             />
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">First Name:</div>
+          <div class="col-2">{{ $t("First Name:") }}</div>
           <div class="col-10">
             <q-input outlined dense v-model="localUser.first_name" />
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Last Name:</div>
+          <div class="col-2">{{ $t("Last Name:") }}</div>
           <div class="col-10">
             <q-input outlined dense v-model="localUser.last_name" />
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Active:</div>
+          <div class="col-2">{{ $t("Active:") }}</div>
           <div class="col-10">
             <q-checkbox
               v-model="localUser.is_active"
@@ -75,11 +75,10 @@
           </div>
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">Role:</div>
+          <div class="col-2">{{ $t("Role:") }}</div>
           <template v-if="roles.length === 0"
             ><span
-              >No roles have been created. Create some from Settings >
-              Permissions Manager</span
+              >No roles have been created. Create some from Settings >{{ $t("Permissions Manager") }}</span
             ></template
           >
           <template v-else
@@ -119,6 +118,7 @@
 import { mapState as piniaMapState } from "pinia";
 import { useAuthStore } from "@/stores/auth";
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "UserForm",
@@ -144,7 +144,7 @@ export default {
       }
     },
     title() {
-      return this.user ? "Edit User" : "Add User";
+      return this.user ? t("Edit User") : t("Add User");
     },
     ...piniaMapState(useAuthStore, {
       logged_in_user: (state) => state.username,
@@ -175,7 +175,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess("User edited!");
+            this.notifySuccess(t("User edited!"));
           })
           .catch(() => {
             this.$q.loading.hide();
@@ -186,7 +186,7 @@ export default {
           .then((r) => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess(`User ${r.data} was added!`);
+            this.notifySuccess( t("User {0} was added!", [r.data]));
           })
           .catch(() => {
             this.$q.loading.hide();

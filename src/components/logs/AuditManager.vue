@@ -2,15 +2,14 @@
   <q-card>
     <q-bar v-if="modal">
       <q-btn @click="search" class="q-mr-sm" dense flat push icon="refresh" />
-      <q-space />Audit Manager
-      <q-space />
+      <q-space />{{ $t("Audit Manager") }}<q-space />
       <q-btn dense flat icon="close" v-close-popup>
         <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
     </q-bar>
     <q-table
       @request="onRequest"
-      :title="modal ? 'Audit Logs' : ''"
+      :title="modal ? $t('Audit Logs') : ''"
       :rows="auditLogs"
       :columns="columns"
       class="tabs-tbl-sticky"
@@ -166,41 +165,42 @@ import { formatTableColumnText } from "@/utils/format";
 import AuditLogDetailModal from "@/components/logs/AuditLogDetailModal.vue";
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "entry_time",
-    label: "Time",
+    label: t("Time"),
     field: "entry_time",
     align: "left",
     sortable: true,
   },
   {
     name: "username",
-    label: "Username",
+    label: t("Username"),
     field: "username",
     align: "left",
     sortable: true,
   },
   {
     name: "agent",
-    label: "Agent",
+    label: t("Agent"),
     field: "agent",
     align: "left",
     sortable: true,
   },
   {
     name: "client",
-    label: "Client",
+    label: t("Client"),
     field: "site",
     align: "left",
     sortable: true,
   },
-  { name: "site", label: "Site", field: "site", align: "left", sortable: true },
+  { name: "site", label: t("Site"), field: "site", align: "left", sortable: true },
   {
     name: "action",
-    label: "Action",
+    label: t("Action"),
     field: "action",
     align: "left",
     sortable: true,
@@ -208,7 +208,7 @@ const columns = [
   },
   {
     name: "object_type",
-    label: "Object",
+    label: t("Object"),
     field: "object_type",
     align: "left",
     sortable: true,
@@ -216,14 +216,14 @@ const columns = [
   },
   {
     name: "message",
-    label: "Message",
+    label: t("Message"),
     field: "message",
     align: "left",
     sortable: true,
   },
   {
     name: "client_ip",
-    label: "Client IP",
+    label: t("Client IP"),
     field: "ip_address",
     align: "left",
     sortable: true,
@@ -231,63 +231,63 @@ const columns = [
 ];
 
 const agentActionOptions = [
-  { value: "add", label: "Add Object" },
-  { value: "modify", label: "Modify Object" },
-  { value: "execute_command", label: "Execute Command" },
-  { value: "execute_script", label: "Execute Script" },
-  { value: "remote_session", label: "Remote Session" },
-  { value: "file_transfer", label: "File Transfer" },
-  { value: "url_action", label: "URL Action" },
+  { value: "add", label: t("Add Object") },
+  { value: "modify", label: t("Modify Object") },
+  { value: "execute_command", label: t("Execute Command") },
+  { value: "execute_script", label: t("Execute Script") },
+  { value: "remote_session", label: t("Remote Session") },
+  { value: "file_transfer", label: t("File Transfer") },
+  { value: "url_action", label: t("URL Action") },
 ];
 
 const actionOptions = [
-  { value: "agent_install", label: "Agent Installs" },
-  { value: "bulk_action", label: "Bulk Actions" },
-  { value: "delete", label: "Delete Object" },
-  { value: "failed_login", label: "Failed User login" },
-  { value: "login", label: "User Login" },
-  { value: "modify", label: "Modify Object" },
-  { value: "task_run", label: "Task Run Results" },
+  { value: "agent_install", label: t("Agent Installs") },
+  { value: "bulk_action", label: t("Bulk Actions") },
+  { value: "delete", label: t("Delete Object") },
+  { value: "failed_login", label: t("Failed User login") },
+  { value: "login", label: t("User Login") },
+  { value: "modify", label: t("Modify Object") },
+  { value: "task_run", label: t("Task Run Results") },
 ];
 
 const objectOptions = [
-  { value: "agent", label: "Agent" },
-  { value: "automatedtask", label: "Automated Task" },
-  { value: "bulk", label: "Bulk Actions" },
-  { value: "coresettings", label: "Core Settings" },
-  { value: "check", label: "Check" },
-  { value: "client", label: "Client" },
-  { value: "policy", label: "Policy" },
-  { value: "site", label: "Site" },
-  { value: "script", label: "Script" },
-  { value: "user", label: "User" },
-  { value: "winupdatepolicy", label: "Patch Policy" },
-  { value: "alerttemplate", label: "Alert Template" },
-  { value: "role", label: "Role" },
-  { value: "urlaction", label: "URL Action" },
-  { value: "keystore", label: "Global Key Store" },
-  { value: "customfield", label: "Custom Field" },
-  { value: "schedule", label: "Schedule" },
-  { value: "reportschedule", label: "Report Schedule" },
+  { value: "agent", label: t("Agent") },
+  { value: "automatedtask", label: t("Automated Task") },
+  { value: "bulk", label: t("Bulk Actions") },
+  { value: "coresettings", label: t("Core Settings") },
+  { value: "check", label: t("Check") },
+  { value: "client", label: t("Client") },
+  { value: "policy", label: t("Policy") },
+  { value: "site", label: t("Site") },
+  { value: "script", label: t("Script") },
+  { value: "user", label: t("User") },
+  { value: "winupdatepolicy", label: t("Patch Policy") },
+  { value: "alerttemplate", label: t("Alert Template") },
+  { value: "role", label: t("Role") },
+  { value: "urlaction", label: t("URL Action") },
+  { value: "keystore", label: t("Global Key Store") },
+  { value: "customfield", label: t("Custom Field") },
+  { value: "schedule", label: t("Schedule") },
+  { value: "reportschedule", label: t("Report Schedule") },
 ];
 
 const timeOptions = [
-  { value: 1, label: "1 Day Ago" },
-  { value: 7, label: "1 Week Ago" },
-  { value: 30, label: "30 Days Ago" },
-  { value: 90, label: "3 Months Ago" },
-  { value: 180, label: "6 Months Ago" },
-  { value: 365, label: "1 Year Ago" },
-  { value: 0, label: "Everything" },
+  { value: 1, label: t("1 Day Ago") },
+  { value: 7, label: t("1 Week Ago") },
+  { value: 30, label: t("30 Days Ago") },
+  { value: 90, label: t("3 Months Ago") },
+  { value: 180, label: t("6 Months Ago") },
+  { value: 365, label: t("1 Year Ago") },
+  { value: 0, label: t("Everything") },
 ];
 
 const filterTypeOptions = [
   {
-    label: "Clients",
+    label: t("Clients"),
     value: "clients",
   },
   {
-    label: "Agents",
+    label: t("Agents"),
     value: "agents",
   },
 ];
@@ -463,8 +463,8 @@ export default {
       //computed
       tableNoDataText: computed(() =>
         searched.value
-          ? "No data found. Try to refine you search"
-          : "Click search to find audit logs",
+          ? t("No data found. Try to refine you search")
+          : t("Click search to find audit logs"),
       ),
 
       // methods

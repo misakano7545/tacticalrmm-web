@@ -3,6 +3,7 @@ import { normalizeAgentListPath } from "@/utils/filebrowser";
 import { openURL } from "quasar";
 import { router } from "@/router";
 import { getCenteredWindowOptions } from "@/utils/helpers";
+import { t } from "@/i18n";
 
 const baseUrl = "/agents";
 
@@ -307,7 +308,7 @@ export async function deleteRegistryValue(agent_id, path, name) {
     );
     return data;
   } catch (e) {
-    console.error("Failed to delete value:", e);
+    console.error(t("Failed to delete value:"), e);
     throw e;
   }
 }
@@ -324,7 +325,7 @@ export async function renameRegistryValue(agentId, path, oldName, newName) {
     );
     return data;
   } catch (e) {
-    console.error("Failed to rename value:", e);
+    console.error(t("Failed to rename value:"), e);
     throw e;
   }
 }
@@ -348,7 +349,7 @@ export async function modifyRegistryValue(
     );
     return data;
   } catch (e) {
-    console.error("Failed to modify registry value:", e);
+    console.error(t("Failed to modify registry value:"), e);
     throw e;
   }
 }
@@ -366,7 +367,7 @@ export async function createRegistryValue(agentId, path, name, type, data) {
     );
     return data;
   } catch (e) {
-    console.error("Failed to create registry value:", e);
+    console.error(t("Failed to create registry value:"), e);
     throw e;
   }
 }

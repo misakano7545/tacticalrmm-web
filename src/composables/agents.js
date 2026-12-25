@@ -2,6 +2,7 @@ import { ref, computed, onMounted } from "vue";
 import { useStore } from "vuex";
 import { fetchAgents } from "@/api/agents";
 import { formatAgentOptions } from "@/utils/format";
+import { t } from "@/i18n";
 
 // agent dropdown
 export function useAgentDropdown(opts = {}) {
@@ -42,7 +43,7 @@ export function cmdPlaceholder(shell) {
 }
 
 export const agentPlatformOptions = [
-  { value: "windows", label: "Windows" },
-  { value: "linux", label: "Linux" },
-  { value: "darwin", label: "macOS" },
+  { value: "windows", label: t("Windows") },
+  { value: "linux", label: t("Linux") },
+  { value: "darwin", label: t("macOS") },
 ];

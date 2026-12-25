@@ -23,7 +23,7 @@
       hide-pagination
       virtual-scroll
       :rows-per-page-options="[0]"
-      no-data-label="No API tokens added yet"
+      :no-data-label="$t('No API tokens added yet')"
     >
       <!-- header slots -->
       <template v-slot:header-cell-actions="props">
@@ -98,32 +98,33 @@ import { fetchAPIKeys, removeAPIKey } from "@/api/accounts";
 import { useQuasar, copyToClipboard } from "quasar";
 import { notifySuccess, notifyError } from "@/utils/notify";
 import APIKeysForm from "@/components/core/APIKeysForm.vue";
+import { t } from "@/i18n";
 
 const columns = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "username",
-    label: "User",
+    label: t("User"),
     field: "username",
     align: "left",
     sortable: true,
   },
   {
     name: "expiration",
-    label: "Expiration",
+    label: t("Expiration"),
     field: "expiration",
     align: "left",
     sortable: true,
   },
   {
     name: "created_time",
-    label: "Created",
+    label: t("Created"),
     field: "created_time",
     align: "left",
     sortable: true,
@@ -158,10 +159,10 @@ export default {
     function copyKeyToClipboard(apikey) {
       copyToClipboard(apikey)
         .then(() => {
-          notifySuccess("Key was copied to clipboard!");
+          notifySuccess(t("Key was copied to clipboard!"));
         })
         .catch(() => {
-          notifyError("Unable to copy to clipboard!");
+          notifyError(t("Unable to copy to clipboard!"));
         });
     }
 
@@ -174,9 +175,9 @@ export default {
 
     async function deleteAPIKey(key) {
       $q.dialog({
-        title: `Delete API key: ${key.name}?`,
+        title:  t("Delete API key: {0}?", [key.name]),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {

@@ -105,13 +105,11 @@
             />
           </div>
         </q-card-section>
-        <q-card-section>
-          Arch
-          <div class="q-gutter-sm">
+        <q-card-section>{{ $t("Arch") }}<div class="q-gutter-sm">
             <q-radio
               v-model="goarch"
               :val="GOARCH_AMD64"
-              label="64 bit"
+              :label="$t('64 bit')"
               v-show="agentOS === 'windows' || agentOS === 'linux'"
             />
             <q-radio
@@ -123,7 +121,7 @@
             <q-radio
               v-model="goarch"
               :val="GOARCH_i386"
-              label="32 bit"
+              :label="$t('32 bit')"
               v-show="agentOS !== 'darwin'"
             />
             <q-radio
@@ -146,9 +144,7 @@
             />
           </div>
         </q-card-section>
-        <q-card-section>
-          Installation Method
-          <div class="q-gutter-sm">
+        <q-card-section>{{ $t("Installation Method") }}<div class="q-gutter-sm">
             <q-radio
               v-model="installMethod"
               val="manual"
@@ -190,6 +186,7 @@ import {
   GOARCH_ARM64,
   GOARCH_ARM32,
 } from "@/constants/constants";
+import { t } from "@/i18n";
 
 export default {
   name: "InstallAgent",
@@ -286,7 +283,7 @@ export default {
       } else if (this.installMethod === "exe") {
         this.$q
           .dialog({
-            title: "Warning",
+            title: t("Warning"),
             style: {
               width: "40vw",
               maxWidth: "50vw",
@@ -299,19 +296,19 @@ export default {
               `,
             color: "negative",
             ok: {
-              label: "Yes, continue",
+              label: t("Yes, continue"),
               color: "negative",
               unelevated: true,
             },
             cancel: {
-              label: "Cancel",
+              label: t("Cancel"),
               color: "grey",
             },
             persistent: true,
             html: true,
           })
           .onOk(() => {
-            this.$q.loading.show({ message: "Generating executable..." });
+            this.$q.loading.show({ message: t("Generating executable...") });
             this.$axios
               .post("/agents/installer/", data, { responseType: "blob" })
               .then((r) => {
@@ -354,8 +351,7 @@ export default {
     },
     showDLMessage() {
       this.$q.dialog({
-        message: `Installer for ${this.client.label}, ${this.site.label} (${this.agenttype}) will now be downloaded.
-              You may reuse this installer for ${this.expires} hours before it expires. No command line arguments are needed.`,
+        message:  t("Installer for {0}, {1} ({2}) will now be downloaded. You may reuse this installer for {3} hours before it expires. No command line arguments are needed.", [this.client.label, this.site.label, this.agenttype, this.expires]),
       });
     },
   },
@@ -367,19 +363,19 @@ export default {
       let text;
       switch (this.installMethod) {
         case "exe":
-          text = "Generate and download exe";
+          text = t("Generate and download exe");
           break;
         case "powershell":
-          text = "Download powershell script";
+          text = t("Download powershell script");
           break;
         case "manual":
-          text = "Show installation instructions";
+          text = t("Show installation instructions");
           break;
         case "bash":
-          text = "Download linux install script";
+          text = t("Download linux install script");
           break;
         case "mac":
-          text = "Show installation instructions";
+          text = t("Show installation instructions");
           break;
       }
 

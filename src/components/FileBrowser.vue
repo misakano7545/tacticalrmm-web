@@ -26,7 +26,7 @@
           :columns="tableColumns"
           :loading="loading"
           dense
-          no-data-label="Folder is Empty"
+          :no-data-label="$t('Folder is Empty')"
           binary-state-sort
           virtual-scroll
           selection="multiple"
@@ -98,6 +98,7 @@ import type {
   FileSystemNodeTable,
   QTreeFileNode,
 } from "../types/filebrowser";
+import { t } from "@/i18n";
 
 // emits
 const emit = defineEmits<{
@@ -138,21 +139,21 @@ const tableRows = ref([] as FileSystemNodeTable[]);
 const tableColumns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "type",
-    label: "Type",
+    label: t("Type"),
     field: "type",
     align: "left",
     sortable: true,
   },
   {
     name: "size",
-    label: "Size",
+    label: t("Size"),
     field: "size",
     align: "left",
     sortable: true,

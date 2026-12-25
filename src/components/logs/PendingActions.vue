@@ -33,7 +33,7 @@
         row-key="id"
         virtual-scroll
         :rows-per-page-options="[0]"
-        no-data-label="No Pending Actions"
+        :no-data-label="$t('No Pending Actions')"
         :loading="loading"
       >
         <template v-slot:top>
@@ -93,7 +93,7 @@
                   : props.row.due
               }}</span>
             </q-td>
-            <q-td v-else>Completed</q-td>
+            <q-td v-else>{{ $t("Completed") }}</q-td>
             <q-td>{{ props.row.description }}</q-td>
             <q-td v-if="!agent">{{ props.row.hostname }}</q-td>
             <q-td v-if="!agent">{{ props.row.client }}</q-td>
@@ -133,6 +133,7 @@ import {
 import { getNextAgentUpdateTime } from "@/utils/format";
 import { notifySuccess } from "@/utils/notify";
 import PreDialog from "@/components/ui/PreDialog.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
@@ -140,34 +141,34 @@ const columns = [
   { name: "status", field: "status" },
   {
     name: "type",
-    label: "Type",
+    label: t("Type"),
     field: "action_type",
     align: "left",
     sortable: true,
   },
-  { name: "due", label: "Due", field: "due", align: "left", sortable: true },
+  { name: "due", label: t("Due"), field: "due", align: "left", sortable: true },
   {
     name: "desc",
-    label: "Description",
+    label: t("Description"),
     field: "description",
     align: "left",
     sortable: true,
   },
   {
     name: "agent",
-    label: "Agent",
+    label: t("Agent"),
     field: "hostname",
     align: "left",
     sortable: true,
   },
   {
     name: "client",
-    label: "Client",
+    label: t("Client"),
     field: "client",
     align: "left",
     sortable: true,
   },
-  { name: "site", label: "Site", field: "site", align: "left", sortable: true },
+  { name: "site", label: t("Site"), field: "site", align: "left", sortable: true },
   { name: "details", field: "details", align: "left", sortable: false },
 ];
 
@@ -215,7 +216,7 @@ export default {
       $q.dialog({
         component: PreDialog,
         componentProps: {
-          title: "Pending Action Output Details",
+          title: t("Pending Action Output Details"),
           dialogStyle: "width: 75vw; max-width: 85vw; max-height: 65vh;",
           message: details,
         },
@@ -236,9 +237,9 @@ export default {
 
     function cancelPendingAction(action) {
       $q.dialog({
-        title: "Delete this pending action?",
+        title: t("Delete this pending action?"),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {

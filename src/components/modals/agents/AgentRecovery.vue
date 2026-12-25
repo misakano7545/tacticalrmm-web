@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="min-width: 50vw">
-      <q-bar>
-        {{ agent.hostname }} Agent recovery
-        <q-space />
+      <q-bar>{{ $t("{0} Agent recovery", [agent.hostname]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -20,12 +18,8 @@
             />
           </div>
         </q-card-section>
-        <q-card-section v-if="state.mode === 'mesh'">
-          Fix issues with the Mesh Agent which handles take control.
-        </q-card-section>
-        <q-card-section v-else-if="state.mode === 'tacagent'">
-          Fix issues with the Tactical RMM Agent service.
-        </q-card-section>
+        <q-card-section v-if="state.mode === 'mesh'">{{ $t("Fix issues with the Mesh Agent which handles take control.") }}</q-card-section>
+        <q-card-section v-else-if="state.mode === 'tacagent'">{{ $t("Fix issues with the Tactical RMM Agent service.") }}</q-card-section>
         <q-card-actions align="right">
           <q-btn dense flat push :label="$t('Cancel')" v-close-popup />
           <q-btn

@@ -83,7 +83,7 @@
               <q-item-section avatar>
                 <q-icon name="unarchive" size="18px" />
               </q-item-section>
-              <q-item-section>Extract to…</q-item-section>
+              <q-item-section>{{ $t("Extract to…") }}</q-item-section>
             </q-item>
 
             <q-item
@@ -123,9 +123,7 @@
         >
           {{ pausedCount }}
         </q-badge>
-        <q-tooltip v-if="pausedCount > 0">
-          {{ pausedTooltip }} — resume anytime, or cancel to discard
-        </q-tooltip>
+        <q-tooltip v-if="pausedCount > 0">{{ $t("{0} — resume anytime, or cancel to discard", [pausedTooltip]) }}</q-tooltip>
       </q-btn>
 
       <div class="toolbar-search-wrap row items-center no-wrap min-width-0">
@@ -182,6 +180,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useQuasar } from "quasar";
+import { t } from "@/i18n";
 
 const $q = useQuasar();
 
@@ -246,14 +245,14 @@ const filterCountLabel = computed(() => {
   if (total > 0 && match !== total) {
     return `${match.toLocaleString()} of ${total.toLocaleString()} matches`;
   }
-  if (total === 1) return "1 match";
+  if (total === 1) return t("1 match");
   if (total > 1) return `${total.toLocaleString()} matches`;
-  return "0 matches";
+  return t("0 matches");
 });
 
 const pausedTooltip = computed(() =>
   (props.pausedCount ?? 0) === 1
-    ? "1 paused"
+    ? t("1 paused")
     : `${props.pausedCount ?? 0} paused`,
 );
 

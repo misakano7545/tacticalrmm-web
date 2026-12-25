@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 60vw; max-width: 90vw; min-height: 40vh">
-      <q-bar>
-        User Sessions for {{ user.username }}
-        <q-space />
+      <q-bar>{{ $t("User Sessions for {0}", [user.username]) }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -69,18 +67,19 @@ import {
 //types
 import type { SSOUser } from "@/ee/sso/types/sso";
 import type { AuthToken } from "@/types/accounts";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "created",
-    label: "Created",
+    label: t("Created"),
     field: "created",
     align: "left",
     sortable: true,
   },
   {
     name: "expiry",
-    label: "Expires",
+    label: t("Expires"),
     field: "expiry",
     align: "left",
     sortable: true,
@@ -110,15 +109,15 @@ const loading = ref(false);
 
 function removeSession(token: AuthToken) {
   $q.dialog({
-    title: `Disconnect session for ${token.user}?`,
-    message: "This user will be signed out immediately.",
+    title:  t("Disconnect session for {0}?", [token.user]),
+    message: t("This user will be signed out immediately."),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(async () => {
     loading.value = true;
     try {
       await deleteUserSession(token.digest);
-      notifySuccess("Login session deleted successfully");
+      notifySuccess(t("Login session deleted successfully"));
     } finally {
       loading.value = false;
       await getSessions();
@@ -128,14 +127,14 @@ function removeSession(token: AuthToken) {
 
 function removeAllSessions() {
   $q.dialog({
-    title: `Disconnect all sessions for ${props.user.username}?`,
+    title:  t("Disconnect all sessions for {0}?", [props.user.username]),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(async () => {
     loading.value = true;
     try {
       await deleteAllUserSessions(props.user.id);
-      notifySuccess("Login sessions deleted successfully");
+      notifySuccess(t("Login sessions deleted successfully"));
     } finally {
       loading.value = false;
       onDialogHide();

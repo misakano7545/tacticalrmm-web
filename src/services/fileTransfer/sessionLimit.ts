@@ -17,6 +17,7 @@ import {
   TRANSFER_SLOT_WAIT_TIMEOUT_MESSAGE,
 } from "@/constants/fileTransfer";
 import { getAxiosErrorDetail } from "@/utils/apiError";
+import { t } from "@/i18n";
 
 const TRANSFER_SESSION_LIMIT_MESSAGE = /too many concurrent file transfers/i;
 
@@ -55,7 +56,7 @@ export function transferSlotRetryDelayMs(attempt: number): number {
 }
 
 function abortError(): DOMException {
-  return new DOMException("Transfer aborted", "AbortError");
+  return new DOMException(t("Transfer aborted"), "AbortError");
 }
 
 export function sleepAbortable(
@@ -129,7 +130,7 @@ export class RetryableTransferError extends Error {
 }
 
 export class TransferStalledError extends RetryableTransferError {
-  constructor(message = "The agent stopped responding to this transfer") {
+  constructor(message = t("The agent stopped responding to this transfer")) {
     super(message);
     this.name = "TransferStalledError";
   }

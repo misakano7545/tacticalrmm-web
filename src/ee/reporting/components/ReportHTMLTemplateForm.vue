@@ -13,9 +13,7 @@ For details, see: https://license.tacticalrmm.com/ee
     @before-hide="cleanupEditors"
   >
     <q-card>
-      <q-bar>
-        New Base Template
-        <q-space />
+      <q-bar>{{ $t("New Base Template") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>

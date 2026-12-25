@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialog" @hide="onHide">
     <q-card style="width: 50vw; max-width: 50vw">
-      <q-bar>
-        Policy Exclusions for {{ policy.name }}
-        <q-space />
+      <q-bar>{{ $t("Policy Exclusions for {0}", [policy.name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -55,6 +53,7 @@
 <script>
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 export default {
   name: "PolicyExclusions",
   components: { TacticalDropdown },
@@ -80,7 +79,7 @@ export default {
         .then(() => {
           this.$q.loading.hide();
           this.onOk();
-          this.notifySuccess("Policy exclusions added");
+          this.notifySuccess(t("Policy exclusions added"));
         })
         .catch(() => {
           this.$q.loading.hide();

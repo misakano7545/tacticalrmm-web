@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 40vw">
-      <q-bar>
-        Add Deployment
-        <q-space />
+      <q-bar>{{ $t("Add Deployment") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary" />
         </q-btn>
@@ -55,8 +53,8 @@
       </q-card-section>
       <q-card-section>
         <div class="q-pl-sm">{{ $t("Arch") }}</div>
-        <q-radio v-model="state.goarch" :val="GOARCH_AMD64" label="64 bit" />
-        <q-radio v-model="state.goarch" :val="GOARCH_i386" label="32 bit" />
+        <q-radio v-model="state.goarch" :val="GOARCH_AMD64" :label="$t('64 bit')" />
+        <q-radio v-model="state.goarch" :val="GOARCH_i386" :label="$t('32 bit')" />
       </q-card-section>
       <q-card-actions align="right">
         <q-btn dense flat :label="$t('Cancel')" v-close-popup />

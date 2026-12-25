@@ -30,9 +30,7 @@
         </q-btn>
       </div>
     </div>
-    <div class="text-caption upload-queue-destination q-mb-sm">
-      Destination:
-      <span class="upload-queue-destination-path">{{ destinationLabel }}</span>
+    <div class="text-caption upload-queue-destination q-mb-sm">{{ $t("Destination:") }}<span class="upload-queue-destination-path">{{ destinationLabel }}</span>
     </div>
     <div v-if="limitsCaption" class="text-caption upload-queue-limits q-mb-sm">
       {{ limitsCaption }}
@@ -137,6 +135,7 @@ import {
   uploadStatusBadgeColor,
   uploadStatusLabel,
 } from "@/utils/filebrowser";
+import { t } from "@/i18n";
 
 const $q = useQuasar();
 
@@ -159,13 +158,13 @@ const emit = defineEmits<{
 
 function resumeCaption(item: UploadQueueItem): string | null {
   if (item.ownedByOtherTab) {
-    return "Open in another tab";
+    return t("Open in another tab");
   }
   if (item.recoveryHint === "needs_file" && !item.file) {
     const window = formatResumeWindowCaption(item.expiresAt);
     return window
       ? `Select original file to resume · ${window}`
-      : "Select the original file to resume";
+      : t("Select the original file to resume");
   }
   const parts: string[] = [];
   if (item.errorMessage) parts.push(item.errorMessage);

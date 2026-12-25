@@ -95,26 +95,27 @@ import { truncateText } from "@/utils/format";
 // ui imports
 import ServiceDetail from "@/components/agents/remotebg/ServiceDetail.vue";
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "display_name",
-    label: "Display Name",
+    label: t("Display Name"),
     field: "display_name",
     align: "left",
     sortable: true,
   },
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "start_type",
-    label: "Startup",
+    label: t("Startup"),
     field: "start_type",
     align: "left",
     sortable: true,
@@ -128,14 +129,14 @@ const columns = [
   },
   {
     name: "status",
-    label: "Status",
+    label: t("Status"),
     field: "status",
     align: "left",
     sortable: true,
   },
   {
     name: "username",
-    label: "Log On As",
+    label: t("Log On As"),
     field: "username",
     align: "left",
     sortable: true,
@@ -145,19 +146,19 @@ const columns = [
 // static data
 const startupOptions = [
   {
-    label: "Automatic (Delayed Start)",
+    label: t("Automatic (Delayed Start)"),
     value: "autodelay",
   },
   {
-    label: "Automatic",
+    label: t("Automatic"),
     value: "automatic",
   },
   {
-    label: "Manual",
+    label: t("Manual"),
     value: "manual",
   },
   {
-    label: "Disabled",
+    label: t("Disabled"),
     value: "disabled",
   },
 ];

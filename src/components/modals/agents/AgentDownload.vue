@@ -10,10 +10,7 @@
       </q-card-actions>
     </q-card-section>
     <q-card-section>
-      <p v-if="info.plat === 'windows'" class="text-subtitle1">
-        Download the installer then run the following command from an elevated
-        command prompt on the device you want to add.
-      </p>
+      <p v-if="info.plat === 'windows'" class="text-subtitle1">{{ $t("Download the installer then run the following command from an elevated command prompt on the device you want to add.") }}</p>
       <p v-else-if="info.plat === 'darwin'" class="text-subtitle1">{{ $t("Run the following command from a terminal") }}</p>
       <p>
         <q-field outlined :color="$q.dark.isActive ? 'white' : 'black'">
@@ -73,13 +70,7 @@
         </div>
       </q-expansion-item>
       <br />
-      <p v-if="info.plat === 'windows'">
-        Note: The auth token above is valid for
-        {{ info.expires }} hours.<br />The installer executable itself is
-        generic and can be reused for future installations.<br />If the token
-        expires, simply generate a new installation command rather than
-        downloading the installer again.
-      </p>
+      <p v-if="info.plat === 'windows'">{{ $t("Note: The auth token above is valid for {0} hours.", [info.expires]) }}<br />{{ $t("The installer executable itself is generic and can be reused for future installations.") }}<br />{{ $t("If the token expires, simply generate a new installation command rather than downloading the installer again.") }}</p>
       <q-btn
         v-if="info.plat === 'windows'"
         type="a"
@@ -95,6 +86,7 @@
 import mixins from "@/mixins/mixins";
 import { notifySuccess } from "@/utils/notify";
 import { copyToClipboard } from "quasar";
+import { t } from "@/i18n";
 
 export default {
   name: "AgentDownload",
@@ -103,7 +95,7 @@ export default {
   setup() {
     function copyValueToClip(val) {
       copyToClipboard(val).then(() => {
-        notifySuccess("Copied to clipboard");
+        notifySuccess(t("Copied to clipboard"));
       });
     }
 

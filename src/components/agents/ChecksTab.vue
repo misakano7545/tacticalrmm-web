@@ -17,7 +17,7 @@
       :loading="loading"
       :rows-per-page-options="[0]"
       virtual-scroll
-      no-data-label="No checks"
+      :no-data-label="$t('No checks')"
     >
       <template v-slot:loading>
         <q-inner-loading showing color="primary" />
@@ -222,10 +222,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -249,10 +246,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -276,10 +270,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -360,7 +351,7 @@
               style="cursor: pointer; text-decoration: underline"
               class="text-primary"
               @click="showCheckGraphModal(props.row)"
-              >Show Run History</span
+              >{{ $t("Show Run History") }}</span
             >
             &nbsp;&nbsp;&nbsp;
             <span
@@ -394,7 +385,7 @@
               style="cursor: pointer; text-decoration: underline"
               class="text-primary"
               @click="showEventInfo(props.row)"
-              >Last Output</span
+              >{{ $t("Last Output") }}</span
             >
             <span
               v-else-if="
@@ -412,7 +403,7 @@
               : "Never"
           }}</q-td>
           <q-td v-if="props.row.assignedtasks.length > 1"
-            >{{ props.row.assignedtasks.length }} Tasks</q-td
+            >{{ $t("{0} Tasks", [props.row.assignedtasks.length]) }}</q-td
           >
           <q-td v-else-if="props.row.assignedtasks.length === 1">{{
             props.row.assignedtasks[0].name
@@ -452,6 +443,7 @@ import ScriptOutput from "@/components/checks/ScriptOutput.vue";
 import EventLogCheckOutput from "@/components/checks/EventLogCheckOutput.vue";
 import CheckGraph from "@/components/graphs/CheckGraph.vue";
 import PreDialog from "@/components/ui/PreDialog.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
@@ -463,27 +455,27 @@ const columns = [
   {
     name: "desc",
     field: "readable_desc",
-    label: "Description",
+    label: t("Description"),
     align: "left",
     sortable: true,
   },
   {
     name: "moreinfo",
-    label: "More Info",
+    label: t("More Info"),
     field: "more_info",
     align: "left",
     sortable: true,
   },
   {
     name: "datetime",
-    label: "Last Run",
+    label: t("Last Run"),
     field: "last_run",
     align: "left",
     sortable: true,
   },
   {
     name: "assignedtasks",
-    label: "Assigned Tasks",
+    label: t("Assigned Tasks"),
     field: "assigned_task",
     align: "left",
     sortable: true,
@@ -531,10 +523,10 @@ export default {
           }
         }
 
-        return matched.length > 0 ? matched.join("\n") : "Last Output";
+        return matched.length > 0 ? matched.join("\n") : t("Last Output");
       } catch (e) {
         console.error(e);
-        return "Last Output";
+        return t("Last Output");
       }
     }
 
@@ -545,11 +537,11 @@ export default {
         } else if (result.stderr && result.stderr.trim() !== "") {
           return result.stderr.substring(0, 60);
         } else {
-          return "Last Output";
+          return t("Last Output");
         }
       } catch (e) {
         console.error(e);
-        return "Last Output";
+        return t("Last Output");
       }
     }
 
@@ -593,10 +585,10 @@ export default {
 
     function deleteCheck(check) {
       $q.dialog({
-        title: "Are you sure?",
-        message: `Delete ${check.readable_desc}`,
+        title: t("Are you sure?"),
+        message:  t("Delete {0}", [check.readable_desc]),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
         persistent: true,
       }).onOk(async () => {
         loading.value = true;
@@ -614,9 +606,9 @@ export default {
     async function resetCheckStatus(check) {
       // make sure there is a check result before sending
       if (!check.check_result.status) {
-        notifyWarning("Check hasn't run yet");
+        notifyWarning(t("Check hasn't run yet"));
       } else if (check.check_result.status === "passing") {
-        notifyWarning("Check is already passing");
+        notifyWarning(t("Check is already passing"));
       }
 
       loading.value = true;
@@ -636,10 +628,10 @@ export default {
 
     function resetAllChecks() {
       $q.dialog({
-        title: "Are you sure?",
-        message: "Reset all checks status",
+        title: t("Are you sure?"),
+        message: t("Reset all checks status"),
         cancel: true,
-        ok: { label: "Reset", color: "negative" },
+        ok: { label: t("Reset"), color: "negative" },
         persistent: true,
       }).onOk(async () => {
         loading.value = true;

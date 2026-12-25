@@ -50,6 +50,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "KeyStoreForm",
@@ -67,7 +68,7 @@ export default {
   },
   computed: {
     title() {
-      return this.editing ? "Edit Global Key" : "Add Global Key";
+      return this.editing ? t("Edit Global Key") : t("Add Global Key");
     },
     editing() {
       return !!this.globalKey;
@@ -87,7 +88,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess("Key was edited!");
+            this.notifySuccess(t("Key was edited!"));
           })
           .catch(() => {
             this.$q.loading.hide();
@@ -98,7 +99,7 @@ export default {
           .then(() => {
             this.$q.loading.hide();
             this.onOk();
-            this.notifySuccess("Key was added!");
+            this.notifySuccess(t("Key was added!"));
           })
           .catch(() => {
             this.$q.loading.hide();

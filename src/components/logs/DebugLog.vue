@@ -8,8 +8,7 @@
         flat
         push
         icon="refresh"
-      />Debug Log
-      <q-space />
+      />{{ $t("Debug Log") }}<q-space />
       <q-btn dense flat icon="close" v-close-popup>
         <q-tooltip content-class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
@@ -25,7 +24,7 @@
       }"
       :rows="debugLog"
       :columns="columns"
-      :title="modal ? 'Debug Logs' : ''"
+      :title="modal ? $t('Debug Logs') : ''"
       :pagination="{ sortBy: 'entry_time', descending: true, rowsPerPage: 0 }"
       :loading="loading"
       :filter="filter"
@@ -109,9 +108,7 @@
       <template v-slot:top-row>
         <q-tr v-if="Array.isArray(debugLog) && debugLog.length === 1000">
           <q-td colspan="100%">
-            <q-icon name="warning" :color="dash_warning_color" />
-            Results are limited to 1000 rows.
-          </q-td>
+            <q-icon name="warning" :color="dash_warning_color" />{{ $t("Results are limited to 1000 rows.") }}</q-td>
         </q-tr>
       </template>
 
@@ -135,41 +132,42 @@ import { formatTableColumnText } from "@/utils/format";
 // ui components
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
+import { t } from "@/i18n";
 
 // static data
 const logTypeOptions = [
-  { label: "Agent Update", value: "agent_update" },
-  { label: "Agent Issues", value: "agent_issues" },
-  { label: "Windows Updates", value: "windows_updates" },
-  { label: "System Issues", value: "system_issues" },
-  { label: "Scripting", value: "scripting" },
+  { label: t("Agent Update"), value: "agent_update" },
+  { label: t("Agent Issues"), value: "agent_issues" },
+  { label: t("Windows Updates"), value: "windows_updates" },
+  { label: t("System Issues"), value: "system_issues" },
+  { label: t("Scripting"), value: "scripting" },
 ];
 
 const columns = [
   {
     name: "entry_time",
-    label: "Time",
+    label: t("Time"),
     field: "entry_time",
     align: "left",
     sortable: true,
   },
   {
     name: "log_level",
-    label: "Log Level",
+    label: t("Log Level"),
     field: "log_level",
     align: "left",
     sortable: true,
   },
   {
     name: "agent",
-    label: "Agent",
+    label: t("Agent"),
     field: "agent",
     align: "left",
     sortable: true,
   },
   {
     name: "log_type",
-    label: "Log Type",
+    label: t("Log Type"),
     field: "log_type",
     align: "left",
     sortable: true,
@@ -177,7 +175,7 @@ const columns = [
   },
   {
     name: "message",
-    label: "Message",
+    label: t("Message"),
     field: "message",
     align: "left",
     sortable: true,

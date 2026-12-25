@@ -13,7 +13,7 @@
       :loading="loading"
       hide-bottom
       virtual-scroll
-      no-data-label="No notes"
+      :no-data-label="$t('No notes')"
     >
       <template v-slot:top>
         <q-btn
@@ -106,22 +106,23 @@ import { notifySuccess } from "@/utils/notify";
 
 // ui imports
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "entry_time",
-    label: "Date",
+    label: t("Date"),
     field: "entry_time",
   },
   {
     name: "username",
-    label: "User",
+    label: t("User"),
     field: "username",
   },
   {
     name: "note",
-    label: "Note",
+    label: t("Note"),
     field: "note",
   },
 ];
@@ -160,14 +161,14 @@ export default {
     function addNote() {
       noteText.value = "";
       $q.dialog({
-        title: "Add Note",
+        title: t("Add Note"),
         prompt: {
           model: noteText,
           type: "textarea",
           isValid: (val) => !!val,
         },
         style: "width: 90vw; max-width: 90vw",
-        ok: { label: "Add" },
+        ok: { label: t("Add") },
         cancel: true,
       }).onOk(async () => {
         loading.value = true;
@@ -187,14 +188,14 @@ export default {
 
     function editNote(note) {
       $q.dialog({
-        title: "Edit Note",
+        title: t("Edit Note"),
         prompt: {
           model: note.note,
           type: "textarea",
           isValid: (val) => !!val,
         },
         style: "width: 90vw; max-width: 90vw",
-        ok: { label: "Save" },
+        ok: { label: t("Save") },
         cancel: true,
       }).onOk(async (data) => {
         loading.value = true;
@@ -211,9 +212,9 @@ export default {
 
     function deleteNote(note) {
       $q.dialog({
-        title: "Delete note?",
+        title: t("Delete note?"),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {

@@ -120,6 +120,7 @@ import type { ScriptSnippet } from "@/types/scripts";
 
 // static data
 import { shellOptions } from "@/composables/scripts";
+import { t } from "@/i18n";
 
 // props
 const props = defineProps<{ snippet?: ScriptSnippet }>();
@@ -147,7 +148,7 @@ const title = computed(() => {
   if (props.snippet) {
     return `Editing ${snippet.name}`;
   } else {
-    return "Adding New Script Snippet";
+    return t("Adding New Script Snippet");
   }
 });
 
@@ -218,7 +219,7 @@ function unloadEditor() {
 
 function generateScriptOpenAI() {
   $q.dialog({
-    title: "Ask ChatGPT what you need!",
+    title: t("Ask ChatGPT what you need!"),
     prompt: {
       model: `${lang.value} code that `,
       type: "text",

@@ -16,13 +16,13 @@
             :options="clientOptions"
             outlined
             mapOptions
-            :rules="[(val) => !!val || 'Client is required']"
+            :rules="[(val) => !!val || $t('Client is required')]"
             filterable
           />
         </q-card-section>
         <q-card-section>
           <q-input
-            :rules="[(val) => !!val || 'Name is required']"
+            :rules="[(val) => !!val || $t('Name is required')]"
             outlined
             dense
             v-model="state.name"
@@ -30,9 +30,7 @@
           />
         </q-card-section>
 
-        <div class="q-pl-sm text-h6" v-if="customFields.length > 0">
-          Custom Fields
-        </div>
+        <div class="q-pl-sm text-h6" v-if="customFields.length > 0">{{ $t("Custom Fields") }}</div>
         <q-card-section v-for="field in customFields" :key="field.id">
           <CustomField v-model="custom_fields[field.name]" :field="field" />
         </q-card-section>

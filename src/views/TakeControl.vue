@@ -1,9 +1,7 @@
 <template>
   <div>
     <q-bar>
-      <span class="text-caption">
-        TRMM Agent Status:
-        <q-badge :color="statusColor" :label="status" />
+      <span class="text-caption">{{ $t("TRMM Agent Status:") }}<q-badge :color="statusColor" :label="status" />
       </span>
       <q-space />
       <q-btn
@@ -45,6 +43,7 @@ import { fetchAgentMeshCentralURLs, sendAgentRecoverMesh } from "@/api/agents";
 import { fetchDashboardInfo } from "@/api/core";
 import { sendAgentServiceAction } from "@/api/services";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 export default {
   name: "TakeControl",
@@ -93,7 +92,7 @@ export default {
         control.value = data.control;
         status.value = data.status;
         useMeta({
-          title: `${data.hostname} - ${data.client} - ${data.site} | Take Control`,
+          title:  t("{0} - {1} - {2} | Take Control", [data.hostname, data.client, data.site]),
         });
       } catch (e) {
         console.error(e);
@@ -109,7 +108,7 @@ export default {
 
     async function repairMeshCentral() {
       control.value = "";
-      $q.loading.show({ message: "Attempting to repair Mesh Agent" });
+      $q.loading.show({ message: t("Attempting to repair Mesh Agent") });
       try {
         const data = await sendAgentRecoverMesh(params.agent_id);
         await getMeshURLs();
@@ -123,7 +122,7 @@ export default {
     }
 
     async function restartMeshService() {
-      $q.loading.show({ message: "Restarting Mesh Agent" });
+      $q.loading.show({ message: t("Restarting Mesh Agent") });
       const data = {
         sv_action: "restart",
       };
@@ -131,7 +130,7 @@ export default {
       try {
         await sendAgentServiceAction(params.agent_id, "mesh agent", data);
         setTimeout(() => {
-          notifySuccess("Mesh agent service was restarted");
+          notifySuccess(t("Mesh agent service was restarted"));
         }, 500);
       } catch (e) {
         console.error(e);

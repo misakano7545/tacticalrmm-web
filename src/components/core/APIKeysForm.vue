@@ -81,6 +81,7 @@ import {
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 export default {
   components: { TacticalDropdown },
@@ -106,7 +107,7 @@ export default {
     }
 
     const title = computed(() =>
-      props.APIKey ? "Edit API Key" : "Add API Key"
+      props.APIKey ? t("Edit API Key") : t("Add API Key")
     );
 
     async function submitForm() {

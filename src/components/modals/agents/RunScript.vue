@@ -7,9 +7,7 @@
     :maximized="maximized"
   >
     <q-card class="dialog-plugin" style="min-width: 60vw">
-      <q-bar>
-        Run a script on {{ agent.hostname }}
-        <q-space />
+      <q-bar>{{ $t("Run a script on {0}", [agent.hostname]) }}<q-space />
         <q-btn
           dense
           flat
@@ -18,7 +16,7 @@
           :disable="!maximized"
         >
           <q-tooltip v-if="maximized" class="bg-white text-primary"
-            >Minimize</q-tooltip
+            >{{ $t("Minimize") }}</q-tooltip
           >
         </q-btn>
         <q-btn
@@ -29,7 +27,7 @@
           :disable="maximized"
         >
           <q-tooltip v-if="!maximized" class="bg-white text-primary"
-            >Maximize</q-tooltip
+            >{{ $t("Maximize") }}</q-tooltip
           >
         </q-btn>
         <q-btn dense flat icon="close" v-close-popup>
@@ -156,12 +154,10 @@
             @update:model-value="ret = null"
           >
             <q-tooltip v-if="!server_scripts_enabled"
-              >Enable server side scripts globally to activate this
-              feature.</q-tooltip
+              >{{ $t("Enable server side scripts globally to activate this feature.") }}</q-tooltip
             >
             <q-tooltip v-else
-              >Run the script on the Tactical RMM server in the context of this
-              agent.</q-tooltip
+              >{{ $t("Run the script on the Tactical RMM server in the context of this agent.") }}</q-tooltip
             >
           </q-checkbox>
         </q-card-section>
@@ -176,7 +172,7 @@
             stack-label
             :rules="[
               (val) => !!val || '*Required',
-              (val) => val >= 5 || 'Minimum is 5 seconds',
+              (val) => val >= 5 || $t('Minimum is 5 seconds'),
             ]"
           />
         </q-card-section>
@@ -196,7 +192,7 @@
         >
           <script-output-copy-clip
             v-if="!state.run_on_server"
-            label="Output"
+            :label="$t('Output')"
             :data="ret"
           />
           <q-separator v-if="!state.run_on_server" />
@@ -207,17 +203,14 @@
             >{{ ret }}</pre
           >
           <q-card-section v-if="state.run_on_server" class="q-pa-none">
-            <div>
-              Run Time:
-              <code>{{ ret.execution_time }} seconds</code>
-              <br />Return Code:
-              <code>{{ ret.retcode }}</code>
+            <div>{{ $t("Run Time:") }}<code>{{ $t("{0} seconds", [ret.execution_time]) }}</code>
+              <br />{{ $t("Return Code:") }}<code>{{ ret.retcode }}</code>
               <br />
             </div>
             <br />
             <div v-if="ret.stdout">
               <script-output-copy-clip
-                label="Standard Output"
+                :label="$t('Standard Output')"
                 :data="ret.stdout"
               />
               <q-separator />
@@ -227,7 +220,7 @@
             </div>
             <div v-if="ret.stderr">
               <script-output-copy-clip
-                label="Standard Error"
+                :label="$t('Standard Error')"
                 :data="ret.stderr"
               />
               <q-separator />
@@ -259,6 +252,7 @@ import ScriptOutputCopyClip from "@/components/scripts/ScriptOutputCopyClip.vue"
 
 // types
 import type { Agent } from "@/types/agents";
+import { t } from "@/i18n";
 
 // store
 const store = useStore();
@@ -269,11 +263,11 @@ const server_scripts_enabled = computed(
 
 // static data
 const outputOptions = [
-  { label: "Wait for Output", value: "wait" },
-  { label: "Fire and Forget", value: "forget" },
-  { label: "Email results", value: "email" },
-  { label: "Save results to Custom Field", value: "collector" },
-  { label: "Save results to Agent Notes", value: "note" },
+  { label: t("Wait for Output"), value: "wait" },
+  { label: t("Fire and Forget"), value: "forget" },
+  { label: t("Email results"), value: "email" },
+  { label: t("Save results to Custom Field"), value: "collector" },
+  { label: t("Save results to Agent Notes"), value: "note" },
 ];
 
 // emits

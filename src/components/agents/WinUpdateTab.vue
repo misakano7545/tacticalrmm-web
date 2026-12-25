@@ -19,7 +19,7 @@
       virtual-scroll
       :loading="loading"
       :rows-per-page-options="[0]"
-      no-data-label="No Windows Updates"
+      :no-data-label="$t('No Windows Updates')"
     >
       <template v-slot:top>
         <q-btn
@@ -201,6 +201,7 @@ import { truncateText } from "@/utils/format";
 // ui imports
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
 import WinUpdateDialog from "@/components/ui/WinUpdateDialog.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
@@ -216,28 +217,28 @@ const columns = [
   },
   {
     name: "severity",
-    label: "Severity",
+    label: t("Severity"),
     field: "severity",
     align: "left",
     sortable: true,
   },
   {
     name: "title",
-    label: "Name",
+    label: t("Name"),
     field: "title",
     align: "left",
     sortable: true,
   },
   {
     name: "description",
-    label: "More Info",
+    label: t("More Info"),
     field: "description",
     align: "left",
     sortable: true,
   },
   {
     name: "date_installed",
-    label: "Installed On",
+    label: t("Installed On"),
     field: "date_installed",
     align: "left",
     sortable: true,

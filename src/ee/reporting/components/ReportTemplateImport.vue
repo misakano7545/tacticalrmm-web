@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card>
-      <q-bar>
-        Import Report Template
-        <q-space />
+      <q-bar>{{ $t("Import Report Template") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -55,6 +53,7 @@ import { until } from "@vueuse/shared";
 import { useDialogPluginComponent } from "quasar";
 import { useSharedReportTemplates } from "../api/reporting";
 import { notifyError } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -79,7 +78,7 @@ async function submit() {
 
     onDialogOK();
   } else {
-    notifyError("File is required");
+    notifyError(t("File is required"));
   }
 }
 </script>

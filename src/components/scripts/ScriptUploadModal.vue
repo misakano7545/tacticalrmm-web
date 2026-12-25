@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="width: 40vw">
-      <q-bar>
-        Add Script
-        <q-space />
+      <q-bar>{{ $t("Add Script") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -75,7 +73,7 @@
           <tactical-dropdown
             v-model="script.args"
             :label="$t('Script Arguments')"
-            placeholder="(press Enter after typing each argument)"
+            :placeholder="$t('(press Enter after typing each argument)')"
             filled
             use-input
             multiple
@@ -89,7 +87,7 @@
           <tactical-dropdown
             v-model="script.env_vars"
             :label="$t('Environment Variables')"
-            placeholder="(press Enter after typing each key=value pair)"
+            :placeholder="$t('(press Enter after typing each key=value pair)')"
             filled
             use-input
             multiple
@@ -106,7 +104,7 @@
             outlined
             dense
             v-model.number="script.default_timeout"
-            :rules="[(val) => val >= 5 || 'Minimum is 5']"
+            :rules="[(val) => val >= 5 || $t('Minimum is 5')]"
           />
         </q-card-section>
 

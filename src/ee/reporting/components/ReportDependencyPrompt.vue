@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 400px">
-      <q-bar>
-        Select Report Dependencies
-        <q-space />
+      <q-bar>{{ $t("Select Report Dependencies") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -81,6 +79,7 @@ import { useClientDropdown, useSiteDropdown } from "@/composables/clients";
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 import { ReportDependencies } from "../types/reporting";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -121,7 +120,7 @@ function validate() {
 
 function submit() {
   if (validate()) onDialogOK(dependencies);
-  else notifyError("All fields must have a value");
+  else notifyError(t("All fields must have a value"));
 }
 
 onBeforeMount(() => {

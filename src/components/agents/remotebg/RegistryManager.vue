@@ -174,7 +174,7 @@
               flat
               dense
               hide-pagination
-              no-data-label="No values found"
+              :no-data-label="$t('No values found')"
               :loading="loading"
               :pagination="{ rowsPerPage: 0 }"
             >
@@ -340,6 +340,7 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
 import RegistryValueModal from "@/components/agents/remotebg/RegistryValueModal.vue";
 import stringType from "../../../assets/string_type.png";
 import binaryType from "../../../assets/binary_type.png";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   agent_id: string;
@@ -410,7 +411,7 @@ onMounted(async () => {
         timeout: 2500,
       });
     }
-    console.error("Failed to fetch root registry nodes:", err);
+    console.error(t("Failed to fetch root registry nodes:"), err);
   } finally {
     loading.value = false;
   }
@@ -468,7 +469,7 @@ async function loadChildren({
       const placeholderId = makeLoadMoreId(node.id);
       children.push({
         id: placeholderId,
-        label: "Load More",
+        label: t("Load More"),
         isLoadMore: true,
         lazy: false,
       } as RegistryNode);
@@ -481,7 +482,7 @@ async function loadChildren({
     const queue = inFlightLoads[node.id] || [];
     queue.forEach((cb) => cb(children));
   } catch (err) {
-    console.error("Failed to load registry children:", err);
+    console.error(t("Failed to load registry children:"), err);
     const fallback = pendingNodes.value[node.id] || [];
     const queue = inFlightLoads[node.id] || [];
     queue.forEach((cb) => cb(fallback));
@@ -547,14 +548,14 @@ async function loadMoreSubkeys(parent: RegistryNode) {
     if (nodeHasMore.value[parentId]) {
       parent.children.push({
         id: makeLoadMoreId(parentId),
-        label: "Load More",
+        label: t("Load More"),
         isLoadMore: true,
         lazy: false,
       } as RegistryNode);
     }
     registryNodes.value = JSON.parse(JSON.stringify(registryNodes.value));
   } catch (err) {
-    console.error("Failed to load more subkeys:", err);
+    console.error(t("Failed to load more subkeys:"), err);
   } finally {
     loadingMoreNodes.value[parentId] = false;
   }
@@ -580,7 +581,7 @@ async function onKeySelect(nodeId: string) {
     tableRows.value = data?.values || [];
     currentPath.value = nodeId || currentPath.value;
   } catch (err) {
-    console.error("Failed to load registry values:", err);
+    console.error(t("Failed to load registry values:"), err);
     tableRows.value = [];
   } finally {
     loading.value = false;
@@ -612,7 +613,7 @@ async function confirmDeleteKey() {
       onKeySelect(parentId);
     }
   } catch (err) {
-    console.error("Failed to delete key:", err);
+    console.error(t("Failed to delete key:"), err);
   } finally {
     confirmDeleteKeyDialog.value = false;
     nodeToDelete.value = null;
@@ -637,7 +638,7 @@ async function createKey(parentNode: RegistryNode) {
       },
     );
   } catch (err) {
-    console.error("Failed to load children before creating key:", err);
+    console.error(t("Failed to load children before creating key:"), err);
     parentNode.children = [];
     return;
   }
@@ -721,7 +722,7 @@ async function finishRename(
     }
     refreshNode(newId);
   } catch (err) {
-    console.error("Failed to rename/create registry key:", err);
+    console.error(t("Failed to rename/create registry key:"), err);
     if (isTempNode) {
       removeTempNode(node);
     } else {
@@ -788,7 +789,7 @@ async function confirmDeleteValue() {
       (r) => r.name !== valueToDelete.value!.name,
     );
   } catch (err) {
-    console.error("Failed to delete registry value:", err);
+    console.error(t("Failed to delete registry value:"), err);
   } finally {
     confirmDeleteValueDialog.value = false;
     valueToDelete.value = null;
@@ -844,7 +845,7 @@ async function finishRenameValue(
     const index = tableRows.value.findIndex((r) => r.name === row.name);
     if (index !== -1) tableRows.value[index].name = newName;
   } catch (err) {
-    console.error("Failed to rename value:", err);
+    console.error(t("Failed to rename value:"), err);
   } finally {
     editingValueName.value = null;
     loading.value = false;
@@ -856,7 +857,7 @@ function openModifyDialog(row: RegistryValue) {
   if (row.type === "REG_BINARY") {
     $q.notify({
       type: "warning",
-      message: "Modifying REG_BINARY values access denied.",
+      message: t("Modifying REG_BINARY values access denied."),
       position: "top",
     });
     return;
@@ -890,7 +891,7 @@ async function saveModify(row: RegistryValue) {
     }
     modifyDialog.value = false;
   } catch (err) {
-    console.error("Failed to save value:", err);
+    console.error(t("Failed to save value:"), err);
   } finally {
     loading.value = false;
   }
@@ -938,7 +939,7 @@ async function navigateToPath() {
     tableRows.value = data.values || [];
     await expandTreeToPath(`${inputPath}`);
   } catch (err) {
-    console.error("Invalid path:", err);
+    console.error(t("Invalid path:"), err);
   } finally {
     loading.value = false;
     searchKeys.value = false;

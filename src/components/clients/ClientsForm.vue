@@ -28,9 +28,7 @@
           />
         </q-card-section>
 
-        <div class="q-pl-sm text-h6" v-if="customFields.length > 0">
-          Custom Fields
-        </div>
+        <div class="q-pl-sm text-h6" v-if="customFields.length > 0">{{ $t("Custom Fields") }}</div>
         <q-card-section v-for="field in customFields" :key="field.id">
           <CustomField v-model="custom_fields[field.name]" :field="field" />
         </q-card-section>

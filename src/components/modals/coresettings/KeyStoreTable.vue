@@ -8,7 +8,7 @@
         color="grey-5"
         text-color="black"
         class="q-mr-sm"
-        :label="isPwd ? 'Show values' : 'Hide values'"
+        :label="isPwd ? $t('Show values') : $t('Hide values')"
         :icon="isPwd ? 'visibility_off' : 'visibility'"
         @click="isPwd = !isPwd"
       />
@@ -32,7 +32,7 @@
       hide-pagination
       virtual-scroll
       :rows-per-page-options="[0]"
-      no-data-label="No Keys added yet"
+      :no-data-label="$t('No Keys added yet')"
     >
       <!-- body slots -->
       <template v-slot:body="props">
@@ -81,6 +81,7 @@
 <script>
 import KeyStoreForm from "@/components/modals/coresettings/KeyStoreForm.vue";
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "KeyStoreTable",
@@ -97,14 +98,14 @@ export default {
       columns: [
         {
           name: "name",
-          label: "Name",
+          label: t("Name"),
           field: "name",
           align: "left",
           sortable: true,
         },
         {
           name: "value",
-          label: "Value",
+          label: t("Value"),
           field: "value",
           align: "left",
           sortable: true,
@@ -150,9 +151,9 @@ export default {
     deleteKey(key) {
       this.$q
         .dialog({
-          title: `Delete key: ${key.name}?`,
+          title:  t("Delete key: {0}?", [key.name]),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         })
         .onOk(() => {
           this.$q.loading.show();
@@ -161,7 +162,7 @@ export default {
             .then(() => {
               this.getKeyStore();
               this.$q.loading.hide();
-              this.notifySuccess(`key: ${key.name} was deleted!`);
+              this.notifySuccess( t("key: {0} was deleted!", [key.name]));
             })
             .catch(() => {
               this.$q.loading.hide();

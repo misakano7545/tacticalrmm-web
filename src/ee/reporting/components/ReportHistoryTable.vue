@@ -15,8 +15,7 @@ For details, see: https://license.tacticalrmm.com/ee
           push
           icon="refresh"
           @click="getReportHistory"
-        />Report History
-        <q-space />
+        />{{ $t("Report History") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -211,11 +210,12 @@ import { useQuasar, useDialogPluginComponent, type QTableColumn } from "quasar";
 import { formatDate, capitalize } from "@/utils/format";
 import { useSharedReportHistory } from "../api/reporting";
 import type { ReportHistory } from "../types/reporting";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "report_template_name",
-    label: "Template",
+    label: t("Template"),
     field: "report_template_name",
     align: "left",
     sortable: true,
@@ -229,7 +229,7 @@ const columns: QTableColumn[] = [
   },
   {
     name: "report_template_type",
-    label: "Template Type",
+    label: t("Template Type"),
     field: "report_template_type",
     align: "left",
     sortable: true,
@@ -237,7 +237,7 @@ const columns: QTableColumn[] = [
   },
   {
     name: "date_created",
-    label: "Date Created",
+    label: t("Date Created"),
     field: "date_created",
     align: "left",
     sortable: true,
@@ -265,11 +265,11 @@ const search = ref("");
 // Confirm and delete
 function deleteHistory(entry: ReportHistory) {
   $q.dialog({
-    title: `Delete History for ${entry.report_template_name}?`,
-    message: "This will remove the history entry permanently.",
+    title:  t("Delete History for {0}?", [entry.report_template_name]),
+    message: t("This will remove the history entry permanently."),
     color: "primary",
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(() => {
     deleteReportHistory(entry.id);
   });

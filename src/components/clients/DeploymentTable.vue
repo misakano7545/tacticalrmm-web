@@ -9,9 +9,7 @@
           flat
           push
           icon="refresh"
-        />
-        Manage Deployments
-        <q-space />
+        />{{ $t("Manage Deployments") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary" />
         </q-btn>
@@ -31,7 +29,7 @@
         :rows-per-page-options="[0]"
         row-key="id"
         :pagination="{ rowsPerPage: 0, sortBy: 'id', descending: true }"
-        no-data-label="No Deployments"
+        :no-data-label="$t('No Deployments')"
         :loading="loading"
       >
         <template v-slot:top>
@@ -103,53 +101,54 @@ import { getBaseUrl } from "@/boot/axios";
 
 // ui imports
 import NewDeployment from "@/components/clients/NewDeployment.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "client",
-    label: "Client",
+    label: t("Client"),
     field: "client_name",
     align: "left",
     sortable: true,
   },
   {
     name: "site",
-    label: "Site",
+    label: t("Site"),
     field: "site_name",
     align: "left",
     sortable: true,
   },
   {
     name: "mon_type",
-    label: "Type",
+    label: t("Type"),
     field: "mon_type",
     align: "left",
     sortable: true,
   },
   {
     name: "goarch",
-    label: "Arch",
+    label: t("Arch"),
     field: "goarch",
     align: "left",
     sortable: true,
   },
   {
     name: "expiry",
-    label: "Expiry",
+    label: t("Expiry"),
     field: "expiry",
     align: "left",
     sortable: true,
   },
   {
     name: "created",
-    label: "Created",
+    label: t("Created"),
     field: "created",
     align: "left",
     sortable: true,
   },
-  { name: "flags", label: "Flags", field: "install_flags", align: "left" },
-  { name: "link", label: "Download Link", align: "left" },
+  { name: "flags", label: t("Flags"), field: "install_flags", align: "left" },
+  { name: "link", label: t("Download Link"), align: "left" },
 ];
 
 export default {
@@ -176,9 +175,9 @@ export default {
 
     function deleteDeployment(deployment) {
       $q.dialog({
-        title: "Delete deployment?",
+        title: t("Delete deployment?"),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {
@@ -195,7 +194,7 @@ export default {
     function copyLink(deployment) {
       const api = getBaseUrl();
       copyToClipboard(`${api}/clients/${deployment.uid}/deploy/`).then(() => {
-        notifySuccess("Link copied to clipboard", 1500);
+        notifySuccess(t("Link copied to clipboard"), 1500);
       });
     }
 

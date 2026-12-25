@@ -76,6 +76,7 @@ import ScheduleForm from "./ScheduleForm.vue";
 import TacticalTable from "src/core/dashboard/ui/TacticalTable.vue";
 import { until } from "@vueuse/shared";
 import { capitalize } from "@/utils/format";
+import { t } from "@/i18n";
 
 const months = [
   "Jan",
@@ -105,7 +106,7 @@ function getAbbrevWeekday(n: number) {
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     align: "left",
     field: "name",
     sortable: true,
@@ -113,7 +114,7 @@ const columns: QTableColumn[] = [
   },
   {
     name: "schedule_type",
-    label: "Schedule Type",
+    label: t("Schedule Type"),
     align: "left",
     field: "schedule_type",
     sortable: true,
@@ -121,7 +122,7 @@ const columns: QTableColumn[] = [
   },
   {
     name: "run_time",
-    label: "Run Time",
+    label: t("Run Time"),
     align: "left",
     field: "run_time",
     sortable: true,
@@ -132,21 +133,21 @@ const columns: QTableColumn[] = [
   },
   {
     name: "run_time_weekdays",
-    label: "Weekdays",
+    label: t("Weekdays"),
     align: "left",
     field: "run_time_weekdays",
     format: (val: number[]) => {
-      if (val.length === 7) return "Every Weekday";
+      if (val.length === 7) return t("Every Weekday");
       else return val.map((weekday) => getAbbrevWeekday(weekday)).join(", ");
     },
   },
   {
     name: "monthly_months_of_year",
-    label: "Months",
+    label: t("Months"),
     align: "left",
     field: "monthly_months_of_year",
     format: (val: number[]) => {
-      if (val.length === 12) return "Every Month";
+      if (val.length === 12) return t("Every Month");
       else {
         return val.map((month) => getAbbrevMonth(month)).join(", ");
       }
@@ -154,21 +155,21 @@ const columns: QTableColumn[] = [
   },
   {
     name: "monthly_days_of_month",
-    label: "Days of Month",
+    label: t("Days of Month"),
     align: "left",
     field: "monthly_days_of_month",
     format: (val: number[]) => {
-      if (val.length >= 31) return "Every Day";
+      if (val.length >= 31) return t("Every Day");
       else return val.map((day) => (day !== 32 ? day : "Last")).join(", ");
     },
   },
   {
     name: "monthly_weeks_of_month",
-    label: "Weeks of Month",
+    label: t("Weeks of Month"),
     align: "left",
     field: "monthly_weeks_of_month",
     format: (val: number[]) => {
-      if (val.length === 5) return "Every week";
+      if (val.length === 5) return t("Every week");
       return val
         .map((week) => {
           if (week === 1) {
@@ -211,7 +212,7 @@ function openAddScheduleForm() {
 function removeSchedule(schedule: Schedule) {
   $q.dialog({
     color: "primary",
-    message: `Are you sure you want to delete schedule: ${schedule.name}?`,
+    message:  t("Are you sure you want to delete schedule: {0}?", [schedule.name]),
     ok: {
       color: "negative",
     },

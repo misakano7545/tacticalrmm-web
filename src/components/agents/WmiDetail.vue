@@ -32,6 +32,7 @@ import { notifySuccess } from "@/utils/notify";
 import { computed } from "vue";
 import { useStore } from "vuex";
 import { uid } from "quasar";
+import { t } from "@/i18n";
 
 export default {
   name: "WmiDetail",
@@ -43,7 +44,7 @@ export default {
 
     function copyValueToClip(val) {
       copyToClipboard(val).then(() => {
-        notifySuccess("Copied to clipboard");
+        notifySuccess(t("Copied to clipboard"));
       });
     }
 

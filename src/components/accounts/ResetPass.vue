@@ -2,7 +2,7 @@
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="width: 60vw">
       <q-card-section class="row">
-        <div class="col-3">New password:</div>
+        <div class="col-3">{{ $t("New password:") }}</div>
         <div class="col-9">
           <q-input
             outlined
@@ -20,14 +20,14 @@
             </template>
           </q-input>
         </div>
-        <div class="col-3">Confirm password:</div>
+        <div class="col-3">{{ $t("Confirm password:") }}</div>
         <div class="col-9">
           <q-input
             outlined
             dense
             v-model="pass2"
             :type="isPwd ? 'password' : 'text'"
-            :rules="[(val) => val === pass || 'Passwords do not match']"
+            :rules="[(val) => val === pass || $t('Passwords do not match')]"
           >
             <template v-slot:append>
               <q-icon

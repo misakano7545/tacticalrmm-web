@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="dialog-plugin" style="min-width: 30vw">
-      <q-bar>
-        Schedule reboot on {{ agent.hostname }}
-        <q-space />
+      <q-bar>{{ $t("Schedule reboot on {0}", [agent.hostname]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -41,6 +39,7 @@ import { ref } from "vue";
 import { useQuasar, useDialogPluginComponent, date } from "quasar";
 import { scheduleAgentReboot } from "@/api/agents";
 import { formatDateInputField } from "@/utils/format";
+import { t } from "@/i18n";
 
 export default {
   name: "RebootLater",
@@ -68,9 +67,9 @@ export default {
           state.value,
         );
         $q.dialog({
-          title: "Reboot pending",
+          title: t("Reboot pending"),
           style: "width: 40vw",
-          message: `A reboot has been scheduled for ${ret.time} on ${props.agent.hostname}. It can be cancelled from the Pending Actions menu until the scheduled time.`,
+          message:  t("A reboot has been scheduled for {0} on {1}. It can be cancelled from the Pending Actions menu until the scheduled time.", [ret.time, props.agent.hostname]),
         }).onDismiss(onDialogOK);
       } catch (e) {
         console.error(e);

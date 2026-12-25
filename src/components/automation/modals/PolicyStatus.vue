@@ -34,7 +34,7 @@
           dense
           virtual-scroll
           hide-pagination
-          no-data-label="There are no agents in this policy"
+          :no-data-label="$t('There are no agents in this policy')"
         >
           <!-- header slots -->
           <template v-slot:header-cell-statusicon="props">
@@ -85,19 +85,19 @@
               <q-td v-else></q-td>
               <!-- status text -->
               <q-td v-if="props.row.status === 'pending'"
-                >Awaiting First Synchronization</q-td
+                >{{ $t("Awaiting First Synchronization") }}</q-td
               >
               <q-td v-else-if="props.row.sync_status === 'notsynced'"
-                >Will sync on next agent checkin</q-td
+                >{{ $t("Will sync on next agent checkin") }}</q-td
               >
               <q-td v-else-if="props.row.sync_status === 'synced'"
-                >Synced with agent</q-td
+                >{{ $t("Synced with agent") }}</q-td
               >
               <q-td v-else-if="props.row.sync_status === 'pendingdeletion'"
-                >Pending deletion on agent</q-td
+                >{{ $t("Pending deletion on agent") }}</q-td
               >
               <q-td v-else-if="props.row.sync_status === 'initial'"
-                >Waiting for task creation on agent</q-td
+                >{{ $t("Waiting for task creation on agent") }}</q-td
               >
               <q-td v-else></q-td>
               <!-- more info -->
@@ -142,7 +142,7 @@
               <q-td v-else-if="props.row.more_info">{{
                 props.row.more_info
               }}</q-td>
-              <q-td v-else>Awaiting Output</q-td>
+              <q-td v-else>{{ $t("Awaiting Output") }}</q-td>
               <!-- last run -->
               <q-td>{{
                 props.row.last_run ? formatDate(props.row.last_run) : "Never"
@@ -161,6 +161,7 @@ import { useStore, mapState } from "vuex";
 import ScriptOutput from "@/components/checks/ScriptOutput.vue";
 import EventLogCheckOutput from "@/components/checks/EventLogCheckOutput.vue";
 import PreDialog from "@/components/ui/PreDialog.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "PolicyStatus",
@@ -194,7 +195,7 @@ export default {
       columns: [
         {
           name: "agent",
-          label: "Hostname",
+          label: t("Hostname"),
           field: "agent",
           align: "left",
           sortable: true,
@@ -202,21 +203,21 @@ export default {
         { name: "statusicon", align: "left" },
         {
           name: "status",
-          label: "Status",
+          label: t("Status"),
           field: "status",
           align: "left",
           sortable: true,
         },
         {
           name: "moreinfo",
-          label: "More Info",
+          label: t("More Info"),
           field: "more_info",
           align: "left",
           sortable: true,
         },
         {
           name: "datetime",
-          label: "Date / Time",
+          label: t("Date / Time"),
           field: "last_run",
           align: "left",
           sortable: true,

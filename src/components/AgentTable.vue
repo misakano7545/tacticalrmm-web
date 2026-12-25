@@ -106,10 +106,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -133,10 +130,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -160,10 +154,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -300,8 +291,7 @@
               class="cursor-pointer"
             >
               <q-tooltip
-                >Pending Action Count:
-                {{ props.row.pending_actions_count }}</q-tooltip
+                >{{ $t("Pending Action Count: {0}", [props.row.pending_actions_count]) }}</q-tooltip
               >
             </q-icon>
           </q-td>
@@ -363,6 +353,7 @@ import AgentActionMenu from "@/components/agents/AgentActionMenu.vue";
 import { runURLAction } from "@/api/core";
 import { runTakeControl, runRemoteBackground } from "@/api/agents";
 import { capitalize } from "@vue/shared";
+import { t } from "@/i18n";
 
 export default {
   name: "AgentTable",
@@ -379,9 +370,9 @@ export default {
         sortBy: "hostname",
         descending: false,
       },
-      dashboard_overdue_text: "Show a dashboard alert when agent is overdue",
-      email_overdue_text: "Send an email alert when agent is overdue",
-      sms_overdue_text: "Send a SMS alert when agent is overdue",
+      dashboard_overdue_text: t("Show a dashboard alert when agent is overdue"),
+      email_overdue_text: t("Send an email alert when agent is overdue"),
+      sms_overdue_text: t("Send a SMS alert when agent is overdue"),
     };
   },
   methods: {
@@ -519,9 +510,7 @@ export default {
           color: alertColor,
           textColor: "black",
           icon: "fas fa-check-circle",
-          message: `${capitalize(category)} alerts will now be ${action} when ${
-            agent.hostname
-          } is overdue.`,
+          message:  t("{0} alerts will now be {1} when {2} is overdue.", [capitalize(category), action, agent.hostname]),
           timeout: 5000,
         });
       });

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useAuthStore } from "@/stores/auth";
 import { Notify } from "quasar";
+import { t } from "@/i18n";
 
 export const getBaseUrl = () => {
   if (process.env.NODE_ENV === "production") {
@@ -78,7 +79,7 @@ export default function ({ app, router }) {
       if (error.code && error.code === "ERR_NETWORK") {
         Notify.create({
           color: "negative",
-          message: "Backend is offline (network error)",
+          message: t("Backend is offline (network error)"),
           caption:
             "Open your browser's dev tools and check the console tab for more detailed error messages",
           timeout: 5000,

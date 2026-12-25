@@ -363,6 +363,7 @@ import {
   notifyWarning,
 } from "@/utils/notify";
 import { copyOutput } from "@/utils/helpers";
+import { t } from "@/i18n";
 
 const props = withDefaults(
   defineProps<{
@@ -526,7 +527,7 @@ const showTransfersIndicator = computed(
 const transfersIndicatorLabel = computed(() => {
   if (pausedTransferCount.value > 0) {
     return pausedTransferCount.value === 1
-      ? "Transfers · 1 paused"
+      ? t("Transfers · 1 paused")
       : `Transfers · ${pausedTransferCount.value} paused`;
   }
   return "Transfers";
@@ -543,14 +544,14 @@ const uploadDestinationLabel = computed(() => {
   if (!visible.length) return "";
   const first = visible[0].destinationPath;
   const allSame = visible.every((i) => i.destinationPath === first);
-  return allSame ? first : "Multiple folders";
+  return allSame ? first : t("Multiple folders");
 });
 
 const uploadLimitsCaption = computed(() => {
   const sizeLimit =
     props.maxUploadFileSizeBytes > 0
       ? `Up to ${bytes2Human(props.maxUploadFileSizeBytes)} per file`
-      : "No file size limit";
+      : t("No file size limit");
   return `${sizeLimit} · Up to ${MAX_UPLOAD_FILES_PER_SELECTION} files per selection`;
 });
 
@@ -584,7 +585,7 @@ const tableNoDataLabel = computed(() => {
   if (committedFilter.value) {
     return `No files or folders match “${committedFilter.value}”`;
   }
-  return "Folder is empty";
+  return t("Folder is empty");
 });
 
 function clearFolderFilter() {
@@ -711,7 +712,7 @@ async function refresh(opts?: { preserveSelection?: boolean }) {
 
     const resolvedPath = (data.path || path || "").trim();
     if (!resolvedPath) {
-      throw new Error("Agent did not return a browsable path");
+      throw new Error(t("Agent did not return a browsable path"));
     }
 
     currentPath.value = resolvedPath;
@@ -811,7 +812,7 @@ async function loadMoreRows() {
     if (seq !== loadSeq) return;
     const message = getListFilesErrorMessage(err);
     notifyWarning(
-      message || "Unable to load more items. Scroll again to retry.",
+      message || t("Unable to load more items. Scroll again to retry."),
     );
   } finally {
     if (seq === loadSeq) {
@@ -1027,16 +1028,16 @@ const deleteConfirmBody = computed(() => {
   if (n === 0) return "";
   if (pendingDeleteLooksProtected.value) {
     return n === 1
-      ? "This looks like a protected system folder. The agent will refuse to delete it."
-      : "One or more items look like protected system folders. The agent will refuse to delete those paths.";
+      ? t("This looks like a protected system folder. The agent will refuse to delete it.")
+      : t("One or more items look like protected system folders. The agent will refuse to delete those paths.");
   }
-  if (n === 1) return "This item will be permanently deleted.";
-  return "These items will be permanently deleted.";
+  if (n === 1) return t("This item will be permanently deleted.");
+  return t("These items will be permanently deleted.");
 });
 
 function openNewFolderDialog() {
   if (!hasUploadPath.value) {
-    notifyWarning("Select a folder path before creating a folder.");
+    notifyWarning(t("Select a folder path before creating a folder."));
     return;
   }
   newFolderDialog.value = true;
@@ -1047,7 +1048,7 @@ async function confirmNewFolder(name: string) {
 
   const parentPath = normalizeNavPath(currentPath.value.trim());
   if (!parentPath) {
-    notifyWarning("Select a folder path before creating a folder.");
+    notifyWarning(t("Select a folder path before creating a folder."));
     return;
   }
 
@@ -1060,10 +1061,10 @@ async function confirmNewFolder(name: string) {
       agentPlatform.value,
     );
     newFolderDialog.value = false;
-    notifySuccess("Folder created");
+    notifySuccess(t("Folder created"));
     await refresh();
   } catch (err: unknown) {
-    const message = getFileBrowserErrorMessage(err, "Unable to create folder.");
+    const message = getFileBrowserErrorMessage(err, t("Unable to create folder."));
     notifyError(message);
     if (isDuplicateNameError(err, message)) {
       void refresh();
@@ -1076,7 +1077,7 @@ async function confirmNewFolder(name: string) {
 function openRenameDialog(row?: FileBrowserItem) {
   const item = row ?? selectedRows.value[0];
   if (!item) {
-    notifyWarning("Select a single item to rename.");
+    notifyWarning(t("Select a single item to rename."));
     return;
   }
   renameTargetItem.value = item;
@@ -1099,10 +1100,10 @@ async function confirmRename(newName: string) {
     );
     renameDialog.value = false;
     renameTargetItem.value = null;
-    notifySuccess("Renamed");
+    notifySuccess(t("Renamed"));
     await refresh();
   } catch (err: unknown) {
-    const message = getFileBrowserErrorMessage(err, "Unable to rename item.");
+    const message = getFileBrowserErrorMessage(err, t("Unable to rename item."));
     notifyError(message);
     if (isDuplicateNameError(err, message)) {
       void refresh();
@@ -1114,12 +1115,12 @@ async function confirmRename(newName: string) {
 
 function openDeleteDialog() {
   if (selectedRows.value.length === 0) {
-    notifyWarning("Select one or more items to delete.");
+    notifyWarning(t("Select one or more items to delete."));
     return;
   }
   if (selectedRows.value.length > MAX_DELETE_PATHS_PER_REQUEST) {
     notifyWarning(
-      `Select at most ${MAX_DELETE_PATHS_PER_REQUEST} items to delete at once.`,
+       t("Select at most {0} items to delete at once.", [MAX_DELETE_PATHS_PER_REQUEST]),
     );
     return;
   }
@@ -1133,7 +1134,7 @@ function openDeleteDialogFromContext(row: FileBrowserItem) {
   const pending = inSelection && selected.length > 0 ? [...selected] : [row];
   if (pending.length > MAX_DELETE_PATHS_PER_REQUEST) {
     notifyWarning(
-      `Select at most ${MAX_DELETE_PATHS_PER_REQUEST} items to delete at once.`,
+       t("Select at most {0} items to delete at once.", [MAX_DELETE_PATHS_PER_REQUEST]),
     );
     return;
   }
@@ -1168,10 +1169,10 @@ function notifyDeleteResults(
   if (failed.length === 0) {
     if (succeeded.length === 1 && alreadyGone.length === 0) {
       notifySuccess(
-        `Deleted "${pendingItemName(pending, succeeded[0].path)}".`,
+         t("Deleted \"{0}\".", [pendingItemName(pending, succeeded[0].path)]),
       );
     } else if (succeeded.length > 1 && alreadyGone.length === 0) {
-      notifySuccess(`Deleted ${succeeded.length} items.`);
+      notifySuccess( t("Deleted {0} items.", [succeeded.length]));
     } else if (succeeded.length > 0 && alreadyGone.length > 0) {
       notifySuccess(
         succeeded.length === 1
@@ -1182,11 +1183,11 @@ function notifyDeleteResults(
 
     if (alreadyGone.length === 1) {
       notifyInfo(
-        `"${pendingItemName(pending, alreadyGone[0].path)}" was already gone on the agent. The list has been updated.`,
+         t("\"{0}\" was already gone on the agent. The list has been updated.", [pendingItemName(pending, alreadyGone[0].path)]),
       );
     } else if (alreadyGone.length > 1) {
       notifyInfo(
-        `${alreadyGone.length} items were already gone on the agent. The list has been updated.`,
+         t("{0} items were already gone on the agent. The list has been updated.", [alreadyGone.length]),
       );
     }
     return;
@@ -1201,13 +1202,13 @@ function notifyDeleteResults(
           : name;
       })
       .join("; ");
-    notifyError(detail || "Unable to delete items.");
+    notifyError(detail || t("Unable to delete items."));
     return;
   }
 
   const removed = succeeded.length + alreadyGone.length;
   notifyWarning(
-    `Removed ${removed} of ${results.length} items. ${failed.length} failed.`,
+     t("Removed {0} of {1} items. {2} failed.", [removed, results.length, failed.length]),
   );
 }
 
@@ -1229,7 +1230,7 @@ async function confirmDelete() {
     notifyDeleteResults(pending, data.results ?? []);
     await refresh();
   } catch (err: unknown) {
-    notifyError(getFileBrowserErrorMessage(err, "Unable to delete items."));
+    notifyError(getFileBrowserErrorMessage(err, t("Unable to delete items.")));
   } finally {
     mutationSaving.value = false;
   }
@@ -1262,11 +1263,11 @@ let extractPollSeq = 0;
 function openExtractDialog(item?: FileBrowserItem) {
   const target = item ?? selectedRows.value[0];
   if (selectedRows.value.length > 1 && !item) {
-    notifyWarning("Select a single .zip file to extract.");
+    notifyWarning(t("Select a single .zip file to extract."));
     return;
   }
   if (!isZipFileItem(target)) {
-    notifyWarning("Select a single .zip file to extract.");
+    notifyWarning(t("Select a single .zip file to extract."));
     return;
   }
   extractItem.value = target;
@@ -1299,7 +1300,7 @@ async function confirmExtract(value: {
     });
   } catch (err: unknown) {
     notifyError(
-      getFileBrowserErrorMessage(err, "Unable to start the extraction."),
+      getFileBrowserErrorMessage(err, t("Unable to start the extraction.")),
     );
   } finally {
     extractStarting.value = false;
@@ -1420,20 +1421,20 @@ function finishExtractJob(job: ExtractJob, data: FileExtractStatusResponse) {
       const extra =
         warnings.length > 5 ? ` (+${warnings.length - 5} more)` : "";
       notifyWarning(
-        `${message}. Some items were not extracted: ${shown}${extra}`,
+         t("{0}. Some items were not extracted: {1}{2}", [message, shown, extra]),
       );
     } else {
       notifySuccess(message);
     }
   } else if (data.status === "cancelled") {
-    notifyInfo(`Extraction cancelled. ${files} extracted before cancel.`);
+    notifyInfo( t("Extraction cancelled. {0} extracted before cancel.", [files]));
   } else {
     const kept =
       data.files_done > 0
         ? ` ${files} ${data.files_done === 1 ? "was" : "were"} extracted before it stopped.`
         : "";
     notifyError(
-      `Extracting "${job.name}" failed: ${data.error || "unknown error"}${kept}`,
+       t("Extracting \"{0}\" failed: {1}{2}", [job.name, data.error || t("unknown error"), kept]),
     );
   }
   if (extractAffectsListing(job.destination)) {
@@ -1942,11 +1943,11 @@ function offerZipDownloadDialog(selection: {
 
   return new Promise((resolve) => {
     $q.dialog({
-      title: "Download as ZIP?",
-      message: `${summary} selected. ${reason}`,
+      title: t("Download as ZIP?"),
+      message:  t("{0} selected. {1}", [summary, reason]),
       persistent: true,
-      ok: { label: "Download ZIP", color: "primary" },
-      cancel: { label: "Cancel", flat: true, color: "primary" },
+      ok: { label: t("Download ZIP"), color: "primary" },
+      cancel: { label: t("Cancel"), flat: true, color: "primary" },
     })
       .onOk(() => resolve(true))
       .onCancel(() => resolve(false));
@@ -1959,19 +1960,19 @@ function startZipDownload(items: FileBrowserItem[]) {
 
 async function enqueueZipDownload(items: FileBrowserItem[]) {
   if (!items.length) {
-    notifyWarning("Select one or more items to download.");
+    notifyWarning(t("Select one or more items to download."));
     return;
   }
 
   if (items.length > MAX_ARCHIVE_PATHS) {
     notifyWarning(
-      `Select at most ${MAX_ARCHIVE_PATHS} items for archive download.`,
+       t("Select at most {0} items for archive download.", [MAX_ARCHIVE_PATHS]),
     );
     return;
   }
 
   if (isDownloadProcessorBusy()) {
-    notifyWarning("Downloads are already in progress.");
+    notifyWarning(t("Downloads are already in progress."));
     return;
   }
 
@@ -1984,7 +1985,7 @@ async function enqueueZipDownload(items: FileBrowserItem[]) {
       saveHandle = await pickDownloadSaveHandle(archiveName);
     } catch (err) {
       if (isAbortError(err)) return;
-      notifyError("Could not choose a save location.");
+      notifyError(t("Could not choose a save location."));
       return;
     }
   }
@@ -2031,11 +2032,11 @@ async function confirmContinueAfterDownloadFailure(
 
   return new Promise((resolve) => {
     $q.dialog({
-      title: "Download failed",
-      message: `${detail}\n\nContinue with the remaining ${remaining} file(s)?`,
+      title: t("Download failed"),
+      message:  t("{0}\\n\\nContinue with the remaining {1} file(s)?", [detail, remaining]),
       persistent: true,
-      ok: { label: "Continue", color: "primary" },
-      cancel: { label: "Pause remaining", flat: true, color: "negative" },
+      ok: { label: t("Continue"), color: "primary" },
+      cancel: { label: t("Pause remaining"), flat: true, color: "negative" },
     })
       .onOk(() => resolve(true))
       .onCancel(() => resolve(false));
@@ -2063,11 +2064,11 @@ function notifyDownloadBatchSummary(
 
   if (failed === 0 && paused === 0 && cancelled === 0) {
     if (succeeded === 1) {
-      notifySuccess("Download complete.");
+      notifySuccess(t("Download complete."));
       downloadQueueSummary.value = "All downloads finished successfully.";
       return;
     }
-    notifySuccess(`Downloaded ${succeeded} files.`);
+    notifySuccess( t("Downloaded {0} files.", [succeeded]));
     downloadQueueSummary.value = `All ${succeeded} downloads finished successfully.`;
     return;
   }
@@ -2088,7 +2089,7 @@ function notifyDownloadBatchSummary(
   if (cancelled > 0) parts.push(`${cancelled} cancelled`);
 
   downloadQueueSummary.value = parts.join(" · ");
-  notifyWarning(`Downloads: ${parts.join(" · ")}`);
+  notifyWarning( t("Downloads: {0}", [parts.join(" · ")]));
 }
 
 function isUploadMultiBatchNotify(): boolean {
@@ -2105,7 +2106,7 @@ function notifyUploadBatchSummary(
   if (total === 0) return;
 
   if (failed === 0 && paused === 0 && cancelled === 0) {
-    notifySuccess(`${succeeded} files uploaded successfully`);
+    notifySuccess( t("{0} files uploaded successfully", [succeeded]));
     return;
   }
 
@@ -2121,14 +2122,14 @@ function notifyUploadBatchSummary(
   if (failed > 0) parts.push(`${failed} failed`);
   if (paused > 0) parts.push(`${paused} paused`);
   if (cancelled > 0) parts.push(`${cancelled} cancelled`);
-  notifyWarning(`Uploads finished: ${parts.join(", ")}.`);
+  notifyWarning( t("Uploads finished: {0}.", [parts.join(", ")]));
 }
 
 async function enqueueDownloads(files: FileBrowserItem[], singleFile = false) {
   if (!files.length) return;
 
   if (isDownloadProcessorBusy()) {
-    notifyWarning("Downloads are already in progress.");
+    notifyWarning(t("Downloads are already in progress."));
     return;
   }
 
@@ -2137,7 +2138,7 @@ async function enqueueDownloads(files: FileBrowserItem[], singleFile = false) {
   const room = MAX_DOWNLOAD_QUEUE_ITEMS - downloadQueue.value.length;
   if (room <= 0) {
     notifyWarning(
-      `The download queue is full (max ${MAX_DOWNLOAD_QUEUE_ITEMS} items). Clear finished items first.`,
+       t("The download queue is full (max {0} items). Clear finished items first.", [MAX_DOWNLOAD_QUEUE_ITEMS]),
     );
     return;
   }
@@ -2145,7 +2146,7 @@ async function enqueueDownloads(files: FileBrowserItem[], singleFile = false) {
   let batch = files;
   if (batch.length > room) {
     notifyWarning(
-      `Only the first ${room} of ${batch.length} files were queued (queue limit).`,
+       t("Only the first {0} of {1} files were queued (queue limit).", [room, batch.length]),
     );
     batch = batch.slice(0, room);
   }
@@ -2160,7 +2161,7 @@ async function enqueueDownloads(files: FileBrowserItem[], singleFile = false) {
       }
     } catch (err) {
       if (isAbortError(err)) return;
-      notifyError("Could not choose a save location.");
+      notifyError(t("Could not choose a save location."));
       return;
     }
   }
@@ -2351,12 +2352,12 @@ async function runSingleDownload(itemId: string): Promise<void> {
           ? ` (+${result.warnings.length - 5} more)`
           : "";
       notifyWarning(
-        `"${result.fileName}" archived with ${result.warnings.length} warning(s): ${shown}${extra}`,
+         t("\"{0}\" archived with {1} warning(s): {2}{3}", [result.fileName, result.warnings.length, shown, extra]),
       );
     }
 
     if (downloadBatchIsSingle.value && downloadQueue.value.length === 1) {
-      notifySuccess(`Downloaded "${result.fileName}"`);
+      notifySuccess( t("Downloaded \"{0}\"", [result.fileName]));
       scheduleSingleDownloadAutoDismiss(itemId);
     }
   } catch (err: unknown) {
@@ -2604,7 +2605,7 @@ async function discardPausedDownload(item: DownloadQueueItem): Promise<void> {
     handleKey,
     localQueueId: item.id,
   });
-  notifyInfo("Download cancelled.");
+  notifyInfo(t("Download cancelled."));
 }
 
 async function resumeDownloadItem(id: string) {
@@ -2615,12 +2616,11 @@ async function resumeDownloadItem(id: string) {
     getTabSync().isRemotelyOwned(claimKeyForDownload(item))
   ) {
     item.ownedByOtherTab = true;
-    notifyWarning("This download is open in another tab.");
+    notifyWarning(t("This download is open in another tab."));
     return;
   }
   if (item.recoveryHint === "non_resumable") {
-    notifyWarning(
-      "This download cannot be resumed here. Cancel it to free the server session.",
+    notifyWarning(t("This download cannot be resumed here. Cancel it to free the server session."),
     );
     return;
   }
@@ -2653,7 +2653,7 @@ async function resumeDownloadItem(id: string) {
         notifyWarning(
           err instanceof Error
             ? err.message
-            : "Could not reopen the saved download file.",
+            : t("Could not reopen the saved download file."),
         );
         return;
       }
@@ -2735,14 +2735,14 @@ function pauseAllUploads() {
 
 async function startDownloads(items: FileBrowserItem[]) {
   if (!items.length) {
-    notifyWarning("Select one or more items to download.");
+    notifyWarning(t("Select one or more items to download."));
     return;
   }
 
   const selection = classifyDownloadSelection(items);
 
   if (selection.mode === "none") {
-    notifyWarning("Select one or more items to download.");
+    notifyWarning(t("Select one or more items to download."));
     return;
   }
 
@@ -2775,7 +2775,7 @@ function downloadFromContext(row: FileBrowserItem) {
 function setPath(path: string) {
   const normalized = normalizeNavPath(path);
   if (!normalized) {
-    notifyWarning("Enter a valid path.");
+    notifyWarning(t("Enter a valid path."));
     return;
   }
 
@@ -2850,7 +2850,7 @@ async function showProperties(row: FileBrowserItem) {
 function showPropertiesFromToolbar() {
   const sel = selectedRows.value;
   if (sel.length !== 1) {
-    notifyWarning("Select exactly one item to view properties.");
+    notifyWarning(t("Select exactly one item to view properties."));
     return;
   }
   showProperties(sel[0]);
@@ -2858,7 +2858,7 @@ function showPropertiesFromToolbar() {
 
 function copyPathsToClipboard(items: FileBrowserItem[]) {
   if (!items.length) {
-    notifyWarning("Select one or more items to copy their paths.");
+    notifyWarning(t("Select one or more items to copy their paths."));
     return;
   }
   const text = items.map((r) => r.path).join("\n");
@@ -2884,7 +2884,7 @@ function copyPathFromContext(row: FileBrowserItem) {
 
 function assertUploadPath(): boolean {
   if (!hasUploadPath.value) {
-    notifyWarning("Select a folder path before uploading.");
+    notifyWarning(t("Select a folder path before uploading."));
     return false;
   }
   return true;
@@ -2935,8 +2935,7 @@ async function queueFilesForUpload(
   if (!assertUploadPath()) return;
   if (!files.length) {
     if ((options?.folderCount ?? 0) > 0) {
-      notifyWarning(
-        "Folders cannot be uploaded. Drop files into this folder instead.",
+      notifyWarning(t("Folders cannot be uploaded. Drop files into this folder instead."),
       );
     }
     return;
@@ -2961,7 +2960,7 @@ async function queueFilesForUpload(
   const room = MAX_UPLOAD_QUEUE_ITEMS - uploadQueue.value.length;
   if (room <= 0) {
     notifyWarning(
-      `Upload queue is full (max ${MAX_UPLOAD_QUEUE_ITEMS} items). Clear finished items or cancel transfers, then try again.`,
+       t("Upload queue is full (max {0} items). Clear finished items or cancel transfers, then try again.", [MAX_UPLOAD_QUEUE_ITEMS]),
     );
     return;
   }
@@ -3013,7 +3012,7 @@ async function queueFilesForUpload(
 
   if (!toEnqueue.length) {
     if (!notes.length) {
-      notifyWarning("No files could be added to the upload queue.");
+      notifyWarning(t("No files could be added to the upload queue."));
     }
     return;
   }
@@ -3036,8 +3035,7 @@ async function queueFilesForUpload(
       agentPlatform.value,
     );
   } catch {
-    notifyWarning(
-      "Could not check the folder for existing files. Only names currently shown in the list were compared.",
+    notifyWarning(t("Could not check the folder for existing files. Only names currently shown in the list were compared."),
     );
     conflicts = listUploadNameConflicts(
       toEnqueue,
@@ -3050,7 +3048,7 @@ async function queueFilesForUpload(
   if (conflicts.length > 0) {
     const action = await confirmUploadOverwrite(conflicts);
     if (action === "cancel") {
-      notifyInfo("Upload cancelled.");
+      notifyInfo(t("Upload cancelled."));
       return;
     }
     if (action === "skip") {
@@ -3058,11 +3056,10 @@ async function queueFilesForUpload(
       const conflictSet = new Set(conflicts);
       toEnqueue = toEnqueue.filter((f) => !conflictSet.has(f));
       if (!toEnqueue.length) {
-        notifyInfo("Upload skipped — existing files were not replaced.");
+        notifyInfo(t("Upload skipped — existing files were not replaced."));
         return;
       }
-      notifyInfo(
-        "Skipped files that already exist. Uploading the remaining items.",
+      notifyInfo(t("Skipped files that already exist. Uploading the remaining items."),
       );
     } else {
       conflictPolicy = "replace";
@@ -3226,7 +3223,7 @@ async function runSingleUpload(itemId: string): Promise<void> {
     }
     deleteLocalPausedEntry(props.agent_id, current.id);
     if (!multiBatch) {
-      notifySuccess(`Uploaded "${item.name}"`);
+      notifySuccess( t("Uploaded \"{0}\"", [item.name]));
     }
     if (pathsEqual(item.destinationPath, currentPath.value)) {
       uploadListingNeedsRefresh = true;
@@ -3280,7 +3277,7 @@ async function runSingleUpload(itemId: string): Promise<void> {
       current.errorMessage = TRANSFER_CONNECTION_LOST_MESSAGE;
       void persistUploadQueueMeta(props.agent_id, current);
       if (!multiBatch) {
-        notifyWarning(`"${item.name}": ${TRANSFER_CONNECTION_LOST_MESSAGE}`);
+        notifyWarning( t("\"{0}\": {1}", [item.name, TRANSFER_CONNECTION_LOST_MESSAGE]));
       }
       return;
     }
@@ -3291,7 +3288,7 @@ async function runSingleUpload(itemId: string): Promise<void> {
     releaseUploadClaim(itemId, "fail");
     current.errorMessage = transferFailureErrorMessage(err, "upload");
     if (!multiBatch) {
-      notifyError(`"${item.name}": ${current.errorMessage}`);
+      notifyError( t("\"{0}\": {1}", [item.name, current.errorMessage]));
     }
   } finally {
     uploadAbortControllers.delete(itemId);
@@ -3413,7 +3410,7 @@ async function discardPausedUpload(item: UploadQueueItem): Promise<void> {
   await clearTransferPersistence(props.agent_id, sessionId, {
     localQueueId: item.id,
   });
-  notifyInfo("Upload cancelled.");
+  notifyInfo(t("Upload cancelled."));
 }
 
 function selectFileToResumeUpload(id: string) {
@@ -3424,7 +3421,7 @@ function selectFileToResumeUpload(id: string) {
     getTabSync().isRemotelyOwned(claimKeyForUpload(item))
   ) {
     item.ownedByOtherTab = true;
-    notifyWarning("This upload is open in another tab.");
+    notifyWarning(t("This upload is open in another tab."));
     return;
   }
   resumeUploadTargetId = id;
@@ -3446,14 +3443,13 @@ function onResumeUploadFileSelected(event: Event) {
     getTabSync().isRemotelyOwned(claimKeyForUpload(item))
   ) {
     item.ownedByOtherTab = true;
-    notifyWarning("This upload is open in another tab.");
+    notifyWarning(t("This upload is open in another tab."));
     return;
   }
 
   if (item.uploadFileIdentity) {
     if (!matchesUploadFileIdentity(file, item.uploadFileIdentity)) {
-      notifyError(
-        "Selected file does not match the paused upload (name, size, or modified time).",
+      notifyError(t("Selected file does not match the paused upload (name, size, or modified time)."),
       );
       return;
     }
@@ -3461,8 +3457,7 @@ function onResumeUploadFileSelected(event: Event) {
     file.name !== item.name ||
     (item.sizeBytes > 0 && file.size !== item.sizeBytes)
   ) {
-    notifyError(
-      "Selected file does not match the paused upload (name or size).",
+    notifyError(t("Selected file does not match the paused upload (name or size)."),
     );
     return;
   }
@@ -3491,7 +3486,7 @@ function resumeUploadItem(id: string) {
     getTabSync().isRemotelyOwned(claimKeyForUpload(item))
   ) {
     item.ownedByOtherTab = true;
-    notifyWarning("This upload is open in another tab.");
+    notifyWarning(t("This upload is open in another tab."));
     return;
   }
   if (!item.file) {

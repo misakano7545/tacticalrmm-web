@@ -15,7 +15,7 @@
       <div class="col-7"></div>
       <div class="col-3">
         <code v-if="events"
-          >{{ logType }} log total records: {{ events.length }}</code
+          >{{ $t("{0} log total records: {1}", [logType, events.length]) }}</code
         >
       </div>
     </div>
@@ -104,34 +104,35 @@ import { truncateText } from "@/utils/format";
 // ui imports
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
 import PreDialog from "@/components/ui/PreDialog.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "eventType",
-    label: "Type",
+    label: t("Type"),
     field: "eventType",
     align: "left",
     sortable: true,
   },
   {
     name: "source",
-    label: "Source",
+    label: t("Source"),
     field: "source",
     align: "left",
     sortable: true,
   },
   {
     name: "eventID",
-    label: "Event ID",
+    label: t("Event ID"),
     field: "eventID",
     align: "left",
     sortable: true,
   },
-  { name: "time", label: "Time", field: "time", align: "left", sortable: true },
+  { name: "time", label: t("Time"), field: "time", align: "left", sortable: true },
   {
     name: "message",
-    label: "Message (click to view full)",
+    label: t("Message (click to view full)"),
     field: "message",
     align: "left",
     sortable: true,

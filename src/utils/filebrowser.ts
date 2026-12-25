@@ -26,6 +26,7 @@ import {
 import { bytes2Human, formatDate } from "@/utils/format";
 import { getAxiosErrorDetail } from "@/utils/apiError";
 import { AxiosError } from "axios";
+import { t } from "@/i18n";
 
 export function isFolderRow(row: FileBrowserItem): boolean {
   return row.type === "folder";
@@ -54,7 +55,7 @@ export function compareNameAsc(
 
 export function typeSortLabel(row: FileBrowserItem): string {
   if (isFolderRow(row)) return "Folder";
-  return (row.extension || "File").toUpperCase();
+  return (row.extension || t("File")).toUpperCase();
 }
 
 export function parseModifiedToTimestamp(modified?: string): number {
@@ -157,7 +158,7 @@ export function extractDestinationRule(
   platform?: string,
 ): true | string {
   const path = String(value ?? "").trim();
-  if (!path) return "Enter a destination folder";
+  if (!path) return t("Enter a destination folder");
   const windows = (platform || "").toLowerCase() === "windows";
   const absolute = windows
     ? /^(?:[A-Za-z]:[\\/]|[\\/]{2}[^\\/]+[\\/][^\\/]+)/.test(path)
@@ -168,7 +169,7 @@ export function extractDestinationRule(
       : "Enter a full path starting with /";
   }
   if (path.split(windows ? /[\\/]+/ : "/").includes("..")) {
-    return "The path cannot contain ..";
+    return t("The path cannot contain ..");
   }
   return true;
 }
@@ -263,10 +264,10 @@ export function mapApiItemsToFileBrowserItems(
 export function getListFilesErrorMessage(err: unknown): string {
   if (err instanceof AxiosError) {
     if (err.code === "ERR_NETWORK") {
-      return "Unable to reach the server. Check your connection.";
+      return t("Unable to reach the server. Check your connection.");
     }
     if (err.code === "ERR_CANCELED") {
-      return "Request was cancelled.";
+      return t("Request was cancelled.");
     }
     if (err.response?.status === 403) {
       const detail = getAxiosErrorDetail(err);
@@ -282,7 +283,7 @@ export function getListFilesErrorMessage(err: unknown): string {
   } else if (err instanceof Error && err.message.trim()) {
     return formatFileBrowserApiErrorMessage(err.message);
   }
-  return "Unable to load directory contents.";
+  return t("Unable to load directory contents.");
 }
 
 export function formatFileBrowserApiErrorMessage(raw: string): string {
@@ -292,7 +293,7 @@ export function formatFileBrowserApiErrorMessage(raw: string): string {
   if (
     /destination already exists \(conflict_policy=skip\)/i.test(afterFailed)
   ) {
-    return "Skipped — file already exists.";
+    return t("Skipped — file already exists.");
   }
   if (
     /this destination already contains a (file|folder) named/i.test(afterFailed)
@@ -311,7 +312,7 @@ export function formatFileBrowserApiErrorMessage(raw: string): string {
     return `A file or folder named "${namedDup[1]}" already exists.`;
   }
   if (/already exists/i.test(afterFailed)) {
-    return "A file or folder with this name already exists.";
+    return t("A file or folder with this name already exists.");
   }
 
   return ensureSentence(afterFailed);
@@ -436,7 +437,7 @@ export function fileBrowserDeleteErrorMessage(error?: string): string {
 
 export function getFileBrowserErrorMessage(
   err: unknown,
-  fallback = "Unable to complete the operation.",
+  fallback = t("Unable to complete the operation."),
 ): string {
   if (err instanceof TransferSlotWaitTimeoutError) {
     return err.message;
@@ -452,7 +453,7 @@ export function getFileBrowserErrorMessage(
     return TRANSFER_RATE_LIMIT_MESSAGE;
   }
   const message = getListFilesErrorMessage(err);
-  if (message === "Unable to load directory contents.") {
+  if (message === t("Unable to load directory contents.")) {
     return fallback;
   }
   return message;
@@ -691,24 +692,24 @@ export function formatDropOverlayTitle(
 ): string {
   switch (reason) {
     case "folders":
-      return "Folders cannot be uploaded";
+      return t("Folders cannot be uploaded");
     case "unsupported":
-      return "This item cannot be uploaded";
+      return t("This item cannot be uploaded");
     case "too-many":
-      return "Too many files selected";
+      return t("Too many files selected");
     case "queue-full":
-      return "Upload queue is full";
+      return t("Upload queue is full");
     case "size-limit":
-      return "File exceeds the upload limit";
+      return t("File exceeds the upload limit");
     default:
       break;
   }
 
-  if (fileCount === 1) return "Drop file to upload";
+  if (fileCount === 1) return t("Drop file to upload");
   if (fileCount != null && fileCount > 1) {
     return `Drop ${fileCount} files to upload`;
   }
-  return "Drop files to upload";
+  return t("Drop files to upload");
 }
 
 export function dropRejectToastMessage(
@@ -718,13 +719,13 @@ export function dropRejectToastMessage(
     case "folders":
       return "Folders cannot be uploaded. Drop files into this folder instead.";
     case "unsupported":
-      return "This item cannot be uploaded.";
+      return t("This item cannot be uploaded.");
     case "too-many":
-      return "Too many files selected for one upload.";
+      return t("Too many files selected for one upload.");
     case "queue-full":
-      return "Upload queue is full. Clear finished items or cancel transfers, then try again.";
+      return t("Upload queue is full. Clear finished items or cancel transfers, then try again.");
     case "size-limit":
-      return "File exceeds the upload limit.";
+      return t("File exceeds the upload limit.");
   }
 }
 
@@ -1044,7 +1045,7 @@ export function nameSegmentBaseRule(
   }
 
   const name = raw.trim();
-  if (name === "." || name === "..") return "The name cannot be . or ..";
+  if (name === "." || name === "..t(") return ")The name cannot be . or ..";
   if (FILE_BROWSER_INVALID_NAME_CHARS.test(name)) {
     return 'Name cannot contain \\ / : * ? " < > | or control characters';
   }
@@ -1066,5 +1067,5 @@ export function duplicateNameRule(
   const dup = existingNames.some(
     (n) => n.toLowerCase() === lower && n.toLowerCase() !== excludeLower,
   );
-  return !dup || "A file or folder with this name already exists";
+  return !dup || t("A file or folder with this name already exists");
 }

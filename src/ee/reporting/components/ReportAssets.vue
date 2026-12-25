@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" maximized @hide="onDialogHide">
     <q-card>
-      <q-bar>
-        Report Assets
-        <q-space />
+      <q-bar>{{ $t("Report Assets") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -130,6 +128,7 @@ import type {
   QTreeFileNode,
 } from "@/types/filebrowser";
 import { UploadAssetsResponse } from "../types/reporting";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -195,7 +194,7 @@ function uploadFiles(node: QTreeFileNode) {
 
 function newFolder(node: QTreeFileNode) {
   $q.dialog({
-    title: "Enter a folder name",
+    title: t("Enter a folder name"),
     prompt: {
       model: "",
       isValid: (val) => val.length > 0,
@@ -223,7 +222,7 @@ function newFolder(node: QTreeFileNode) {
 
 function sendRename(node: FileSystemNodeTable) {
   $q.dialog({
-    title: `Enter a new ${node.type} name`,
+    title:  t("Enter a new {0} name", [t(node.type)]),
     prompt: {
       model: node.name,
       isValid: (val) => val.length > 0,
@@ -241,7 +240,7 @@ function sendRename(node: FileSystemNodeTable) {
       const treeNode = fileBrowser.value?.getNodeByKey(node.id);
 
       if (treeNode === undefined) {
-        console.error("Node key not found");
+        console.error(t("Node key not found"));
         return;
       }
 
@@ -278,10 +277,8 @@ function deleteFiles(
   selectedTreeNode: QTreeFileNode
 ) {
   $q.dialog({
-    title: "Are you sure?",
-    message: `You are about to delete ${
-      nodes.length > 1 ? nodes.length + " assets" : "an asset"
-    }. This action isn't reversible`,
+    title: t("Are you sure?"),
+    message:  t("You are about to delete {0}. This action isn't reversible", [nodes.length > 1 ? nodes.length + " assets" : "an asset"]),
     cancel: true,
     persistent: true,
   }).onOk(async () => {

@@ -47,8 +47,8 @@
               dense
               outlined
               v-model="state.event_id"
-              label="Event ID (Use * to match every event ID)"
-              :rules="[(val) => validateEventID(val) || 'Invalid Event ID']"
+              :label="$t('Event ID (Use * to match every event ID)')"
+              :rules="[(val) => validateEventID(val) || $t('Invalid Event ID')]"
             />
           </q-card-section>
           <q-card-section>
@@ -80,13 +80,13 @@
               :label="$t('How many previous days to search (Enter 0 for the entire log)')"
               :rules="[
                 (val) => !!val.toString() || '*Required',
-                (val) => val >= 0 || 'Min 0',
-                (val) => val <= 9999 || 'Max 9999',
+                (val) => val >= 0 || $t('Min 0'),
+                (val) => val <= 9999 || $t('Max 9999'),
               ]"
             />
           </q-card-section>
           <q-card-section>
-            <span>Event Type:</span>
+            <span>{{ $t("Event Type:") }}</span>
             <div class="q-gutter-sm">
               <q-radio
                 dense
@@ -158,7 +158,7 @@
               type="number"
               v-model.number="state.run_interval"
               :label="$t('Run this check every (seconds)')"
-              hint="Setting this value to anything other than 0 will override the 'Run checks every' setting on the agent"
+              :hint="$t('Setting this value to anything other than 0 will override the \'Run checks every\' setting on the agent')"
             />
           </q-card-section>
         </div>

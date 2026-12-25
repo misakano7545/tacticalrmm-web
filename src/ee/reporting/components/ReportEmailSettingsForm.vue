@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide" persistent>
     <q-card class="q-dialog-plugin" style="width: 90vw; max-width: 600px">
-      <q-bar>
-        Customize Email Options
-        <q-space />
+      <q-bar>{{ $t("Customize Email Options") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup />
       </q-bar>
 
@@ -30,7 +28,7 @@ For details, see: https://license.tacticalrmm.com/ee
           :label="$t('Body')"
           dense
           filled
-          hint="Default if blank: 'Your report is attached.'"
+          :hint="$t('Default if blank: \'Your report is attached.\'')"
         />
       </q-card-section>
 
@@ -55,14 +53,14 @@ For details, see: https://license.tacticalrmm.com/ee
           dense
           filled
           prefix="."
-          hint="Enter the desired extension without a dot (e.g., csv, json, txt). Defaults to 'txt' if blank."
+          :hint="$t('Enter the desired extension without a dot (e.g., csv, json, txt). Defaults to \'txt\' if blank.')"
         />
       </q-card-section>
 
       <q-card-section v-if="props.format === 'html'" class="q-pa-md">
         <q-checkbox
           v-model="localEmailSettings.include_report_link"
-          label="Include a direct link to view the report online (requires TRMM account authentication)."
+          :label="$t('Include a direct link to view the report online (requires TRMM account authentication).')"
         >
           <q-tooltip class="text-caption">{{ $t("The link will be automatically added at the end of the email body.") }}</q-tooltip>
         </q-checkbox>

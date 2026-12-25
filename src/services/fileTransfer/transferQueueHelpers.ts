@@ -5,6 +5,7 @@ import {
   type TransferReleaseReason,
   type TransferTabSync,
 } from "./transferTabSync";
+import { t } from "@/i18n";
 
 const INTEGRITY_ERROR_RE = /integrity check failed|sha-256 mismatch/i;
 
@@ -85,8 +86,8 @@ export function transferIntegrityFailMessage(
   direction: TransferDirection,
 ): string {
   return direction === "upload"
-    ? "Upload failed: file integrity check did not match."
-    : "Download failed: file integrity check did not match.";
+    ? t("Upload failed: file integrity check did not match.")
+    : t("Download failed: file integrity check did not match.");
 }
 
 export function transferFailureErrorMessage(
@@ -98,6 +99,6 @@ export function transferFailureErrorMessage(
   }
   return getFileBrowserErrorMessage(
     err,
-    direction === "upload" ? "Upload failed." : "Download failed.",
+    direction === "upload" ? t("Upload failed.") : t("Download failed."),
   );
 }

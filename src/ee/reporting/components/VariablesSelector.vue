@@ -6,8 +6,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-list dense>
     <q-item-label header
-      >Base Template Blocks
-      <span v-if="copiedBlock" class="float-right">Copied!</span></q-item-label
+      >{{ $t("Base Template Blocks") }}<span v-if="copiedBlock" class="float-right">{{ $t("Copied!") }}</span></q-item-label
     >
     <q-item
       v-for="block in templateBlocks"
@@ -17,8 +16,7 @@ For details, see: https://license.tacticalrmm.com/ee
       <q-item-section avatar v-if="block.warning">
         <q-icon name="warning" color="warning">
           <q-tooltip
-            >Block not found in template. Click on the block to copy and paste
-            into template</q-tooltip
+            >{{ $t("Block not found in template. Click on the block to copy and paste into template") }}</q-tooltip
           >
         </q-icon>
       </q-item-section>
@@ -35,8 +33,7 @@ For details, see: https://license.tacticalrmm.com/ee
 
     <q-separator />
 
-    <q-item-label header>
-      Variables <span v-if="copiedVariable" class="float-right">Copied!</span>
+    <q-item-label header>{{ $t("Variables") }}<span v-if="copiedVariable" class="float-right">{{ $t("Copied!") }}</span>
     </q-item-label>
     <q-item
       v-for="warning in [...dependencyWarnings, ...variableWarnings]"
@@ -102,6 +99,7 @@ import {
 import { onMounted } from "vue";
 import { copyToClipboard } from "quasar";
 import { watchDebounced, until } from "@vueuse/core";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   variables: string;
@@ -163,7 +161,7 @@ async function getVariables() {
 
   // check if any data queries returned empty results
   for (let key in variableAnalysis.value) {
-    if (variableAnalysis.value[key].includes("0 Results")) {
+    if (variableAnalysis.value[key].includes(t("0 Results"))) {
       variableWarnings.value.push(`Data Query: ${key} returned no results`);
     }
 

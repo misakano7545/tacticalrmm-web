@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 600px; max-width: 80vw">
-      <q-bar>
-        Service Details - {{ service.display_name }}
-        <q-space />
+      <q-bar>{{ $t("Service Details - {0}", [service.display_name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -11,17 +9,17 @@
 
       <q-card-section>
         <div class="row">
-          <div class="col-3">Service name:</div>
+          <div class="col-3">{{ $t("Service name:") }}</div>
           <div class="col-9">{{ service.name }}</div>
         </div>
         <br />
         <div class="row">
-          <div class="col-3">Display name:</div>
+          <div class="col-3">{{ $t("Display name:") }}</div>
           <div class="col-9">{{ service.display_name }}</div>
         </div>
         <br />
         <div class="row">
-          <div class="col-3">Description:</div>
+          <div class="col-3">{{ $t("Description:") }}</div>
           <div class="col-9">
             <q-field outlined :color="$q.dark.isActive ? 'white' : 'black'">{{
               service.description
@@ -30,7 +28,7 @@
         </div>
         <br />
         <div class="row">
-          <div class="col-3">Path:</div>
+          <div class="col-3">{{ $t("Path:") }}</div>
           <div class="col-9">
             <code>{{ service.binpath }}</code>
           </div>
@@ -38,7 +36,7 @@
         <br />
         <br />
         <div class="row">
-          <div class="col-3">Startup type:</div>
+          <div class="col-3">{{ $t("Startup type:") }}</div>
           <div class="col-5">
             <q-select
               dense
@@ -55,7 +53,7 @@
       <q-separator />
       <q-card-section>
         <div class="row">
-          <div class="col-3">Service status:</div>
+          <div class="col-3">{{ $t("Service status:") }}</div>
           <div class="col-9">{{ service.status }}</div>
         </div>
         <br />
@@ -96,23 +94,24 @@ import {
   sendAgentServiceAction,
 } from "@/api/services";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // static data
 const startupOptions = [
   {
-    label: "Automatic (Delayed Start)",
+    label: t("Automatic (Delayed Start)"),
     value: "autodelay",
   },
   {
-    label: "Automatic",
+    label: t("Automatic"),
     value: "automatic",
   },
   {
-    label: "Manual",
+    label: t("Manual"),
     value: "manual",
   },
   {
-    label: "Disabled",
+    label: t("Disabled"),
     value: "disabled",
   },
 ];

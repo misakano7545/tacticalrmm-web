@@ -69,7 +69,7 @@
     flat
     :round="dismissRound"
     :icon="dismissRound ? 'close' : undefined"
-    :label="dismissRound ? undefined : 'Dismiss'"
+    :label="dismissRound ? undefined : $t('Dismiss')"
     size="sm"
     :class="wrapClass"
     @click="emit('dismiss')"

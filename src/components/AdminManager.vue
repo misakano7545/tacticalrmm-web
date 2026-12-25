@@ -9,8 +9,7 @@
         flat
         push
         icon="refresh"
-      />User Administration
-      <q-space />
+      />{{ $t("User Administration") }}<q-space />
       <q-btn dense flat icon="close" v-close-popup>
         <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
       </q-btn>
@@ -176,7 +175,7 @@
             <q-td v-if="props.row.last_login">{{
               formatDate(props.row.last_login)
             }}</q-td>
-            <q-td v-else>Never</q-td>
+            <q-td v-else>{{ $t("Never") }}</q-td>
             <q-td>{{ props.row.last_login_ip }}</q-td>
           </q-tr>
         </template>
@@ -197,6 +196,7 @@ import UserForm from "@/components/modals/admin/UserForm.vue";
 import UserResetPasswordForm from "@/components/modals/admin/UserResetPasswordForm.vue";
 import SSOAccountsTable from "@/ee/sso/components/SSOAccountsTable.vue";
 import UserSessionsTable from "@/components/accounts/UserSessionsTable.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "AdminManager",
@@ -238,7 +238,7 @@ export default {
       columns: [
         {
           name: "is_active",
-          label: "Active",
+          label: t("Active"),
           field: "is_active",
           align: "left",
         },
@@ -251,35 +251,35 @@ export default {
         },
         {
           name: "username",
-          label: "Username",
+          label: t("Username"),
           field: "username",
           align: "left",
           sortable: true,
         },
         {
           name: "name",
-          label: "Name",
+          label: t("Name"),
           field: "name",
           align: "left",
           sortable: true,
         },
         {
           name: "email",
-          label: "Email",
+          label: t("Email"),
           field: "email",
           align: "left",
           sortable: true,
         },
         {
           name: "last_login",
-          label: "Last Login",
+          label: t("Last Login"),
           field: "last_login",
           align: "left",
           sortable: true,
         },
         {
           name: "last_login_ip",
-          label: "Last Logon From",
+          label: t("Last Logon From"),
           field: "last_login_ip",
           align: "left",
           sortable: true,
@@ -308,14 +308,14 @@ export default {
     deleteUser(user) {
       this.$q
         .dialog({
-          title: `Delete user ${user.username}?`,
+          title:  t("Delete user {0}?", [user.username]),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         })
         .onOk(() => {
           this.$axios.delete(`/accounts/${user.id}/users/`).then(() => {
             this.getUsers();
-            this.notifySuccess(`User ${user.username} was deleted!`);
+            this.notifySuccess( t("User {0} was deleted!", [user.username]));
           });
         });
     },
@@ -376,9 +376,9 @@ export default {
 
       this.$q
         .dialog({
-          title: `Reset 2FA for ${user.username}?`,
+          title:  t("Reset 2FA for {0}?", [user.username]),
           cancel: true,
-          ok: { label: "Reset", color: "positive" },
+          ok: { label: t("Reset"), color: "positive" },
         })
         .onOk(() => {
           this.$axios

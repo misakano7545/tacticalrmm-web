@@ -9,7 +9,7 @@
       <div class="col-5">{{ $t("Action") }}</div>
     </q-card-section>
     <q-card-section class="row">
-      <div class="col-3">Critical:</div>
+      <div class="col-3">{{ $t("Critical:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -22,7 +22,7 @@
       />
     </q-card-section>
     <q-card-section class="row">
-      <div class="col-3">Important:</div>
+      <div class="col-3">{{ $t("Important:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -35,7 +35,7 @@
       />
     </q-card-section>
     <q-card-section class="row">
-      <div class="col-3">Moderate:</div>
+      <div class="col-3">{{ $t("Moderate:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -48,7 +48,7 @@
       />
     </q-card-section>
     <q-card-section class="row">
-      <div class="col-3">Low:</div>
+      <div class="col-3">{{ $t("Low:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -61,7 +61,7 @@
       />
     </q-card-section>
     <q-card-section class="row">
-      <div class="col-3">Other:</div>
+      <div class="col-3">{{ $t("Other:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -77,7 +77,7 @@
     <div class="text-subtitle2">{{ $t("Installation Schedule") }}</div>
     <q-separator />
     <q-card-section class="row">
-      <div class="col-3">Schedule Frequency:</div>
+      <div class="col-3">{{ $t("Schedule Frequency:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -93,7 +93,7 @@
       class="row"
       v-if="winupdatepolicy.run_time_frequency === 'monthly'"
     >
-      <div class="col-3">Day of month to run:</div>
+      <div class="col-3">{{ $t("Day of month to run:") }}</div>
       <div class="col-4"></div>
       <q-select
         v-show="winupdatepolicy.run_time_frequency !== 'inherit'"
@@ -110,7 +110,7 @@
       class="row"
       v-show="winupdatepolicy.run_time_frequency !== 'inherit'"
     >
-      <div class="col-3">Scheduled Time:</div>
+      <div class="col-3">{{ $t("Scheduled Time:") }}</div>
       <div class="col-4"></div>
       <q-select
         dense
@@ -209,7 +209,7 @@
           type="number"
           filled
           :label="$t('Times')"
-          :rules="[(val) => val > 0 || 'Must be greater than 0']"
+          :rules="[(val) => val > 0 || $t('Must be greater than 0')]"
         />
       </div>
       <div class="col-3"></div>
@@ -235,6 +235,7 @@
 <script>
 import { scheduledTimes, monthDays } from "@/mixins/data";
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "PatchPolicyForm",
@@ -265,18 +266,18 @@ export default {
         email_if_fail: false,
       },
       severityOptions: [
-        { label: "Manual", value: "manual" },
-        { label: "Approve", value: "approve" },
-        { label: "Ignore", value: "ignore" },
+        { label: t("Manual"), value: "manual" },
+        { label: t("Approve"), value: "approve" },
+        { label: t("Ignore"), value: "ignore" },
       ],
       frequencyOptions: [
-        { label: "Daily/Weekly", value: "daily" },
-        { label: "Monthly", value: "monthly" },
+        { label: t("Daily/Weekly"), value: "daily" },
+        { label: t("Monthly"), value: "monthly" },
       ],
       rebootOptions: [
-        { label: "Never", value: "never" },
-        { label: "When Required", value: "required" },
-        { label: "Always", value: "always" },
+        { label: t("Never"), value: "never" },
+        { label: t("When Required"), value: "required" },
+        { label: t("Always"), value: "always" },
       ],
       timeOptions: scheduledTimes,
       monthDays,
@@ -298,7 +299,7 @@ export default {
             .then(() => {
               this.$q.loading.hide();
               this.$emit("close");
-              this.notifySuccess("Patch policy was edited successfully!");
+              this.notifySuccess(t("Patch policy was edited successfully!"));
             })
             .catch(() => {
               this.$q.loading.hide();
@@ -310,7 +311,7 @@ export default {
             .then(() => {
               this.$q.loading.hide();
               this.$emit("close");
-              this.notifySuccess("Patch policy was created successfully!");
+              this.notifySuccess(t("Patch policy was created successfully!"));
             })
             .catch(() => {
               this.$q.loading.hide();
@@ -321,9 +322,9 @@ export default {
     deletePolicy(policy) {
       this.$q
         .dialog({
-          title: "Delete patch policy?",
+          title: t("Delete patch policy?"),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         })
         .onOk(() => {
           this.$q.loading.show();
@@ -332,7 +333,7 @@ export default {
             .then(() => {
               this.$q.loading.hide();
               this.$emit("close");
-              this.notifySuccess("Patch policy was deleted successfully!");
+              this.notifySuccess(t("Patch policy was deleted successfully!"));
             })
             .catch(() => {
               this.$q.loading.hide();
@@ -352,9 +353,9 @@ export default {
       this.winupdatepolicy = this.agent.winupdatepolicy[0];
 
       // add agent inherit options
-      this.severityOptions.push({ label: "Inherit", value: "inherit" });
-      this.frequencyOptions.push({ label: "Inherit", value: "inherit" });
-      this.rebootOptions.push({ label: "Inherit", value: "inherit" });
+      this.severityOptions.push({ label: t("Inherit"), value: "inherit" });
+      this.frequencyOptions.push({ label: t("Inherit"), value: "inherit" });
+      this.rebootOptions.push({ label: t("Inherit"), value: "inherit" });
     }
   },
 };

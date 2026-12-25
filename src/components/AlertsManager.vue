@@ -11,8 +11,7 @@
             flat
             push
             icon="refresh"
-          />Alerts Manager
-          <q-space />
+          />{{ $t("Alerts Manager") }}<q-space />
           <q-btn dense flat icon="close" v-close-popup>
             <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
           </q-btn>
@@ -41,7 +40,7 @@
             hide-pagination
             virtual-scroll
             :rows-per-page-options="[0]"
-            no-data-label="No Alert Templates"
+            :no-data-label="$t('No Alert Templates')"
           >
             <!-- header slots -->
             <template v-slot:header-cell-is_active="props">
@@ -143,7 +142,7 @@
                     size="sm"
                   >
                     <q-tooltip
-                      >Alert template has agent alert settings</q-tooltip
+                      >{{ $t("Alert template has agent alert settings") }}</q-tooltip
                     >
                   </q-icon>
                 </q-td>
@@ -156,7 +155,7 @@
                     size="sm"
                   >
                     <q-tooltip
-                      >Alert template has check alert settings</q-tooltip
+                      >{{ $t("Alert template has check alert settings") }}</q-tooltip
                     >
                   </q-icon>
                 </q-td>
@@ -169,7 +168,7 @@
                     size="sm"
                   >
                     <q-tooltip
-                      >Alert template has task alert settings</q-tooltip
+                      >{{ $t("Alert template has task alert settings") }}</q-tooltip
                     >
                   </q-icon>
                 </q-td>
@@ -181,7 +180,7 @@
                     color="primary"
                     text-color="white"
                     size="sm"
-                    >Default</q-chip
+                    >{{ $t("Default") }}</q-chip
                   >
                 </q-td>
                 <!-- applied to -->
@@ -190,9 +189,7 @@
                     style="cursor: pointer; text-decoration: underline"
                     class="text-primary"
                     @click="showTemplateApplied(props.row)"
-                    >Show where template is applied ({{
-                      props.row.applied_count
-                    }})</span
+                    >{{ $t("Show where template is applied ({0})", [props.row.applied_count]) }}</span
                   ></q-td
                 >
                 <!-- alert exclusions -->
@@ -201,11 +198,7 @@
                     style="cursor: pointer; text-decoration: underline"
                     class="text-primary"
                     @click="showAlertExclusions(props.row)"
-                    >Alert Exclusions ({{
-                      props.row.excluded_agents.length +
-                      props.row.excluded_clients.length +
-                      props.row.excluded_sites.length
-                    }})</span
+                    >{{ $t("Alert Exclusions ({0})", [props.row.excluded_agents.length + props.row.excluded_clients.length + props.row.excluded_sites.length]) }}</span
                   ></q-td
                 >
                 <!-- failure action -->
@@ -226,6 +219,7 @@ import mixins from "@/mixins/mixins";
 import AlertTemplateForm from "@/components/modals/alerts/AlertTemplateForm.vue";
 import AlertExclusions from "@/components/modals/alerts/AlertExclusions.vue";
 import AlertTemplateRelated from "@/components/modals/alerts/AlertTemplateRelated.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "AlertsManager",
@@ -238,47 +232,47 @@ export default {
       columns: [
         {
           name: "is_active",
-          label: "Active",
+          label: t("Active"),
           field: "is_active",
           align: "left",
         },
         {
           name: "agent_settings",
-          label: "Agent Settings",
+          label: t("Agent Settings"),
           field: "agent_settings",
         },
         {
           name: "check_settings",
-          label: "Check Settings",
+          label: t("Check Settings"),
           field: "check_settings",
         },
         {
           name: "task_settings",
-          label: "Task Settings",
+          label: t("Task Settings"),
           field: "task_settings",
         },
-        { name: "name", label: "Name", field: "name", align: "left" },
+        { name: "name", label: t("Name"), field: "name", align: "left" },
         {
           name: "applied_to",
-          label: "Applied To",
+          label: t("Applied To"),
           field: "applied_to",
           align: "left",
         },
         {
           name: "alert_exclusions",
-          label: "Alert Exclusions",
+          label: t("Alert Exclusions"),
           field: "alert_exclusions",
           align: "left",
         },
         {
           name: "action_name",
-          label: "Failure Action",
+          label: t("Failure Action"),
           field: "action_name",
           align: "left",
         },
         {
           name: "resolved_action_name",
-          label: "Resolved Action",
+          label: t("Resolved Action"),
           field: "resolved_action_name",
           align: "left",
         },
@@ -314,9 +308,9 @@ export default {
     deleteTemplate(template) {
       this.$q
         .dialog({
-          title: `Delete alert template ${template.name}?`,
+          title:  t("Delete alert template {0}?", [template.name]),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         })
         .onOk(() => {
           this.$q.loading.show();
@@ -326,7 +320,7 @@ export default {
               this.refresh();
               this.$q.loading.hide();
               this.notifySuccess(
-                `Alert template ${template.name} was deleted!`,
+                 t("Alert template {0} was deleted!", [template.name]),
               );
             })
             .catch(() => {

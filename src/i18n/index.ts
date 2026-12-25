@@ -1,6 +1,7 @@
 import { createI18n } from "vue-i18n";
 import { Lang } from "quasar";
 import zhCN from "./locales/zh-CN.json";
+import { t } from "@/i18n";
 
 export const LOCALES = [
   { value: "en-US", label: "English" },
@@ -22,10 +23,25 @@ export const i18n = createI18n({
   messages: { "en-US": {}, "zh-CN": zhCN },
 });
 
-export async function setLocale(locale: string) {
+// JS-side translate for strings built outside a component render (dialogs,
+// notifications, table columns, module-level constants).
+export function t(key: string, args?: unknown[]): string {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const translate = i18n.global.t as any;
+  return args ? translate(key, args) : translate(key);
+}
+
+export async function applyLocale(locale: string) {
   i18n.global.locale.value = locale as "en-US" | "zh-CN";
-  localStorage.setItem("locale", locale);
   document.documentElement.lang = locale;
   const pack = await quasarLangs[locale]();
   Lang.set(pack.default as never);
+}
+
+export async function setLocale(locale: string) {
+  localStorage.setItem("locale", locale);
+  await applyLocale(locale);
+  // strings already built from non-reactive t() calls keep the old language
+  // otherwise; a reload is the cheapest way to refresh all of them
+  location.reload();
 }

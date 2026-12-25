@@ -34,10 +34,8 @@
       >
         <template v-slot:avatar>
           <q-icon class="text-center" name="warning" color="black" /> </template
-        >Shell/Python scripts on Linux/Mac need a shebang at the top of the
-        script e.g. <code>#!/bin/bash</code> or <code>#!/usr/bin/python3</code
-        ><br />Add one to get rid of this warning. Ignore if windows.
-      </q-banner>
+        >{{ $t("Shell/Python scripts on Linux/Mac need a shebang at the top of the script e.g.") }}<code>#!/bin/bash</code> or <code>#!/usr/bin/python3</code
+        ><br />{{ $t("Add one to get rid of this warning. Ignore if windows.") }}</q-banner>
       <div class="row q-pa-sm">
         <q-scroll-area
           :thumb-style="{
@@ -136,7 +134,7 @@
               :readonly="readonly"
               v-model.number="script.default_timeout"
               :label="$t('Timeout (seconds)')"
-              :rules="[(val) => val >= 5 || 'Minimum is 5']"
+              :rules="[(val) => val >= 5 || $t('Minimum is 5')]"
               hide-bottom-space
             />
             <q-input
@@ -152,11 +150,7 @@
               :label="$t('Run As User (Windows only)')"
             >
               <q-tooltip
-                >Setting this value on the script model will always override any
-                'Run As User' checkboxes in the UI and force this script to
-                always be run in the context of the logged in user. If no user
-                is logged in, the script will run as SYSTEM.
-              </q-tooltip>
+                >{{ $t("Setting this value on the script model will always override any 'Run As User' checkboxes in the UI and force this script to always be run in the context of the logged in user. If no user is logged in, the script will run as SYSTEM.") }}</q-tooltip>
             </q-checkbox>
           </div>
         </q-scroll-area>
@@ -211,12 +205,9 @@
                 transition-hide="fade"
               >
                 <div>
-                  <strong>Runs on Tactical RMM local Linux Server.</strong
-                  ><br />
-                  Only available interpreters or frameworks will be used.<br />
-                  <em>Example:</em> PowerShell scripts require PowerShell to be
-                  installed on the system.
-                </div>
+                  <strong>{{ $t("Runs on Tactical RMM local Linux Server.") }}</strong
+                  ><br />{{ $t("Only available interpreters or frameworks will be used.") }}<br />
+                  <em>{{ $t("Example:") }}</em>{{ $t("PowerShell scripts require PowerShell to be installed on the system.") }}</div>
               </q-tooltip>
             </q-btn>
           </template>
@@ -287,6 +278,7 @@ import type { Script } from "@/types/scripts";
 // static data
 import { shellOptions } from "@/composables/scripts";
 import { envVarsLabel } from "@/constants/constants";
+import { t } from "@/i18n";
 
 // props
 const props = withDefaults(
@@ -353,7 +345,7 @@ const title = computed(() => {
         ? `Copying ${script.name}`
         : `Editing ${script.name}`;
   } else {
-    return "Adding new script";
+    return t("Adding new script");
   }
 });
 
@@ -400,8 +392,7 @@ async function submit() {
 
 function openTestScriptModal(ctx: string) {
   if (ctx === "server" && !script.script_body.startsWith("#!")) {
-    notifyError(
-      "A shebang is required at the top of the script to specify the interpreter's path. Please ensure your script begins with a shebang line.",
+    notifyError(t("A shebang is required at the top of the script to specify the interpreter's path. Please ensure your script begins with a shebang line."),
       7000,
     );
     return;
@@ -473,7 +464,7 @@ function unloadEditor() {
 
 function generateScriptOpenAI() {
   $q.dialog({
-    title: "Ask ChatGPT what you need!",
+    title: t("Ask ChatGPT what you need!"),
     prompt: {
       model: `${lang.value} code that `,
       type: "text",
@@ -494,7 +485,7 @@ const edited = ref(false);
 function closeEditor() {
   if (edited.value)
     $q.dialog({
-      title: "You have unsaved changes. Are you sure you want to close?",
+      title: t("You have unsaved changes. Are you sure you want to close?"),
       cancel: true,
       ok: true,
     }).onOk(async () => {

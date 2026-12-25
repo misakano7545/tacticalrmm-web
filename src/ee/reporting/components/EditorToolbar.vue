@@ -301,6 +301,7 @@ import { convertCamelCase } from "@/utils/format";
 // types
 import { ReportDataQuery, ReportTemplateType } from "../types/reporting";
 import { notifyWarning, notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // props
 const props = defineProps<{
@@ -415,7 +416,7 @@ function insertDataQuery() {
     component: DataQuerySelect,
   }).onOk((dataQuery: ReportDataQuery) => {
     _saveDataSourcesInTemplate(dataQuery);
-    notifySuccess(`${dataQuery.name} was saved successfully in template`);
+    notifySuccess( t("{0} was saved successfully in template", [dataQuery.name]));
   });
 }
 
@@ -423,7 +424,7 @@ function editDataQuery() {
   const dataSources = _getDataSourcesInTemplate();
 
   if (!dataSources) {
-    notifyWarning("No data sources exist in template variables");
+    notifyWarning(t("No data sources exist in template variables"));
     return;
   }
 
@@ -441,7 +442,7 @@ function editDataQuery() {
       },
     }).onOk((dataQuery: ReportDataQuery) => {
       _saveDataSourcesInTemplate(dataQuery, false);
-      notifySuccess(`${dataQuery.name} was saved successfully in template`);
+      notifySuccess( t("{0} was saved successfully in template", [dataQuery.name]));
     });
   });
 }

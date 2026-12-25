@@ -26,7 +26,7 @@
           :rules="destinationRules"
           @keyup.enter="onSubmit"
         />
-        <div class="text-body2 q-pt-sm">If a file already exists:</div>
+        <div class="text-body2 q-pt-sm">{{ $t("If a file already exists:") }}</div>
         <q-option-group
           v-model="conflictPolicy"
           dense
@@ -59,6 +59,7 @@ import {
   defaultExtractDestination,
   extractDestinationRule,
 } from "@/utils/filebrowser";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   modelValue: boolean;
@@ -78,8 +79,8 @@ const emit = defineEmits<{
 }>();
 
 const conflictOptions = [
-  { label: "Skip existing files", value: "skip" },
-  { label: "Replace existing files", value: "replace" },
+  { label: t("Skip existing files"), value: "skip" },
+  { label: t("Replace existing files"), value: "replace" },
 ];
 
 const destInputRef = ref<InstanceType<typeof QInput> | null>(null);

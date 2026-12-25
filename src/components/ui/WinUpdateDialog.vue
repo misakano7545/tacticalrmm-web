@@ -6,7 +6,7 @@
       </q-card-section>
       <q-card-section>
         <div>
-          <strong>Categories:</strong>
+          <strong>{{ $t("Categories:") }}</strong>
           {{ categories.join(", ") }}
         </div>
         <div class="q-mt-md">

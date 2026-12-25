@@ -15,8 +15,7 @@ For details, see: https://license.tacticalrmm.com/ee
           push
           icon="refresh"
           @click="getReportDataQueries"
-        />Data Queries
-        <q-space />
+        />{{ $t("Data Queries") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -122,11 +121,12 @@ import ReportDataQueryForm from "./ReportDataQueryForm.vue";
 
 // type imports
 import type { ReportDataQuery } from "../types/reporting";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
@@ -165,11 +165,11 @@ function openEditDataQuery(dataQuery: ReportDataQuery) {
 
 function deleteDataQuery(dataQuery: ReportDataQuery) {
   $q.dialog({
-    title: `Delete Data Query: ${dataQuery.name}?`,
+    title:  t("Delete Data Query: {0}?", [dataQuery.name]),
     message:
-      "If this query is in use you will need to change it in every report template",
+      t("If this query is in use you will need to change it in every report template"),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(() => {
     deleteReportDataQuery(dataQuery.id);
   });

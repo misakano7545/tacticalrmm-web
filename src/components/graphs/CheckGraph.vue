@@ -48,10 +48,10 @@
         style="white-space: pre-wrap; word-break: break-all"
       >
         <template v-if="check.check_type === 'script'">
-          <div>Return Code: {{ hoveredResults.retcode }}</div>
-          <div>Std Out: {{ hoveredResults.stdout }}</div>
-          <div>Err Out: {{ hoveredResults.stderr }}</div>
-          <div>Execution Time: {{ hoveredResults.execution_time }}</div>
+          <div>{{ $t("Return Code: {0}", [hoveredResults.retcode]) }}</div>
+          <div>{{ $t("Std Out: {0}", [hoveredResults.stdout]) }}</div>
+          <div>{{ $t("Err Out: {0}", [hoveredResults.stderr]) }}</div>
+          <div>{{ $t("Execution Time: {0}", [hoveredResults.execution_time]) }}</div>
         </template>
         <div v-else>{{ hoveredResults }}</div>
       </div>
@@ -60,6 +60,7 @@
 </template>
 <script>
 import VueApexCharts from "vue3-apexcharts";
+import { t } from "@/i18n";
 
 export default {
   name: "CheckGraph",
@@ -77,10 +78,10 @@ export default {
       hoveredIndex: null,
       timeFilter: 1,
       timeFilterOptions: [
-        { value: 1, label: "Last 24 Hours" },
-        { value: 7, label: "Last 7 Days" },
-        { value: 30, label: "Last 30 Days" },
-        { value: 0, label: "Everything" },
+        { value: 1, label: t("Last 24 Hours") },
+        { value: 7, label: t("Last 7 Days") },
+        { value: 30, label: t("Last 30 Days") },
+        { value: 0, label: t("Everything") },
       ],
       chartOptions: {
         tooltip: {
@@ -142,11 +143,11 @@ export default {
       return point && point.results != null ? point.results : null;
     },
     seriesName() {
-      if (this.check.check_type === "cpuload") return "CPU Load";
-      else if (this.check.check_type === "memory") return "Memory Usage";
+      if (this.check.check_type === "cpuload") return t("CPU Load");
+      else if (this.check.check_type === "memory") return t("Memory Usage");
       else if (this.check.check_type === "diskspace")
-        return "Disk Space Remaining";
-      else if (this.check.check_type === "script") return "Script Results";
+        return t("Disk Space Remaining");
+      else if (this.check.check_type === "script") return t("Script Results");
       else if (this.check.check_type === "eventlog") return "Status";
       else if (this.check.check_type === "winsvc") return "Status";
       else if (this.check.check_type === "ping") return "Status";
@@ -216,7 +217,7 @@ export default {
               color: "#FFF",
               background: "#C10015",
             },
-            text: "Error Threshold",
+            text: t("Error Threshold"),
           },
         });
       }
@@ -235,7 +236,7 @@ export default {
               color: "#FFF",
               background: "#ff9800",
             },
-            text: "Warning Threshold",
+            text: t("Warning Threshold"),
           },
         });
       }

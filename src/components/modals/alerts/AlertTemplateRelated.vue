@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialog" @hide="onHide">
     <q-card style="width: 60vw">
-      <q-bar>
-        Assigned to {{ template.name }}
-        <q-space />
+      <q-bar>{{ $t("Assigned to {0}", [template.name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>

@@ -17,7 +17,7 @@
       v-model:pagination="pagination"
       :loading="loading"
       :rows-per-page-options="[0]"
-      no-data-label="No tasks"
+      :no-data-label="$t('No tasks')"
     >
       <template v-slot:top>
         <q-btn
@@ -158,10 +158,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -185,10 +182,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -212,10 +206,7 @@
               disable
               dense
             >
-              <q-tooltip>
-                Setting is overridden by alert template:
-                {{ props.row.alert_template.name }}
-              </q-tooltip>
+              <q-tooltip>{{ $t("Setting is overridden by alert template: {0}", [props.row.alert_template.name]) }}</q-tooltip>
             </q-checkbox>
 
             <q-checkbox
@@ -249,7 +240,7 @@
               name="check"
             >
               <q-tooltip
-                >The task updates a custom field on the agent</q-tooltip
+                >{{ $t("The task updates a custom field on the agent") }}</q-tooltip
               >
             </q-icon>
           </q-td>
@@ -300,16 +291,16 @@
           >
           <!-- sync status -->
           <q-td v-if="props.row.task_result.sync_status === 'notsynced'"
-            >Will sync on next agent checkin</q-td
+            >{{ $t("Will sync on next agent checkin") }}</q-td
           >
           <q-td v-else-if="props.row.task_result.sync_status === 'synced'"
-            >Synced with agent</q-td
+            >{{ $t("Synced with agent") }}</q-td
           >
           <q-td
             v-else-if="props.row.task_result.sync_status === 'pendingdeletion'"
-            >Pending deletion on agent</q-td
+            >{{ $t("Pending deletion on agent") }}</q-td
           >
-          <q-td v-else>Waiting for task creation on agent</q-td>
+          <q-td v-else>{{ $t("Waiting for task creation on agent") }}</q-td>
           <q-td
             v-if="
               props.row.task_result.retcode !== null ||
@@ -324,11 +315,11 @@
               >output</span
             >
           </q-td>
-          <q-td v-else>Awaiting output</q-td>
+          <q-td v-else>{{ $t("Awaiting output") }}</q-td>
           <q-td v-if="props.row.task_result.last_run">{{
             formatDate(props.row.task_result.last_run)
           }}</q-td>
-          <q-td v-else>Has not run yet</q-td>
+          <q-td v-else>{{ $t("Has not run yet") }}</q-td>
           <q-td
             >{{ truncateText(props.row.schedule, 70) }}
             <q-tooltip v-if="props.row.schedule.length > 70">{{
@@ -362,6 +353,7 @@ import { truncateText } from "@/utils/format";
 // ui imports
 import AutomatedTaskForm from "@/components/tasks/AutomatedTaskForm.vue";
 import ScriptOutput from "@/components/checks/ScriptOutput.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
@@ -372,44 +364,44 @@ const columns = [
   { name: "policystatus", align: "left" },
   {
     name: "collector",
-    label: "Collector",
+    label: t("Collector"),
     field: "custom_field",
     align: "left",
     sortable: true,
   },
   { name: "status", align: "left" },
-  { name: "name", label: "Name", field: "name", align: "left", sortable: true },
+  { name: "name", label: t("Name"), field: "name", align: "left", sortable: true },
   {
     name: "sync_status",
-    label: "Sync Status",
+    label: t("Sync Status"),
     field: "sync_status",
     align: "left",
     sortable: true,
   },
   {
     name: "moreinfo",
-    label: "More Info",
+    label: t("More Info"),
     field: "more_info",
     align: "left",
     sortable: true,
   },
   {
     name: "datetime",
-    label: "Last Run Time",
+    label: t("Last Run Time"),
     field: "last_run",
     align: "left",
     sortable: true,
   },
   {
     name: "schedule",
-    label: "Schedule",
+    label: t("Schedule"),
     field: "schedule",
     align: "left",
     sortable: true,
   },
   {
     name: "assignedcheck",
-    label: "Assigned Check",
+    label: t("Assigned Check"),
     field: "assigned_check",
     align: "left",
     sortable: true,
@@ -475,8 +467,8 @@ export default {
       if (task.policy) return;
 
       $q.dialog({
-        title: "Are you sure?",
-        message: `Delete ${task.name} task`,
+        title: t("Are you sure?"),
+        message:  t("Delete {0} task", [task.name]),
         cancel: true,
         persistent: true,
       }).onOk(async () => {
@@ -494,13 +486,13 @@ export default {
 
     async function runWinTask(task) {
       if (!task.enabled) {
-        notifyError("Task cannot be run when it's disabled. Enable it first.");
+        notifyError(t("Task cannot be run when it's disabled. Enable it first."));
         return;
       }
 
       $q.dialog({
-        title: "Are you sure?",
-        message: `Run ${task.name} task`,
+        title: t("Are you sure?"),
+        message:  t("Run {0} task", [task.name]),
         cancel: true,
         persistent: true,
       }).onOk(async () => {

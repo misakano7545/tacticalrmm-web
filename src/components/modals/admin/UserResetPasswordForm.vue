@@ -3,12 +3,12 @@
     <q-card style="width: 60vw">
       <q-form ref="form" @submit="onSubmit">
         <q-card-section class="row items-center">
-          <div class="text-h6">{{ user.username }} Password Reset</div>
+          <div class="text-h6">{{ $t("{0} Password Reset", [user.username]) }}</div>
           <q-space />
           <q-btn icon="close" flat round dense v-close-popup />
         </q-card-section>
         <q-card-section class="row">
-          <div class="col-2">New Password:</div>
+          <div class="col-2">{{ $t("New Password:") }}</div>
           <div class="col-10">
             <q-input
               outlined
@@ -37,6 +37,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "UserResetPasswordForm",
@@ -62,7 +63,7 @@ export default {
         .then(() => {
           this.onOk();
           this.$q.loading.hide();
-          this.notifySuccess("User Password Reset!");
+          this.notifySuccess(t("User Password Reset!"));
         })
         .catch(() => {
           this.$q.loading.hide();

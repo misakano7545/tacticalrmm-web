@@ -9,6 +9,7 @@ import type { User } from "@/types/accounts";
 import type { Check } from "@/types/checks";
 import { CustomField, CustomFieldValue } from "@/types/core/customfields";
 import { URLAction } from "@/types/core/urlactions";
+import { t } from "@/i18n";
 
 // dropdown options formatting
 export interface SelectOptionCategory {
@@ -98,7 +99,7 @@ export function formatScriptOptions(data: Script[]): Option[] {
   let hasUnassigned = false;
 
   data.forEach((script) => {
-    const category = script.category || "Unassigned";
+    const category = script.category || t("Unassigned");
     if (!script.category) hasUnassigned = true;
 
     if (!categoryMap.has(category)) {
@@ -308,17 +309,17 @@ export function getTimeLapse(unixtime: number) {
   const msPerYear = msPerDay * 365;
   const elapsed = current - previous;
   if (elapsed < msPerMinute) {
-    return Math.round(elapsed / 1000) + " seconds ago";
+    return Math.round(elapsed / 1000) + t(" seconds ago");
   } else if (elapsed < msPerHour) {
-    return Math.round(elapsed / msPerMinute) + " minutes ago";
+    return Math.round(elapsed / msPerMinute) + t(" minutes ago");
   } else if (elapsed < msPerDay) {
-    return Math.round(elapsed / msPerHour) + " hours ago";
+    return Math.round(elapsed / msPerHour) + t(" hours ago");
   } else if (elapsed < msPerMonth) {
-    return Math.round(elapsed / msPerDay) + " days ago";
+    return Math.round(elapsed / msPerDay) + t(" days ago");
   } else if (elapsed < msPerYear) {
-    return Math.round(elapsed / msPerMonth) + " months ago";
+    return Math.round(elapsed / msPerMonth) + t(" months ago");
   } else {
-    return Math.round(elapsed / msPerYear) + " years ago";
+    return Math.round(elapsed / msPerYear) + t(" years ago");
   }
 }
 
@@ -396,7 +397,7 @@ export function convertMemoryToPercent(percent: number, memory: number) {
 // convert time period(str) to seconds(int) (3h -> 10800) used for comparing time intervals
 export function convertPeriodToSeconds(period: string) {
   if (!validateTimePeriod(period)) {
-    console.error("Time Period is invalid");
+    console.error(t("Time Period is invalid"));
     return 0;
   }
 

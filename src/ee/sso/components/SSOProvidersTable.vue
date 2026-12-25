@@ -19,7 +19,7 @@ For details, see: https://license.tacticalrmm.com/ee
         :disable="!ssoSettings.sso_enabled"
       >
         <q-tooltip v-if="!ssoSettings.sso_enabled" class="text-caption"
-          >Enable SSO in the settings to allow adding a provider.</q-tooltip
+          >{{ $t("Enable SSO in the settings to allow adding a provider.") }}</q-tooltip
         >
       </q-btn>
     </div>
@@ -35,7 +35,7 @@ For details, see: https://license.tacticalrmm.com/ee
       hide-pagination
       virtual-scroll
       :rows-per-page-options="[0]"
-      no-data-label="No OIDC Providers added yet"
+      :no-data-label="$t('No OIDC Providers added yet')"
       :loading="loading"
     >
       <template v-slot:top>
@@ -102,7 +102,7 @@ For details, see: https://license.tacticalrmm.com/ee
                   <q-icon name="description" />
                 </q-item-section>
                 <q-item-section
-                  >Copy Authorized JavaScript origin</q-item-section
+                  >{{ $t("Copy Authorized JavaScript origin") }}</q-item-section
                 >
               </q-item>
 
@@ -162,6 +162,7 @@ import SSOProvidersForm from "@/ee/sso/components/SSOProvidersForm.vue";
 // types
 import { type SSOProvider, SSOSettingsType } from "@/ee/sso/types/sso";
 import SSOSettings from "@/ee/sso/components/SSOSettings.vue";
+import { t } from "@/i18n";
 
 // setup quasar
 const $q = useQuasar();
@@ -176,35 +177,35 @@ const ssoSettings = ref({} as SSOSettingsType);
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "server_url",
-    label: "Server Url",
+    label: t("Server Url"),
     field: "server_url",
     align: "left",
     sortable: true,
   },
   {
     name: "client_id",
-    label: "Client ID",
+    label: t("Client ID"),
     field: "client_id",
     align: "left",
     sortable: true,
   },
   {
     name: "callback_url",
-    label: "Callback URL",
+    label: t("Callback URL"),
     field: "callback_url",
     align: "left",
     sortable: false,
   },
   {
     name: "javascript_origin_url",
-    label: "Javascript Origin URL",
+    label: t("Javascript Origin URL"),
     field: "javascript_origin_url",
     align: "left",
     sortable: false,
@@ -252,15 +253,15 @@ function editSSOProvider(provider: SSOProvider) {
 
 function deleteSSOProvider(provider: SSOProvider) {
   $q.dialog({
-    title: `Delete SSO Provider: ${provider.name}?`,
+    title:  t("Delete SSO Provider: {0}?", [provider.name]),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(async () => {
     loading.value = true;
     try {
       await removeSSOProvider(provider.id);
       await getSSOProviders();
-      notifySuccess(`SSO Provider: ${provider.name} was deleted!`);
+      notifySuccess( t("SSO Provider: {0} was deleted!", [provider.name]));
     } catch (e) {
       console.error(e);
     }
@@ -270,7 +271,7 @@ function deleteSSOProvider(provider: SSOProvider) {
 
 function getCallbackURL(url: string) {
   copyToClipboard(url).then(() => {
-    notifySuccess("URL copied!");
+    notifySuccess(t("URL copied!"));
   });
 }
 

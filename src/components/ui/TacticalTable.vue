@@ -42,6 +42,7 @@ export default defineComponent({
 <script setup lang="ts">
 import { ref } from "vue";
 import { type QTableColumn } from "quasar";
+import { t } from "@/i18n";
 const props = withDefaults(
   defineProps<{
     columns: QTableColumn[];
@@ -55,7 +56,7 @@ const localColumns: QTableColumn[] = Object.assign([], props.columns);
 if (props.columnSelect)
   localColumns.push({
     name: "columnSelect",
-    label: "Column Select",
+    label: t("Column Select"),
     field: "columnSelect",
   });
 const visibleColumns = ref(localColumns.map((column) => column.name));

@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialog" @hide="onHide">
     <q-card class="q-dialog-plugin" style="width: 60vw">
-      <q-bar>
-        Edit Alert Template assigned to {{ type }}
-        <q-space />
+      <q-bar>{{ $t("Edit Alert Template assigned to {0}", [type]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -18,13 +16,12 @@
             clearable
             emit-value
             map-options
-            :label="capitalize(type) + ' Alert Template'"
+            :label="capitalize(type) + $t(' Alert Template')"
           >
           </q-select>
         </q-card-section>
         <q-card-section v-else>
-          No Alert Templates have been setup. Go to Settings > Alerts Manager
-        </q-card-section>
+          No Alert Templates have been setup. Go to Settings >{{ $t("Alerts Manager") }}</q-card-section>
         <q-card-actions align="right">
           <q-btn dense flat :label="$t('Cancel')" v-close-popup />
           <q-btn
@@ -42,6 +39,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "AlertTemplateAdd",
@@ -91,13 +89,13 @@ export default {
         data = { id: this.object.id, alert_template: this.selectedTemplate };
       }
 
-      const text = this.selectedTemplate ? "assigned" : "removed";
+      const text = this.selectedTemplate ? t("assigned") : t("removed");
       this.$axios
         .put(url, data)
         .then(() => {
           this.$q.loading.hide();
           this.onOk();
-          this.notifySuccess(`Alert Template ${text} successfully!`);
+          this.notifySuccess( t("Alert Template {0} successfully!", [text]));
         })
         .catch(() => {
           this.$q.loading.hide();

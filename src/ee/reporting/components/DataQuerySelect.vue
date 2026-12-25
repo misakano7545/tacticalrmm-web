@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 400px">
-      <q-bar>
-        Data Query Select
-        <q-space />
+      <q-bar>{{ $t("Data Query Select") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -47,6 +45,7 @@ import { notifyError } from "@/utils/notify";
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 // emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -70,7 +69,7 @@ const queryOptions = computed(() => {
 
 function submit() {
   if (selectedQuery.value === null)
-    notifyError("Select a query from the dropdown");
+    notifyError(t("Select a query from the dropdown"));
   else {
     let dataQuery;
     if (props.dataSources === undefined) {

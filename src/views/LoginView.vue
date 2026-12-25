@@ -22,7 +22,7 @@
                 autocomplete="username"
                 lazy-rules
                 :rules="[
-                  (val) => (val && val.length > 0) || t('This field is required'),
+                  (val) => (val && val.length > 0) || $t('This field is required'),
                 ]"
               />
               <q-input
@@ -33,7 +33,7 @@
                 autocomplete="current-password"
                 lazy-rules
                 :rules="[
-                  (val) => (val && val.length > 0) || t('This field is required'),
+                  (val) => (val && val.length > 0) || $t('This field is required'),
                 ]"
               >
                 <template v-slot:append>
@@ -99,7 +99,7 @@
                   inputmode="numeric"
                   :rules="[
                     (val) =>
-                      (val && val.length > 0) || t('This field is required'),
+                      (val && val.length > 0) || $t('This field is required'),
                   ]"
                 />
               </q-card-section>
@@ -121,7 +121,6 @@ import { ref, reactive, onMounted } from "vue";
 import { type QForm, useQuasar } from "quasar";
 import { useAuthStore } from "@/stores/auth";
 import { useRouter } from "vue-router";
-import { useI18n } from "vue-i18n";
 import LocaleSwitcher from "@/components/LocaleSwitcher.vue";
 import {
   openSSOProviderRedirect,
@@ -131,7 +130,6 @@ import {
 
 // setup quasar
 const $q = useQuasar();
-const { t } = useI18n();
 $q.dark.set(true);
 
 // setup auth store

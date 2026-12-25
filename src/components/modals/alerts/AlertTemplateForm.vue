@@ -144,8 +144,7 @@
           <q-card flat>
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Failure Settings
-                <q-tooltip>{{ $t("The selected action will run when an alert is triggered.") }}</q-tooltip>
+                >{{ $t("Alert Failure Settings") }}<q-tooltip>{{ $t("The selected action will run when an alert is triggered.") }}</q-tooltip>
               </span>
             </div>
 
@@ -214,7 +213,7 @@
                 v-if="template.action_type !== 'rest'"
                 class="q-mb-sm"
                 dense
-                label="Failure script environment vars (press Enter after typing each key=value pair)"
+                :label="$t('Failure script environment vars (press Enter after typing each key=value pair)')"
                 filled
                 v-model="template.action_env_vars"
                 use-input
@@ -234,15 +233,14 @@
                 v-model.number="template.action_timeout"
                 dense
                 :rules="[
-                  (val) => !!val || 'Failure script timeout is required',
+                  (val) => !!val || $t('Failure script timeout is required'),
                 ]"
               />
             </q-card-section>
 
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Resolved Settings
-                <q-tooltip>{{ $t("The selected action will run when an alert is resolved.") }}</q-tooltip>
+                >{{ $t("Alert Resolved Settings") }}<q-tooltip>{{ $t("The selected action will run when an alert is resolved.") }}</q-tooltip>
               </span>
             </div>
 
@@ -310,7 +308,7 @@
                 v-if="template.resolved_action_type !== 'rest'"
                 class="q-mb-sm"
                 dense
-                label="Resolved action environment vars (press Enter after typing each key=value pair)"
+                :label="$t('Resolved action environment vars (press Enter after typing each key=value pair)')"
                 filled
                 v-model="template.resolved_action_env_vars"
                 use-input
@@ -330,18 +328,14 @@
                 v-model.number="template.resolved_action_timeout"
                 dense
                 :rules="[
-                  (val) => !!val || 'Resolved script timeout is required',
+                  (val) => !!val || $t('Resolved script timeout is required'),
                 ]"
               />
             </q-card-section>
 
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Run actions only on
-                <q-tooltip>
-                  The selected action will only run on the following types of
-                  alerts
-                </q-tooltip>
+                >{{ $t("Run actions only on") }}<q-tooltip>{{ $t("The selected action will only run on the following types of alerts") }}</q-tooltip>
               </span>
             </div>
 
@@ -374,14 +368,7 @@
           <q-card flat>
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Failure Settings
-                <q-tooltip>
-                  Select what notifications should be sent when an agent is
-                  overdue. Enabled will override the agent notification settings
-                  and always notify. Not configured will use what notification
-                  settings are configured on the agent. Disabled will override
-                  the agent notification settings and never notify.
-                </q-tooltip>
+                >{{ $t("Alert Failure Settings") }}<q-tooltip>{{ $t("Select what notifications should be sent when an agent is overdue. Enabled will override the agent notification settings and always notify. Not configured will use what notification settings are configured on the agent. Disabled will override the agent notification settings and never notify.") }}</q-tooltip>
               </span>
             </div>
             <q-card-section>
@@ -415,18 +402,14 @@
                 v-model.number="template.agent_periodic_alert_days"
                 dense
                 :rules="[
-                  (val) => val >= 0 || 'Periodic days must be 0 or greater',
+                  (val) => val >= 0 || $t('Periodic days must be 0 or greater'),
                 ]"
               />
             </q-card-section>
 
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Resolved Settings
-                <q-tooltip>
-                  Select what notifications should be sent when an overdue agent
-                  is back online.
-                </q-tooltip>
+                >{{ $t("Alert Resolved Settings") }}<q-tooltip>{{ $t("Select what notifications should be sent when an overdue agent is back online.") }}</q-tooltip>
               </span>
             </div>
             <q-card-section>
@@ -450,14 +433,7 @@
           <q-card flat>
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Failure Settings
-                <q-tooltip>
-                  Select what notifications are sent when a check fails. Enabled
-                  will override the check notification settings and always
-                  notify. Not configured will use the notification settings
-                  configured on the check. Disabled will override the check
-                  notification settings and never notify.
-                </q-tooltip>
+                >{{ $t("Alert Failure Settings") }}<q-tooltip>{{ $t("Select what notifications are sent when a check fails. Enabled will override the check notification settings and always notify. Not configured will use the notification settings configured on the check. Disabled will override the check notification settings and never notify.") }}</q-tooltip>
               </span>
             </div>
 
@@ -541,18 +517,14 @@
                 v-model.number="template.check_periodic_alert_days"
                 dense
                 :rules="[
-                  (val) => val >= 0 || 'Periodic days must be 0 or greater',
+                  (val) => val >= 0 || $t('Periodic days must be 0 or greater'),
                 ]"
               />
             </q-card-section>
 
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Resolved Settings
-                <q-tooltip>
-                  Select what notifications are sent when a failed check is
-                  resolved.
-                </q-tooltip>
+                >{{ $t("Alert Resolved Settings") }}<q-tooltip>{{ $t("Select what notifications are sent when a failed check is resolved.") }}</q-tooltip>
               </span>
             </div>
             <q-card-section>
@@ -576,14 +548,7 @@
           <q-card flat>
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Failure Settings
-                <q-tooltip>
-                  Select what notifications are sent when an automated task
-                  fails. Enabled will override the task notification settings
-                  and always notify. Not configured will use the notification
-                  settings configured on the task. Disabled will override the
-                  task notification settings and never notify.
-                </q-tooltip>
+                >{{ $t("Alert Failure Settings") }}<q-tooltip>{{ $t("Select what notifications are sent when an automated task fails. Enabled will override the task notification settings and always notify. Not configured will use the notification settings configured on the task. Disabled will override the task notification settings and never notify.") }}</q-tooltip>
               </span>
             </div>
 
@@ -667,18 +632,14 @@
                 v-model.number="template.task_periodic_alert_days"
                 dense
                 :rules="[
-                  (val) => val >= 0 || 'Periodic days must be 0 or greater',
+                  (val) => val >= 0 || $t('Periodic days must be 0 or greater'),
                 ]"
               />
             </q-card-section>
 
             <div class="q-pl-md text-subtitle1">
               <span style="text-decoration: underline; cursor: help"
-                >Alert Resolved Settings
-                <q-tooltip>
-                  Select what notifications are sent when a failed task is
-                  resolved.
-                </q-tooltip>
+                >{{ $t("Alert Resolved Settings") }}<q-tooltip>{{ $t("Select what notifications are sent when a failed task is resolved.") }}</q-tooltip>
               </span>
             </div>
             <q-card-section>
@@ -742,6 +703,7 @@ import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 
 // types
 import type { AlertTemplate, AlertSeverity } from "@/types/alerts";
+import { t } from "@/i18n";
 
 // store
 const store = useStore();
@@ -898,15 +860,15 @@ if (props.alertTemplate) {
 }
 
 const severityOptions = [
-  { label: "Error", value: "error" },
-  { label: "Warning", value: "warning" },
-  { label: "Informational", value: "info" },
+  { label: t("Error"), value: "error" },
+  { label: t("Warning"), value: "warning" },
+  { label: t("Informational"), value: "info" },
 ];
 
 const staticActionTypeOptions = [
-  { label: "Send a Web Hook", value: "rest" },
-  { label: "Run script on Agent", value: "script" },
-  { label: "Run script on TRMM Server", value: "server" },
+  { label: t("Send a Web Hook"), value: "rest" },
+  { label: t("Run script on Agent"), value: "script" },
+  { label: t("Run script on TRMM Server"), value: "server" },
 ];
 
 const actionTypeOptions = computed(() => {
@@ -930,14 +892,14 @@ const actionTypeOptions = computed(() => {
 const stepper = ref<QStepper | null>(null);
 function toggleAddEmail() {
   $q.dialog({
-    title: "Add email",
+    title: t("Add email"),
     prompt: {
       model: "",
       isValid: (val) => isValidEmail(val),
       type: "email",
     },
     cancel: true,
-    ok: { label: "Add", color: "primary" },
+    ok: { label: t("Add"), color: "primary" },
     persistent: false,
   }).onOk((data) => {
     template.email_recipients.push(data);
@@ -946,15 +908,15 @@ function toggleAddEmail() {
 
 function toggleAddSMSNumber() {
   $q.dialog({
-    title: "Add number",
+    title: t("Add number"),
     message:
-      "Use E.164 format: must have the <b>+</b> symbol and <span class='text-red'>country code</span>, followed by the <span class='text-green'>phone number</span> e.g. <b>+<span class='text-red'>1</span><span class='text-green'>2131231234</span></b>",
+      t("Use E.164 format: must have the <b>+</b> symbol and <span class='text-red'>country code</span>, followed by the <span class='text-green'>phone number</span> e.g. <b>+<span class='text-red'>1</span><span class='text-green'>2131231234</span></b>"),
     prompt: {
       model: "",
     },
     html: true,
     cancel: true,
-    ok: { label: "Add", color: "primary" },
+    ok: { label: t("Add"), color: "primary" },
     persistent: false,
   }).onOk((data: string) => {
     template.text_recipients.push(data);
@@ -976,7 +938,7 @@ const loading = ref(false);
 async function onSubmit() {
   // TODO rework this ghetto form validation
   if (!template.name) {
-    notifyError("Name needs to be set");
+    notifyError(t("Name needs to be set"));
     return;
   }
 
@@ -985,7 +947,7 @@ async function onSubmit() {
   if (props.alertTemplate) {
     try {
       await saveAlertTemplate(template.id, template);
-      notifySuccess("Alert Template edited!");
+      notifySuccess(t("Alert Template edited!"));
       onDialogOK();
     } catch {
     } finally {
@@ -994,7 +956,7 @@ async function onSubmit() {
   } else {
     try {
       await addAlertTemplate(template);
-      notifySuccess("Alert Template edited!");
+      notifySuccess(t("Alert Template edited!"));
       onDialogOK();
     } catch {
     } finally {

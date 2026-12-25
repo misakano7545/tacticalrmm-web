@@ -15,8 +15,7 @@ For details, see: https://license.tacticalrmm.com/ee
           push
           icon="refresh"
           @click="getReportSchedules"
-        />Report Schedules
-        <q-space />
+        />{{ $t("Report Schedules") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -133,18 +132,19 @@ import { formatDate, capitalize } from "@/utils/format";
 import { useSharedReportSchedules } from "../api/reporting";
 import ReportScheduleForm from "./ReportScheduleForm.vue";
 import type { ReportSchedule } from "../types/reporting";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "enabled",
-    label: "Enabled",
+    label: t("Enabled"),
     field: "enabled",
     align: "left",
     sortable: true,
@@ -152,14 +152,14 @@ const columns: QTableColumn[] = [
   },
   {
     name: "report_template_name",
-    label: "Template",
+    label: t("Template"),
     field: "report_template_name",
     align: "left",
     sortable: true,
   },
   {
     name: "format",
-    label: "Format",
+    label: t("Format"),
     field: "format",
     align: "left",
     sortable: true,
@@ -167,14 +167,14 @@ const columns: QTableColumn[] = [
   },
   {
     name: "schedule_name",
-    label: "Schedule",
+    label: t("Schedule"),
     field: "schedule_name",
     align: "left",
     sortable: true,
   },
   {
     name: "email_recipients",
-    label: "Recipients",
+    label: t("Recipients"),
     field: "email_recipients",
     align: "left",
     sortable: false,
@@ -182,7 +182,7 @@ const columns: QTableColumn[] = [
   },
   {
     name: "send_report_email",
-    label: "Send Email",
+    label: t("Send Email"),
     field: "send_report_email",
     align: "center",
     sortable: true,
@@ -190,7 +190,7 @@ const columns: QTableColumn[] = [
   },
   {
     name: "last_run",
-    label: "Last Run",
+    label: t("Last Run"),
     field: "last_run",
     align: "center",
     sortable: true,
@@ -243,11 +243,11 @@ function runSchedule(schedule: ReportSchedule) {
 
 function deleteSchedule(schedule: ReportSchedule) {
   $q.dialog({
-    title: `Delete Schedule ${schedule.name}?`,
-    message: "This action cannot be undone.",
+    title:  t("Delete Schedule {0}?", [schedule.name]),
+    message: t("This action cannot be undone."),
     cancel: true,
     color: "primary",
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(() => {
     deleteReportSchedule(schedule.id);
   });

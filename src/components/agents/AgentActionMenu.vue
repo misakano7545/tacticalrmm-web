@@ -5,7 +5,7 @@
       <q-item-section side>
         <q-icon size="xs" name="fas fa-edit" />
       </q-item-section>
-      <q-item-section>Edit {{ agent.hostname }}</q-item-section>
+      <q-item-section>{{ $t("Edit {0}", [agent.hostname]) }}</q-item-section>
     </q-item>
     <!-- agent pending actions -->
     <q-item clickable v-close-popup @click="showPendingActionsModal(agent)">
@@ -275,6 +275,7 @@ import SendCommand from "@/components/modals/agents/SendCommand.vue";
 import RunScript from "@/components/modals/agents/RunScript.vue";
 import IntegrationsContextMenu from "@/components/ui/IntegrationsContextMenu.vue";
 import ConfirmYesDialog from "@/components/agents/ConfirmYesDialog.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "AgentActionMenu",
@@ -374,9 +375,7 @@ export default {
       try {
         await editAgent(agent.agent_id, data);
         notifySuccess(
-          `Maintenance mode was ${
-            agent.maintenance_mode ? "disabled" : "enabled"
-          } on ${agent.hostname}`,
+           t("Maintenance mode was {0} on {1}", [agent.maintenance_mode ? t("disabled") : t("enabled"), agent.hostname]),
         );
         store.commit("setRefreshSummaryTab", true);
         refreshDashboard();
@@ -388,7 +387,7 @@ export default {
     async function runPatchStatusScan(agent) {
       try {
         await runAgentUpdateScan(agent.agent_id);
-        notifySuccess(`Scan will be run shortly on ${agent.hostname}`);
+        notifySuccess( t("Scan will be run shortly on {0}", [agent.hostname]));
       } catch (e) {
         console.error(e);
       }
@@ -432,14 +431,14 @@ export default {
 
     function launchWebVNC(agent_id) {
       $q.dialog({
-        title: "VNC Server Port",
-        message: "Enter the VNC server port:",
+        title: t("VNC Server Port"),
+        message: t("Enter the VNC server port:"),
         prompt: {
           model: "5900",
           type: "text",
         },
         cancel: true,
-        ok: { label: "Launch", color: "primary" },
+        ok: { label: t("Launch"), color: "primary" },
         persistent: true,
       }).onOk((port) => {
         runWebVNC(agent_id, port);
@@ -448,15 +447,15 @@ export default {
 
     function rebootNow(agent) {
       $q.dialog({
-        title: "Are you sure?",
-        message: `Reboot ${agent.hostname} now`,
+        title: t("Are you sure?"),
+        message:  t("Reboot {0} now", [agent.hostname]),
         cancel: true,
         persistent: true,
       }).onOk(async () => {
         $q.loading.show();
         try {
           await agentRebootNow(agent.agent_id);
-          notifySuccess(`${agent.hostname} will now be restarted`);
+          notifySuccess( t("{0} will now be restarted", [agent.hostname]));
           $q.loading.hide();
         } catch (e) {
           $q.loading.hide();
@@ -471,7 +470,7 @@ export default {
         componentProps: {
           hostname: agent.hostname,
           actionVerb: "shutdown",
-          title: "Confirm Shutdown",
+          title: t("Confirm Shutdown"),
           okLabel: "Shutdown",
           okColor: "negative",
         },
@@ -479,7 +478,7 @@ export default {
         $q.loading.show();
         try {
           await agentShutdown(agent.agent_id);
-          notifySuccess(`${agent.hostname} will now be shutdown`);
+          notifySuccess( t("{0} will now be shutdown", [agent.hostname]));
           $q.loading.hide();
         } catch (e) {
           $q.loading.hide();
@@ -514,12 +513,10 @@ export default {
         $q.loading.hide();
         if (data.status === "offline") {
           $q.dialog({
-            title: "Agent offline",
-            message: `${agent.hostname} cannot be contacted.
-                  Would you like to continue with the uninstall?
-                  If so, the agent will need to be manually uninstalled from the computer.`,
-            cancel: { label: "No", color: "negative" },
-            ok: { label: "Yes", color: "positive" },
+            title: t("Agent offline"),
+            message:  t("{0} cannot be contacted. Would you like to continue with the uninstall? If so, the agent will need to be manually uninstalled from the computer.", [agent.hostname]),
+            cancel: { label: t("No"), color: "negative" },
+            ok: { label: t("Yes"), color: "positive" },
             persistent: true,
           })
             .onOk(() => deleteAgent(agent))
@@ -529,7 +526,7 @@ export default {
         } else if (data.status === "online") {
           deleteAgent(agent);
         } else {
-          notifyError("Something went wrong");
+          notifyError(t("Something went wrong"));
         }
       } catch (e) {
         $q.loading.hide();
@@ -543,7 +540,7 @@ export default {
         componentProps: {
           hostname: agent.hostname,
           actionVerb: "deletion",
-          title: "Confirm Deletion",
+          title: t("Confirm Deletion"),
           okLabel: "Uninstall",
           okColor: "negative",
         },

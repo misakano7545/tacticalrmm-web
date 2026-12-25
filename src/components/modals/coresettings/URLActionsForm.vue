@@ -115,6 +115,7 @@ import { URLAction, URLActionType } from "@/types/core/urlactions";
 import TestURLAction from "@/components/modals/coresettings/TestURLAction.vue";
 
 import * as monaco from "monaco-editor";
+import { t } from "@/i18n";
 
 // define emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -167,7 +168,7 @@ async function submit() {
       ? await editURLAction(localAction.id, localAction)
       : await saveURLAction(localAction);
     onDialogOK();
-    notifySuccess("Url Action was edited!");
+    notifySuccess(t("Url Action was edited!"));
   } catch (e) {}
 
   $q.loading.hide();

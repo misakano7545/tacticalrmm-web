@@ -77,7 +77,7 @@
               aria-atomic="true"
             >
               <q-spinner color="primary" size="16px" aria-hidden="true" />
-              <span>Loading more…</span>
+              <span>{{ $t("Loading more…") }}</span>
             </div>
           </q-td>
         </q-tr>
@@ -187,7 +187,7 @@
             <q-item-section avatar>
               <q-icon name="unarchive" size="18px" />
             </q-item-section>
-            <q-item-section>Extract to…</q-item-section>
+            <q-item-section>{{ $t("Extract to…") }}</q-item-section>
           </q-item>
 
           <q-item clickable v-close-popup @click="emit('rename', menuRow!)">
@@ -266,9 +266,7 @@
         />
         <div class="drop-target__title">{{ dropTitle }}</div>
         <template v-if="!dropRejected">
-          <div class="drop-target__dest">
-            Uploading to
-            <span class="drop-target__leaf">{{ destinationLeaf }}</span>
+          <div class="drop-target__dest">{{ $t("Uploading to") }}<span class="drop-target__leaf">{{ destinationLeaf }}</span>
           </div>
           <div
             v-if="currentPath"
@@ -322,6 +320,7 @@ import {
   FILE_BROWSER_ROW_HEIGHT_PX,
 } from "@/constants/filebrowser";
 import type { FileBrowserItem } from "@/types/filebrowser";
+import { t } from "@/i18n";
 
 type FileBrowserTableRoot = HTMLElement | {
   $el?: HTMLElement;
@@ -395,9 +394,9 @@ const footerLabel = computed(() => {
       return `${loaded.toLocaleString()} matches loaded`;
     }
     if (total != null && total > 0) {
-      return total === 1 ? "1 match" : `${total.toLocaleString()} matches`;
+      return total === 1 ? t("1 match") : `${total.toLocaleString()} matches`;
     }
-    return loaded === 1 ? "1 match" : `${loaded.toLocaleString()} matches`;
+    return loaded === 1 ? t("1 match") : `${loaded.toLocaleString()} matches`;
   }
 
   if (loaded <= 0 && props.rows.length === 0) return "";
@@ -410,7 +409,7 @@ const footerLabel = computed(() => {
   }
 
   const count = total != null && total > 0 ? total : loaded;
-  return count === 1 ? "1 item" : `${count.toLocaleString()} items`;
+  return count === 1 ? t("1 item") : `${count.toLocaleString()} items`;
 });
 
 const emit = defineEmits<{
@@ -612,9 +611,9 @@ const dropTitle = computed(() =>
 
 const dropRegionLabel = computed(() => {
   if (!props.dropEnabled) {
-    return "File list";
+    return t("File list");
   }
-  return "File list. Drop files here to upload, or use the Upload button.";
+  return t("File list. Drop files here to upload, or use the Upload button.");
 });
 
 function nameHighlightParts(name: string) {

@@ -18,7 +18,7 @@
           </q-card-section>
           <q-form @submit.prevent="finish">
             <q-card-section>
-              <div>Add Client:</div>
+              <div>{{ $t("Add Client:") }}</div>
               <q-input
                 dense
                 outlined
@@ -31,7 +31,7 @@
               </q-input>
             </q-card-section>
             <q-card-section>
-              <div>Add Site:</div>
+              <div>{{ $t("Add Site:") }}</div>
               <q-input
                 dense
                 outlined
@@ -44,7 +44,7 @@
               </q-input>
             </q-card-section>
             <q-card-section>
-              <div>Default timezone for agents:</div>
+              <div>{{ $t("Default timezone for agents:") }}</div>
               <tactical-dropdown
                 filterable
                 dense
@@ -56,18 +56,12 @@
             </q-card-section>
 
             <q-card-section>
-              <div>
-                Company name:
-                <q-icon
+              <div>{{ $t("Company name:") }}<q-icon
                   name="ion-information-circle-outline"
                   size="sm"
                   class="q-ml-sm cursor-pointer"
                 >
-                  <q-tooltip class="text-caption">
-                    Adding your company name here will append it to the user's
-                    full name that appears when doing a remote control session,
-                    for example: 'John Doe - Amidaware Inc.'
-                  </q-tooltip>
+                  <q-tooltip class="text-caption">{{ $t("Adding your company name here will append it to the user's full name that appears when doing a remote control session, for example: 'John Doe - Amidaware Inc.'") }}</q-tooltip>
                 </q-icon>
               </div>
 

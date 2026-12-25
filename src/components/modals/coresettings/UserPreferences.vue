@@ -25,7 +25,7 @@
                 <div class="text-subtitle2">{{ $t("User Interface") }}</div>
                 <q-separator />
                 <q-card-section class="row">
-                  <div class="col-6">Agent double-click action:</div>
+                  <div class="col-6">{{ $t("Agent double-click action:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     map-options
@@ -43,7 +43,7 @@
                   class="row"
                   v-if="agentDblClickAction === 'urlaction'"
                 >
-                  <div class="col-6">URL Action:</div>
+                  <div class="col-6">{{ $t("URL Action:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     map-options
@@ -57,7 +57,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-6">Agent table default tab:</div>
+                  <div class="col-6">{{ $t("Agent table default tab:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     map-options
@@ -71,7 +71,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-4">Loading Bar Color:</div>
+                  <div class="col-4">{{ $t("Loading Bar Color:") }}</div>
                   <div class="col-4"></div>
                   <q-select
                     outlined
@@ -83,7 +83,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Dashboard Info Color:</div>
+                  <div class="col-2">{{ $t("Dashboard Info Color:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     outlined
@@ -106,7 +106,7 @@
                   </q-input>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Dashboard Positive Color:</div>
+                  <div class="col-2">{{ $t("Dashboard Positive Color:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     outlined
@@ -129,7 +129,7 @@
                   </q-input>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Dashboard Negative Color:</div>
+                  <div class="col-2">{{ $t("Dashboard Negative Color:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     outlined
@@ -152,7 +152,7 @@
                   </q-input>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Dashboard Warning Color:</div>
+                  <div class="col-2">{{ $t("Dashboard Warning Color:") }}</div>
                   <div class="col-2"></div>
                   <q-input
                     outlined
@@ -175,7 +175,7 @@
                   </q-input>
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Client Sort:</div>
+                  <div class="col-2">{{ $t("Client Sort:") }}</div>
                   <div class="col-2"></div>
                   <q-select
                     map-options
@@ -189,7 +189,7 @@
                   />
                 </q-card-section>
                 <q-card-section class="row">
-                  <div class="col-2">Date Format:</div>
+                  <div class="col-2">{{ $t("Date Format:") }}</div>
                   <div class="col-2"></div>
                   <q-input outlined dense v-model="date_format" class="col-8">
                     <template v-slot:after>
@@ -233,6 +233,7 @@
 import { openURL } from "quasar";
 import { loadingBarColors } from "@/mixins/data";
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "UserPreferences",
@@ -258,43 +259,43 @@ export default {
       quasar_color_url: "https://quasar.dev/style/color-palette",
       clientTreeSortOptions: [
         {
-          label: "Sort alphabetically, moving failing clients to the top",
+          label: t("Sort alphabetically, moving failing clients to the top"),
           value: "alphafail",
         },
         {
-          label: "Sort alphabetically only",
+          label: t("Sort alphabetically only"),
           value: "alpha",
         },
       ],
       agentDblClickOptions: [
         {
-          label: "Edit Agent",
+          label: t("Edit Agent"),
           value: "editagent",
         },
         {
-          label: "Take Control",
+          label: t("Take Control"),
           value: "takecontrol",
         },
         {
-          label: "Remote Background",
+          label: t("Remote Background"),
           value: "remotebg",
         },
         {
-          label: "Run URL Action",
+          label: t("Run URL Action"),
           value: "urlaction",
         },
       ],
       defaultAgentTblTabOptions: [
         {
-          label: "Servers",
+          label: t("Servers"),
           value: "server",
         },
         {
-          label: "Workstations",
+          label: t("Workstations"),
           value: "workstation",
         },
         {
-          label: "Mixed",
+          label: t("Mixed"),
           value: "mixed",
         },
       ],
@@ -322,8 +323,7 @@ export default {
           }));
 
         if (this.urlActions.length === 0) {
-          this.notifyWarning(
-            "No URL Actions configured. Go to Settings > Global Settings > URL Actions",
+          this.notifyWarning(t("No URL Actions configured. Go to Settings > Global Settings > URL Actions"),
           );
         }
       });
@@ -348,7 +348,7 @@ export default {
         this.agentDblClickAction === "urlaction" &&
         this.url_action === null
       ) {
-        this.notifyError("Select a URL Action");
+        this.notifyError(t("Select a URL Action"));
         return;
       }
       const data = {
@@ -365,7 +365,7 @@ export default {
         date_format: this.date_format,
       };
       this.$axios.patch("/accounts/users/ui/", data).then(() => {
-        this.notifySuccess("Preferences were saved!");
+        this.notifySuccess(t("Preferences were saved!"));
         this.$store.dispatch("loadTree");
         this.onOk();
       });

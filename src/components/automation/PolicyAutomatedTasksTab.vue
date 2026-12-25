@@ -40,7 +40,7 @@
         <template v-slot:no-data>
           <div class="full-width row flex-center q-gutter-sm">
             <span v-if="!selectedPolicy"
-              >Click on a policy to see the tasks</span
+              >{{ $t("Click on a policy to see the tasks") }}</span
             >
             <span v-else>{{ $t("There are no tasks added to this policy") }}</span>
           </div>
@@ -174,7 +174,7 @@
                 name="check"
               >
                 <q-tooltip
-                  >The task updates a custom field on the agent</q-tooltip
+                  >{{ $t("The task updates a custom field on the agent") }}</q-tooltip
                 >
               </q-icon>
             </q-td>
@@ -185,7 +185,7 @@
                 style="cursor: pointer; text-decoration: underline"
                 @click="showStatus(props.row)"
                 class="status-cell text-primary"
-                >See Status</span
+                >{{ $t("See Status") }}</span
               >
             </q-td>
             <q-td>{{ props.row.check_name }}</q-td>
@@ -200,6 +200,7 @@
 import mixins from "@/mixins/mixins";
 import AutomatedTaskForm from "@/components/tasks/AutomatedTaskForm.vue";
 import PolicyStatus from "@/components/automation/modals/PolicyStatus.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "PolicyAutomatedTasksTab",
@@ -217,35 +218,35 @@ export default {
         { name: "dashboardalert", field: "dashboard_alert", align: "left" },
         {
           name: "collector",
-          label: "Collector",
+          label: t("Collector"),
           field: "custom_field",
           align: "left",
           sortable: true,
         },
         {
           name: "name",
-          label: "Name",
+          label: t("Name"),
           field: "name",
           align: "left",
           sortable: true,
         },
         {
           name: "schedule",
-          label: "Schedule",
+          label: t("Schedule"),
           field: "schedule",
           align: "left",
           sortable: true,
         },
         {
           name: "status",
-          label: "More Info",
+          label: t("More Info"),
           field: "more_info",
           align: "left",
           sortable: true,
         },
         {
           name: "check_name",
-          label: "Assigned Check",
+          label: t("Assigned Check"),
           field: "check_name",
           align: "left",
           sortable: true,
@@ -320,16 +321,15 @@ export default {
     },
     runTask(task) {
       if (!task.enabled) {
-        this.notifyError(
-          "Task cannot be run when it's disabled. Enable it first.",
+        this.notifyError(t("Task cannot be run when it's disabled. Enable it first."),
         );
         return;
       }
 
       this.$q
         .dialog({
-          title: "Are you sure?",
-          message: `Run ${task.name} task`,
+          title: t("Are you sure?"),
+          message:  t("Run {0} task", [task.name]),
           cancel: true,
           persistent: true,
         })
@@ -339,8 +339,7 @@ export default {
             .post(`/automation/tasks/${task.id}/run/`)
             .then(() => {
               this.$q.loading.hide();
-              this.notifySuccess(
-                "The task was initiated on all affected agents",
+              this.notifySuccess(t("The task was initiated on all affected agents"),
               );
             })
             .catch(() => {
@@ -351,8 +350,8 @@ export default {
     deleteTask(task) {
       this.$q
         .dialog({
-          title: "Are you sure?",
-          message: `Delete ${task.name} task`,
+          title: t("Are you sure?"),
+          message:  t("Delete {0} task", [task.name]),
           cancel: true,
           persistent: true,
         })
@@ -363,7 +362,7 @@ export default {
             .then(() => {
               this.getTasks();
               this.$q.loading.hide();
-              this.notifySuccess("Task was deleted successfully");
+              this.notifySuccess(t("Task was deleted successfully"));
             })
             .catch(() => {
               this.$q.loading.hide();

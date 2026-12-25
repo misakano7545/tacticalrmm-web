@@ -25,7 +25,7 @@
           binary-state-sort
           virtual-scroll
           :rows-per-page-options="[0]"
-          no-data-label="No event logs"
+          :no-data-label="$t('No event logs')"
         >
           <template v-slot:top>
             <q-space />
@@ -60,34 +60,35 @@ import { useDialogPluginComponent } from "quasar";
 
 //ui imports
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "eventType",
-    label: "Type",
+    label: t("Type"),
     field: "eventType",
     align: "left",
     sortable: true,
   },
   {
     name: "source",
-    label: "Source",
+    label: t("Source"),
     field: "source",
     align: "left",
     sortable: true,
   },
   {
     name: "eventID",
-    label: "Event ID",
+    label: t("Event ID"),
     field: "eventID",
     align: "left",
     sortable: true,
   },
-  { name: "time", label: "Time", field: "time", align: "left", sortable: true },
+  { name: "time", label: t("Time"), field: "time", align: "left", sortable: true },
   {
     name: "message",
-    label: "Message",
+    label: t("Message"),
     field: "message",
     align: "left",
     sortable: true,

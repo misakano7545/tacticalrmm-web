@@ -56,6 +56,7 @@
 
 <script>
 import mixins from "@/mixins/mixins";
+import { t } from "@/i18n";
 
 export default {
   name: "ServerMaintenance",
@@ -66,15 +67,15 @@ export default {
       prune_tables: [],
       actions: [
         {
-          label: "Reload Nats Configuration",
+          label: t("Reload Nats Configuration"),
           value: "reload_nats",
         },
         {
-          label: "Remove Orphaned Tasks",
+          label: t("Remove Orphaned Tasks"),
           value: "rm_orphaned_tasks",
         },
         {
-          label: "Prune DB Tables",
+          label: t("Prune DB Tables"),
           value: "prune_db",
         },
       ],

@@ -44,6 +44,7 @@ export default defineComponent({
 import { ref, computed } from "vue";
 import { useStorage } from "@vueuse/core";
 import type { QTableColumn } from "quasar";
+import { t } from "@/i18n";
 
 const props = withDefaults(
   defineProps<{
@@ -57,7 +58,7 @@ const props = withDefaults(
 
 const columnSelectCol = {
   name: "columnSelect",
-  label: "Column Select",
+  label: t("Column Select"),
   field: "columnSelect",
 };
 

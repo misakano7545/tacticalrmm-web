@@ -17,8 +17,7 @@
           flat
           push
           icon="refresh"
-        />Script Snippets
-        <q-space />
+        />{{ $t("Script Snippets") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -51,7 +50,7 @@
           />
         </template>
         <template v-slot:header-cell-shell="props">
-          <q-th :props="props" auto-width> Shell </q-th>
+          <q-th :props="props" auto-width>{{ $t("Shell") }}</q-th>
         </template>
 
         <template v-slot:body="props">
@@ -160,26 +159,27 @@ import { notifySuccess } from "@/utils/notify";
 
 // ui imports
 import ScriptSnippetFormModal from "@/components/scripts/ScriptSnippetFormModal.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "shell",
-    label: "Shell",
+    label: t("Shell"),
     field: "shell",
     align: "left",
     sortable: true,
   },
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "desc",
-    label: "Description",
+    label: t("Description"),
     field: "description",
     align: "left",
     sortable: false,
@@ -209,9 +209,9 @@ export default {
 
     function deleteSnippet(snippet) {
       $q.dialog({
-        title: `Delete script snippet: ${snippet.name}?`,
+        title:  t("Delete script snippet: {0}?", [snippet.name]),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {

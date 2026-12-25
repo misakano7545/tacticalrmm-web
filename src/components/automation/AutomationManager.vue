@@ -11,8 +11,7 @@
             flat
             push
             icon="refresh"
-          />Automation Manager
-          <q-space />
+          />{{ $t("Automation Manager") }}<q-space />
           <q-btn dense flat icon="close" v-close-popup>
             <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
           </q-btn>
@@ -56,7 +55,7 @@
               binary-state-sort
               hide-pagination
               virtual-scroll
-              no-data-label="No Policies"
+              :no-data-label="$t('No Policies')"
             >
               <!-- header slots -->
               <template v-slot:header-cell-active="props">
@@ -71,8 +70,7 @@
                 <q-th :props="props" auto-width>
                   <q-icon name="security" size="1.5em">
                     <q-tooltip
-                      >Enforce Policy (Will override Agent
-                      tasks/checks)</q-tooltip
+                      >{{ $t("Enforce Policy (Will override Agent tasks/checks)") }}</q-tooltip
                     >
                   </q-icon>
                 </q-th>
@@ -206,14 +204,14 @@
                       color="primary"
                       text-color="white"
                       size="sm"
-                      >Default Server</q-chip
+                      >{{ $t("Default Server") }}</q-chip
                     >
                     <q-chip
                       v-if="props.row.default_workstation_policy"
                       color="primary"
                       text-color="white"
                       size="sm"
-                      >Default Workstation</q-chip
+                      >{{ $t("Default Workstation") }}</q-chip
                     >
                   </q-td>
                   <q-td>{{ props.row.desc }}</q-td>
@@ -321,6 +319,7 @@ import AlertTemplateAdd from "@/components/modals/alerts/AlertTemplateAdd.vue";
 import PolicyExclusions from "@/components/automation/modals/PolicyExclusions.vue";
 import PolicyChecksTab from "@/components/automation/PolicyChecksTab.vue";
 import PolicyAutomatedTasksTab from "@/components/automation/PolicyAutomatedTasksTab.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "AutomationManager",
@@ -333,52 +332,52 @@ export default {
       policies: [],
       selectedPolicy: null,
       columns: [
-        { name: "active", label: "Active", field: "active", align: "left" },
+        { name: "active", label: t("Active"), field: "active", align: "left" },
         {
           name: "enforced",
-          label: "Enforced",
+          label: t("Enforced"),
           field: "enforced",
           align: "left",
         },
         {
           name: "name",
-          label: "Name",
+          label: t("Name"),
           field: "name",
           align: "left",
           sortable: true,
         },
         {
           name: "desc",
-          label: "Description",
+          label: t("Description"),
           field: "desc",
           align: "left",
         },
         {
           name: "relations",
-          label: "Relations",
+          label: t("Relations"),
           field: "relations",
           align: "left",
         },
         {
           name: "exclusions",
-          label: "Exclusions",
+          label: t("Exclusions"),
           align: "left",
         },
         {
           name: "winupdatepolicy",
-          label: "Patch Policy",
+          label: t("Patch Policy"),
           field: "winupdatepolicy",
           align: "left",
         },
         {
           name: "alert_template",
-          label: "Alert Template",
+          label: t("Alert Template"),
           field: "alert_template",
           align: "left",
         },
         {
           name: "actions",
-          label: "Actions",
+          label: t("Actions"),
           field: "actions",
           align: "left",
         },
@@ -413,9 +412,9 @@ export default {
     deletePolicy(policy) {
       this.$q
         .dialog({
-          title: "Delete policy?",
+          title: t("Delete policy?"),
           cancel: true,
-          ok: { label: "Delete", color: "negative" },
+          ok: { label: t("Delete"), color: "negative" },
         })
         .onOk(() => {
           this.$q.loading.show();
@@ -424,7 +423,7 @@ export default {
             .then(() => {
               this.refresh();
               this.$q.loading.hide();
-              this.notifySuccess("Policy was deleted!");
+              this.notifySuccess(t("Policy was deleted!"));
               this.$store.dispatch("loadTree");
             })
             .catch(() => {
@@ -498,8 +497,8 @@ export default {
           componentProps: {
             title:
               policy.winupdatepolicy.length > 0
-                ? "Edit Patch Policy"
-                : "Add Patch Policy",
+                ? t("Edit Patch Policy")
+                : t("Add Patch Policy"),
             vuecomponent: PatchPolicyForm,
             componentProps: {
               policy: policy,
@@ -540,7 +539,7 @@ export default {
       } else if (type === "Enforced") {
         text = !policy.enforced
           ? "Policy enforced successfully"
-          : "Policy enforcement disabled";
+          : t("Policy enforcement disabled");
         data["enforced"] = !policy.enforced;
       }
 
@@ -557,12 +556,12 @@ export default {
     },
     patchPolicyText(policy) {
       return policy.winupdatepolicy.length > 0
-        ? "Modify Patch Policy"
-        : "Create Patch Policy";
+        ? t("Modify Patch Policy")
+        : t("Create Patch Policy");
     },
     alertTemplateText(policy) {
       return policy.alert_template
-        ? "Modify Alert Template"
+        ? t("Modify Alert Template")
         : "Assign Alert Template";
     },
     rowSelectedClass(id, selectedPolicy) {

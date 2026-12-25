@@ -84,7 +84,7 @@
         <template v-slot:no-data>
           <div class="full-width row flex-center q-gutter-sm">
             <span v-if="!selectedPolicy"
-              >Click on a policy to see the checks</span
+              >{{ $t("Click on a policy to see the checks") }}</span
             >
             <span v-else>{{ $t("There are no checks added to this policy") }}</span>
           </div>
@@ -199,11 +199,11 @@
                 style="cursor: pointer; text-decoration: underline"
                 @click="showPolicyStatus(props.row)"
                 class="status-cell text-primary"
-                >See Status</span
+                >{{ $t("See Status") }}</span
               >
             </q-td>
             <q-td v-if="props.row.assignedtasks.length > 1"
-              >{{ props.row.assignedtasks.length }} Tasks</q-td
+              >{{ $t("{0} Tasks", [props.row.assignedtasks.length]) }}</q-td
             >
             <q-td v-else-if="props.row.assignedtasks.length === 1">{{
               props.row.assignedtasks[0].name
@@ -227,6 +227,7 @@ import MemCheck from "@/components/checks/MemCheck.vue";
 import WinSvcCheck from "@/components/checks/WinSvcCheck.vue";
 import ScriptCheck from "@/components/checks/ScriptCheck.vue";
 import EventLogCheck from "@/components/checks/EventLogCheck.vue";
+import { t } from "@/i18n";
 
 export default {
   name: "PolicyChecksTab",
@@ -244,14 +245,14 @@ export default {
         {
           name: "desc",
           field: "readable_desc",
-          label: "Description",
+          label: t("Description"),
           align: "left",
           sortable: true,
         },
-        { name: "status", label: "Status", field: "status", align: "left" },
+        { name: "status", label: t("Status"), field: "status", align: "left" },
         {
           name: "assigned_task",
-          label: "Assigned Tasks",
+          label: t("Assigned Tasks"),
           field: "assigned_task",
           align: "left",
           sortable: true,
@@ -309,7 +310,7 @@ export default {
           this.$q.notify({
             color: color,
             icon: "fas fa-check-circle",
-            message: `${alert_type} alerts ${act}`,
+            message:  t("{0} alerts {1}", [alert_type, act]),
           });
         })
         .catch(() => {
@@ -319,8 +320,8 @@ export default {
     deleteCheck(check) {
       this.$q
         .dialog({
-          title: `Delete ${check.check_type} check?`,
-          ok: { label: "Delete", color: "negative" },
+          title:  t("Delete {0} check?", [check.check_type]),
+          ok: { label: t("Delete"), color: "negative" },
           cancel: true,
         })
         .onOk(() => {
@@ -330,7 +331,7 @@ export default {
             .then(() => {
               this.getChecks();
               this.$q.loading.hide();
-              this.notifySuccess("Check Deleted!");
+              this.notifySuccess(t("Check Deleted!"));
             })
             .catch(() => {
               this.$q.loading.hide();

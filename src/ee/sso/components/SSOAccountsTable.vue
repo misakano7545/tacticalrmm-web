@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card style="width: 60vw; max-width: 90vw; min-height: 40vh">
-      <q-bar>
-        Connected Social Accounts for {{ user.username }}
-        <q-space />
+      <q-bar>{{ $t("Connected Social Accounts for {0}", [user.username]) }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -64,32 +62,33 @@ import { formatDate } from "@/utils/format";
 
 //types
 import type { SSOAccount, SSOUser } from "../types/sso";
+import { t } from "@/i18n";
 
 const columns: QTableColumn[] = [
   {
     name: "display",
-    label: "Display Name",
+    label: t("Display Name"),
     field: "display",
     align: "left",
     sortable: true,
   },
   {
     name: "provider",
-    label: "Provider",
+    label: t("Provider"),
     field: "provider",
     align: "left",
     sortable: true,
   },
   {
     name: "last_login",
-    label: "Last Login",
+    label: t("Last Login"),
     field: "last_login",
     align: "left",
     sortable: true,
   },
   {
     name: "date_joined",
-    label: "Date Joined",
+    label: t("Date Joined"),
     field: "date_joined",
     align: "left",
     sortable: true,
@@ -119,14 +118,14 @@ const loading = ref(false);
 
 function removeSSOAccount(account: SSOAccount) {
   $q.dialog({
-    title: `Disconnect social account: ${account.display}?`,
+    title:  t("Disconnect social account: {0}?", [account.display]),
     cancel: true,
-    ok: { label: "Delete", color: "negative" },
+    ok: { label: t("Delete"), color: "negative" },
   }).onOk(async () => {
     loading.value = true;
     try {
       await disconnectSSOAccount(account.provider, account.uid);
-      notifySuccess("Social account disconnected successfully");
+      notifySuccess(t("Social account disconnected successfully"));
       if (
         auth.username === props.user.username &&
         auth.ssoLoginProvider === account.provider

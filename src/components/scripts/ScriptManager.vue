@@ -18,8 +18,7 @@
           flat
           push
           icon="refresh"
-        />Script Manager
-        <q-space />
+        />{{ $t("Script Manager") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -59,7 +58,7 @@
           flat
           no-caps
           class="q-ml-sm"
-          :label="tableView ? 'Folder View' : 'Table View'"
+          :label="tableView ? $t('Folder View') : $t('Table View')"
           :icon="tableView ? 'folder' : 'list'"
           @click="tableView = !tableView"
         />
@@ -70,8 +69,8 @@
           class="q-ml-sm"
           :label="
             showCommunityScripts
-              ? 'Hide Community Scripts'
-              : 'Show Community Scripts'
+              ? $t('Hide Community Scripts')
+              : $t('Show Community Scripts')
           "
           :icon="showCommunityScripts ? 'visibility_off' : 'visibility'"
           @click="setShowCommunityScripts(!showCommunityScripts)"
@@ -83,7 +82,7 @@
           no-caps
           class="q-ml-sm"
           :label="
-            showHiddenScripts ? 'Hide Hidden Scripts' : 'Show Hidden Scripts'
+            showHiddenScripts ? $t('Hide Hidden Scripts') : $t('Show Hidden Scripts')
           "
           :icon="showHiddenScripts ? 'visibility_off' : 'visibility'"
           @click="showHiddenScripts = !showHiddenScripts"
@@ -331,10 +330,10 @@
         </template>
 
         <template v-slot:header-cell-shell="props">
-          <q-th :props="props" auto-width> Shell </q-th>
+          <q-th :props="props" auto-width>{{ $t("Shell") }}</q-th>
         </template>
 
-        <template v-slot:no-data> No Scripts Found </template>
+        <template v-slot:no-data>{{ $t("No Scripts Found") }}</template>
         <template v-slot:body="props">
           <!-- Table View -->
           <q-tr
@@ -510,7 +509,7 @@
                   !props.row.supported_platforms ||
                   props.row.supported_platforms.length === 0
                 "
-                >All</q-badge
+                >{{ $t("All") }}</q-badge
               >
               <q-badge
                 v-else
@@ -540,7 +539,7 @@
               >
                 {{ props.row.name }}
               </q-tooltip>
-              <q-tooltip :delay="600">ID: {{ props.row.id }}</q-tooltip>
+              <q-tooltip :delay="600">{{ $t("ID: {0}", [props.row.id]) }}</q-tooltip>
             </q-td>
             <!-- args -->
             <q-td key="args" :props="props">
@@ -597,61 +596,62 @@ import ScriptSnippets from "@/components/scripts/ScriptSnippets.vue";
 import TacticalTable from "@/core/dashboard/ui/TacticalTable.vue";
 
 import trmmLogo from "@/assets/trmm_256.png";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "favorite",
-    label: "Favorites",
+    label: t("Favorites"),
     field: "favorite",
     align: "left",
     sortable: true,
   },
   {
     name: "shell",
-    label: "Shell",
+    label: t("Shell"),
     field: "shell",
     align: "left",
     sortable: true,
   },
   {
     name: "supported_platforms",
-    label: "Platforms",
+    label: t("Platforms"),
     field: "supported_platforms",
     align: "left",
     sortable: true,
   },
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
   },
   {
     name: "args",
-    label: "Default Args",
+    label: t("Default Args"),
     field: "args",
     align: "left",
     sortable: true,
   },
   {
     name: "category",
-    label: "Category",
+    label: t("Category"),
     field: "category",
     align: "left",
     sortable: true,
   },
   {
     name: "desc",
-    label: "Description",
+    label: t("Description"),
     field: "description",
     align: "left",
     sortable: false,
   },
   {
     name: "default_timeout",
-    label: "Default Timeout (seconds)",
+    label: t("Default Timeout (seconds)"),
     field: "default_timeout",
     align: "left",
     sortable: true,
@@ -692,8 +692,8 @@ export default {
     async function favoriteScript(script) {
       loading.value = true;
       const notifyText = !script.favorite
-        ? "Script was favorited!"
-        : "Script was removed as a favorite!";
+        ? t("Script was favorited!")
+        : t("Script was removed as a favorite!");
       try {
         await editScript({
           id: script.id,
@@ -709,8 +709,8 @@ export default {
     async function hideScript(script) {
       loading.value = true;
       const notifyText = !script.hidden
-        ? "Script was hidden!"
-        : "Script was unhidden!";
+        ? t("Script was hidden!")
+        : t("Script was unhidden!");
       try {
         await editScript({
           id: script.id,
@@ -725,9 +725,9 @@ export default {
 
     function deleteScript(script) {
       $q.dialog({
-        title: `Delete script: ${script.name}?`,
+        title:  t("Delete script: {0}?", [script.name]),
         cancel: true,
-        ok: { label: "Delete", color: "negative" },
+        ok: { label: t("Delete"), color: "negative" },
       }).onOk(async () => {
         loading.value = true;
         try {

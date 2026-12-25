@@ -74,19 +74,20 @@ import { fetchAgentHistory } from "@/api/agents";
 import ScriptOutput from "@/components/checks/ScriptOutput.vue";
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
 import PreDialog from "@/components/ui/PreDialog.vue";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "time",
-    label: "Time",
+    label: t("Time"),
     field: "time",
     align: "left",
     sortable: true,
   },
   {
     name: "type",
-    label: "Action",
+    label: t("Action"),
     field: "type",
     align: "left",
     sortable: true,
@@ -94,7 +95,7 @@ const columns = [
   },
   /* {
     name: "status",
-    label: "Status",
+    label: t("Status"),
     field: "status",
     align: "left",
     sortable: true,
@@ -102,7 +103,7 @@ const columns = [
   }, */
   {
     name: "command",
-    label: "Script/Command",
+    label: t("Script/Command"),
     field: (row) => (row.type === "script_run" ? row.script_name : row.command),
     align: "left",
     sortable: true,
@@ -110,14 +111,14 @@ const columns = [
   },
   {
     name: "username",
-    label: "Initiated By",
+    label: t("Initiated By"),
     field: "username",
     align: "left",
     sortable: true,
   },
   {
     name: "output",
-    label: "Output",
+    label: t("Output"),
     field: "output",
     align: "left",
     sortable: false,
@@ -198,7 +199,7 @@ export default {
     function showScriptOutput(output) {
       if (!output) {
         Notify.create({
-          message: "No output is available yet",
+          message: t("No output is available yet"),
           type: "negative",
         });
         return;

@@ -43,6 +43,7 @@ import {
   withTransferSessionRetry,
   withTransientRetry,
 } from "./sessionLimit";
+import { t } from "@/i18n";
 
 export interface RunFileUploadOptions {
   signal?: AbortSignal;
@@ -111,7 +112,7 @@ async function waitForUploadPipelineSlot(
   let stallNoticeSent = false;
   for (;;) {
     if (signal?.aborted) {
-      throw new DOMException("Upload aborted", "AbortError");
+      throw new DOMException(t("Upload aborted"), "AbortError");
     }
     const ready = await withTransientRetry(
       () => getUploadChunkReady(agentId, sessionId, signal),
@@ -123,7 +124,7 @@ async function waitForUploadPipelineSlot(
       }
       throw new Error(
         ready.status === "failed"
-          ? ready.error || "Upload failed"
+          ? ready.error || t("Upload failed")
           : `Upload session is ${ready.status}`,
       );
     }
@@ -163,7 +164,7 @@ async function waitForUploadCommitted(
       { signal, onRetry },
     );
     if (ready.status === "failed") {
-      throw new Error(ready.error || "Upload failed");
+      throw new Error(ready.error || t("Upload failed"));
     }
     if (
       ready.committed_offset >= totalSize ||
@@ -265,7 +266,7 @@ export async function runFileUploadTransfer(
     let pipelineHasRoom = false;
     while (offset < totalSize) {
       if (signal?.aborted) {
-        throw new DOMException("Upload aborted", "AbortError");
+        throw new DOMException(t("Upload aborted"), "AbortError");
       }
 
       if (!pipelineHasRoom) {
@@ -302,7 +303,7 @@ export async function runFileUploadTransfer(
         putAttempts += 1;
         if (putAttempts > FILE_TRANSFER_TRANSIENT_RETRY_HARD_CAP) {
           throw new RetryableTransferError(
-            "Timed out waiting for agent to commit previous chunk",
+            t("Timed out waiting for agent to commit previous chunk"),
           );
         }
         try {
@@ -326,7 +327,7 @@ export async function runFileUploadTransfer(
           if (isRelayOffsetMismatch(err)) {
             // e.g. redis restarted, resuming re-syncs the offset
             throw new TransferStalledError(
-              "The server lost track of this upload",
+              t("The server lost track of this upload"),
             );
           }
           if (!isTransferAckWaitError(err)) {

@@ -1,6 +1,7 @@
 import type { QTableColumn } from "quasar";
 
 import type { FileBrowserItem } from "@/types/filebrowser";
+import { t } from "@/i18n";
 
 const FIXED_COL =
   "white-space: nowrap; overflow: hidden; text-overflow: ellipsis;";
@@ -8,7 +9,7 @@ const FIXED_COL =
 export const fileBrowserTableColumns: QTableColumn<FileBrowserItem>[] = [
   {
     name: "name",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     align: "left",
     sortable: true,
@@ -20,7 +21,7 @@ export const fileBrowserTableColumns: QTableColumn<FileBrowserItem>[] = [
   },
   {
     name: "modified",
-    label: "Date modified",
+    label: t("Date modified"),
     field: "modified",
     align: "left",
     sortable: true,
@@ -32,7 +33,7 @@ export const fileBrowserTableColumns: QTableColumn<FileBrowserItem>[] = [
   },
   {
     name: "type",
-    label: "Type",
+    label: t("Type"),
     field: "type",
     align: "left",
     sortable: true,
@@ -44,7 +45,7 @@ export const fileBrowserTableColumns: QTableColumn<FileBrowserItem>[] = [
   },
   {
     name: "size",
-    label: "Size",
+    label: t("Size"),
     field: "size",
     align: "left",
     sortable: true,

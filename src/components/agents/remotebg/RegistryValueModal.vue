@@ -16,7 +16,7 @@
       </q-card-section>
 
       <q-card-section class="q-pb-none">
-        <div class="text-body2 q-mb-xs">Value name:</div>
+        <div class="text-body2 q-mb-xs">{{ $t("Value name:") }}</div>
         <q-input
           v-model="localRow.name"
           ref="nameInputRef"
@@ -25,13 +25,13 @@
           :readonly="!!row.name"
           :disable="!!row.name"
           :autofocus="!row.name"
-          :rules="[(val) => !!val || 'Name is required']"
+          :rules="[(val) => !!val || $t('Name is required')]"
           lazy-rules
           class="q-pb-sm"
         />
       </q-card-section>
       <q-card-section>
-        <div class="text-body2 q-mb-sm">Value data:</div>
+        <div class="text-body2 q-mb-sm">{{ $t("Value data:") }}</div>
         <q-input
           v-if="row.type === 'REG_MULTI_SZ'"
           v-model="multiStringData"
@@ -92,6 +92,7 @@
 import { ref, watch, computed } from "vue";
 import { QInput } from "quasar";
 import { RegistryValue } from "@/types/agents";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   modelValue: boolean;
@@ -199,15 +200,15 @@ async function onSave() {
         : Number.MAX_SAFE_INTEGER; // 9,007,199,254,740,991 (safe 64-bit limit)
 
     if (numericValue.value < 0) {
-      numericError.value = "Value cannot be negative.";
+      numericError.value = t("Value cannot be negative.");
       return;
     }
 
     if (numericValue.value > maxValue) {
       numericError.value =
         localRow.value.type === "REG_DWORD"
-          ? "DWORD (32-bit) value cannot exceed 4,294,967,295."
-          : "QWORD (64-bit) value cannot exceed 9,007,199,254,740,991.";
+          ? t("DWORD (32-bit) value cannot exceed 4,294,967,295.")
+          : t("QWORD (64-bit) value cannot exceed 9,007,199,254,740,991.");
       return;
     }
   }

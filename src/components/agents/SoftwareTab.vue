@@ -92,27 +92,28 @@ import InstallSoftware from "@/components/software/InstallSoftware.vue";
 import UninstallSoftware from "@/components/software/UninstallSoftware.vue";
 import ExportTableBtn from "@/components/ui/ExportTableBtn.vue";
 import { notifySuccess } from "@/utils/notify";
+import { t } from "@/i18n";
 
 // static data
 const columns = [
   {
     name: "name",
     align: "left",
-    label: "Name",
+    label: t("Name"),
     field: "name",
     sortable: true,
   },
   {
     name: "publisher",
     align: "left",
-    label: "Publisher",
+    label: t("Publisher"),
     field: "publisher",
     sortable: true,
   },
   {
     name: "install_date",
     align: "left",
-    label: "Installed On",
+    label: t("Installed On"),
     field: "install_date",
     sortable: false,
     format: (val) => {
@@ -122,14 +123,14 @@ const columns = [
   {
     name: "size",
     align: "left",
-    label: "Size",
+    label: t("Size"),
     field: "size",
     sortable: false,
   },
   {
     name: "version",
     align: "left",
-    label: "Version",
+    label: t("Version"),
     field: "version",
     sortable: false,
   },

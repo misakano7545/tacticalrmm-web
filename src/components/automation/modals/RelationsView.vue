@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialog" @hide="onHide">
     <q-card style="width: 60vw">
-      <q-bar>
-        {{ policy.name }} Relations
-        <q-space />
+      <q-bar>{{ $t("{0} Relations", [policy.name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -15,13 +13,9 @@
         "
       >
         <div v-if="related.default_server_policy" class="text-body">
-          <q-icon name="error_outline" color="info" size="1.5em" />This policy
-          is set as the Default Server Policy.
-        </div>
+          <q-icon name="error_outline" color="info" size="1.5em" />{{ $t("This policy is set as the Default Server Policy.") }}</div>
         <div v-if="related.default_workstation_policy" class="text-body">
-          <q-icon name="error_outline" color="info" size="1.5em" />This policy
-          is set as the Default Workstation Policy.
-        </div>
+          <q-icon name="error_outline" color="info" size="1.5em" />{{ $t("This policy is set as the Default Workstation Policy.") }}</div>
       </q-card-section>
       <q-card-section>
         <q-tabs
@@ -54,7 +48,7 @@
                   </q-item-section>
                   <q-item-section side>
                     <q-item-label>
-                      <i>Applied to Servers</i>
+                      <i>{{ $t("Applied to Servers") }}</i>
                     </q-item-label>
                   </q-item-section>
                 </q-item>
@@ -67,7 +61,7 @@
                   </q-item-section>
                   <q-item-section side>
                     <q-item-label>
-                      <i>Applied to Workstations</i>
+                      <i>{{ $t("Applied to Workstations") }}</i>
                     </q-item-label>
                   </q-item-section>
                 </q-item>
@@ -86,7 +80,7 @@
                   </q-item-section>
                   <q-item-section side>
                     <q-item-label>
-                      <i>Applied to Servers</i>
+                      <i>{{ $t("Applied to Servers") }}</i>
                     </q-item-label>
                   </q-item-section>
                 </q-item>
@@ -100,7 +94,7 @@
                   </q-item-section>
                   <q-item-section side>
                     <q-item-label>
-                      <i>Applied to Workstations</i>
+                      <i>{{ $t("Applied to Workstations") }}</i>
                     </q-item-label>
                   </q-item-section>
                 </q-item>

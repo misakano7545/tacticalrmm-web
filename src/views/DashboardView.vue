@@ -48,15 +48,7 @@
                   />
                   <div>
                     {{ props.node.label }}
-                    <q-tooltip :delay="600">
-                      ID: {{ props.node.id }}<br />
-                      Agent Count:
-                      {{
-                        props.node.children
-                          ? props.node.client.agent_count
-                          : props.node.site.agent_count
-                      }}
-                    </q-tooltip>
+                    <q-tooltip :delay="600">{{ $t("ID: {0}", [props.node.id]) }}<br />{{ $t("Agent Count: {0}", [props.node.children ? props.node.client.agent_count : props.node.site.agent_count]) }}</q-tooltip>
                   </div>
 
                   <q-menu context-menu>
@@ -455,6 +447,7 @@ import AlertTemplateAdd from "@/components/modals/alerts/AlertTemplateAdd.vue";
 import IntegrationsContextMenu from "@/components/ui/IntegrationsContextMenu.vue";
 
 import { removeClient, removeSite } from "@/api/clients";
+import { t } from "@/i18n";
 
 export default {
   name: "DashboardView",
@@ -528,35 +521,35 @@ export default {
         },
         {
           name: "client_name",
-          label: "Client",
+          label: t("Client"),
           field: "client_name",
           sortable: true,
           align: "left",
         },
         {
           name: "site_name",
-          label: "Site",
+          label: t("Site"),
           field: "site_name",
           sortable: true,
           align: "left",
         },
         {
           name: "hostname",
-          label: "Hostname",
+          label: t("Hostname"),
           field: "hostname",
           sortable: true,
           align: "left",
         },
         {
           name: "description",
-          label: "Description",
+          label: t("Description"),
           field: "description",
           sortable: true,
           align: "left",
         },
         {
           name: "user",
-          label: "User",
+          label: t("User"),
           field: "logged_username",
           sortable: true,
           align: "left",
@@ -599,14 +592,14 @@ export default {
         },
         {
           name: "last_seen",
-          label: "Last Response",
+          label: t("Last Response"),
           field: "last_seen",
           sortable: true,
           align: "left",
         },
         {
           name: "boot_time",
-          label: "Boot Time",
+          label: t("Boot Time"),
           field: "boot_time",
           sortable: true,
           align: "left",
@@ -708,10 +701,10 @@ export default {
       } else {
         this.$q
           .dialog({
-            title: "Are you sure?",
-            message: `Delete ${node.children ? "client" : "site"}: ${node.label}.`,
+            title: t("Are you sure?"),
+            message:  t("Delete {0}: {1}.", [node.children ? "client" : "site", node.label]),
             cancel: true,
-            ok: { label: "Delete", color: "negative" },
+            ok: { label: t("Delete"), color: "negative" },
           })
           .onOk(async () => {
             this.$q.loading.show();
@@ -838,8 +831,7 @@ export default {
           .filter((action) => action.action_type === "web")
           .sort((a, b) => a.name.localeCompare(b.name));
         if (this.urlActions.length === 0) {
-          this.notifyWarning(
-            "No URL Actions configured. Go to Settings > Global Settings > URL Actions",
+          this.notifyWarning(t("No URL Actions configured. Go to Settings > Global Settings > URL Actions"),
           );
         }
       });

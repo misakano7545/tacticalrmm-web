@@ -27,6 +27,7 @@ import {
   queryFileHandlePermission,
   requestFileHandlePermission,
 } from "./resume";
+import { t } from "@/i18n";
 
 export interface TransferUiMeta {
   sessionId: string;
@@ -151,7 +152,7 @@ export function formatResumeWindowCaption(expiresAt?: string): string | null {
   const end = Date.parse(expiresAt);
   if (!Number.isFinite(end)) return null;
   const ms = end - Date.now();
-  if (ms <= 0) return "Resume window expired";
+  if (ms <= 0) return t("Resume window expired");
   const mins = Math.max(1, Math.round(ms / 60_000));
   if (mins >= 60) {
     const hours = Math.floor(mins / 60);
@@ -441,13 +442,13 @@ function downloadRecoveryErrorMessage(
     return "This download cannot be resumed here. Cancel to free the session.";
   }
   if (recoveryHint === "needs_destination") {
-    return "Select the existing download file to resume.";
+    return t("Select the existing download file to resume.");
   }
   if (recoveryHint === "needs_permission") {
     return "Click Resume and allow file access to continue.";
   }
   if (recoveryHint === "archive_preparing") {
-    return "Archive was still preparing. Resume to continue.";
+    return t("Archive was still preparing. Resume to continue.");
   }
   return undefined;
 }

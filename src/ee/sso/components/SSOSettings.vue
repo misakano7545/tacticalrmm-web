@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="width: 50">
-      <q-bar>
-        SSO Settings
-        <q-space />
+      <q-bar>{{ $t("SSO Settings") }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -31,11 +29,10 @@ For details, see: https://license.tacticalrmm.com/ee
           :label="$t('Block Local User Login')"
           v-model="ssoSettings.block_local_user_logon"
           :disable="!ssoSettings.sso_enabled"
-          hint="When enabled, only users with SSO accounts can log in, with the exception of local superuser accounts."
+          :hint="$t('When enabled, only users with SSO accounts can log in, with the exception of local superuser accounts.')"
         >
           <q-tooltip class="text-caption"
-            >When enabled, only users with SSO accounts can log in, with the
-            exception of local superuser accounts.</q-tooltip
+            >{{ $t("When enabled, only users with SSO accounts can log in, with the exception of local superuser accounts.") }}</q-tooltip
           >
         </q-checkbox>
       </q-card-section>
@@ -63,6 +60,7 @@ import { fetchSSOSettings, updateSSOSettings } from "@/ee/sso/api/sso";
 
 // types
 import { SSOSettingsType } from "../types/sso";
+import { t } from "@/i18n";
 
 // define emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -86,7 +84,7 @@ async function submit() {
   loading.value = true;
   try {
     await updateSSOSettings(ssoSettings.value);
-    notifySuccess("Settings updated successfully");
+    notifySuccess(t("Settings updated successfully"));
     onDialogOK(ssoSettings.value);
   } catch (e) {
     if (e.status === 423) {

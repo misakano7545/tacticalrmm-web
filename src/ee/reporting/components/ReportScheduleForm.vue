@@ -11,7 +11,7 @@ For details, see: https://license.tacticalrmm.com/ee
         <template v-if="!emailOnly">
           {{ schedule && !clone ? "Edit" : "Add" }} Report Schedule
         </template>
-        <template v-else> Email Report </template>
+        <template v-else>{{ $t("Email Report") }}</template>
         <q-space />
         <q-btn dense flat icon="close" v-close-popup />
       </q-bar>
@@ -111,9 +111,7 @@ For details, see: https://license.tacticalrmm.com/ee
           />
 
           <div class="row q-pt-sm">
-            <div class="col-9 text-weight-medium">
-              Email recipients
-              <q-icon name="info" size="xs" class="cursor-pointer">
+            <div class="col-9 text-weight-medium">{{ $t("Email recipients") }}<q-icon name="info" size="xs" class="cursor-pointer">
                 <q-tooltip max-width="300px">{{
                   settings?.email_alert_recipients &&
                   settings.email_alert_recipients.length > 0
@@ -156,9 +154,7 @@ For details, see: https://license.tacticalrmm.com/ee
               <q-list v-else>
                 <q-item-section>
                   <q-item-label
-                    >No recipients added yet. Emails will be sent to the default
-                    recipients from global settings. Adding recipients here will
-                    override those defaults.</q-item-label
+                    >{{ $t("No recipients added yet. Emails will be sent to the default recipients from global settings. Adding recipients here will override those defaults.") }}</q-item-label
                   >
                 </q-item-section>
               </q-list>
@@ -186,7 +182,7 @@ For details, see: https://license.tacticalrmm.com/ee
           <q-btn flat :label="$t('Cancel')" v-close-popup dense />
           <q-btn
             flat
-            :label="!emailOnly ? 'Save' : 'Send'"
+            :label="!emailOnly ? $t('Save') : $t('Send')"
             color="primary"
             :loading="isLoading"
             class="q-ml-sm"
@@ -226,6 +222,7 @@ import type {
 import ReportEmailSettingsForm from "./ReportEmailSettingsForm.vue";
 import { fetchCoreSettings } from "@/api/core";
 import { CoreSetting } from "@/types/core/settings";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   schedule?: ReportSchedule;
@@ -250,7 +247,7 @@ const { scheduleOptions } = useScheduleDropdown();
 const formatOptions: { label: string; value: ReportFormat }[] = [
   { label: "HTML", value: "html" },
   { label: "PDF", value: "pdf" },
-  { label: "Plain Text (or CSV)", value: "plaintext" },
+  { label: t("Plain Text (or CSV)"), value: "plaintext" },
 ];
 
 const localSchedule = reactive<ReportSchedule>(
@@ -354,7 +351,7 @@ function openEmailSettings() {
 
 function toggleAddEmail() {
   $q.dialog({
-    title: "Add email",
+    title: t("Add email"),
     prompt: {
       model: "",
       isValid: (val) => isValidEmail(val),
@@ -362,7 +359,7 @@ function toggleAddEmail() {
     },
     color: "primary",
     cancel: true,
-    ok: { label: "Add", color: "primary" },
+    ok: { label: t("Add"), color: "primary" },
     persistent: false,
   }).onOk((data) => {
     localSchedule.email_recipients.push(data);
@@ -378,7 +375,7 @@ async function submit() {
   // make sure dependencies are set
   if (!areDependenciesMet.value) {
     notifyWarning(
-      `All required dependencies must be set before ${!props.emailOnly ? "saving" : "sending"}.`,
+       t("All required dependencies must be set before {0}.", [!props.emailOnly ? t("saving") : t("sending")]),
     );
     return;
   }

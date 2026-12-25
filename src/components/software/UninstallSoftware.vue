@@ -2,11 +2,11 @@
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="width: 50vw; max-width: 50vw">
       <q-card-section>
-        <div class="text-h6">Uninstalling {{ softwareName }}</div>
+        <div class="text-h6">{{ $t("Uninstalling {0}", [softwareName]) }}</div>
       </q-card-section>
 
       <q-card-section class="q-pt-none">
-        <p>Confirm or edit the uninstall command:</p>
+        <p>{{ $t("Confirm or edit the uninstall command:") }}</p>
         <q-input class="q-mb-md" dense v-model="uninstallString" />
         <q-input
           style="max-width: 100px"
@@ -14,7 +14,7 @@
           type="number"
           v-model.number="timeout"
           dense
-          :rules="[(val) => !!val || 'Timeout is required']"
+          :rules="[(val) => !!val || $t('Timeout is required')]"
         />
         <q-checkbox v-model="run_as_user" :label="$t('Run as user')" class="q-mt-sm" />
       </q-card-section>

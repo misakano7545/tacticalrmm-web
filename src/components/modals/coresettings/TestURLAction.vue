@@ -1,9 +1,7 @@
 <template>
   <q-dialog ref="dialogRef" @hide="onDialogHide">
     <q-card class="q-dialog-plugin" style="width: 80vw">
-      <q-bar>
-        Testing {{ urlAction.name }}
-        <q-space />
+      <q-bar>{{ $t("Testing {0}", [urlAction.name]) }}<q-space />
         <q-btn dense flat icon="close" v-close-popup>
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -55,20 +53,14 @@
       </q-card-section>
 
       <q-card-section style="height: 60vh" class="scroll">
-        <div>
-          URL:
-          <code>{{ return_url }}</code>
+        <div>{{ $t("URL:") }}<code>{{ return_url }}</code>
         </div>
         <br />
-        <div>
-          Body
-          <q-separator />
+        <div>{{ $t("Body") }}<q-separator />
           <code>{{ return_request }}</code>
         </div>
         <br />
-        <div>
-          Response
-          <q-separator />
+        <div>{{ $t("Response") }}<q-separator />
           <code>{{ return_result }}</code>
         </div>
       </q-card-section>
@@ -98,6 +90,7 @@ import { URLAction } from "@/types/core/urlactions";
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import { t } from "@/i18n";
 
 // define emits
 defineEmits([...useDialogPluginComponent.emits]);
@@ -116,10 +109,10 @@ const { site, siteOptions } = useSiteDropdown(true);
 const runAgainst = ref<"agent" | "site" | "client" | "none">("none");
 
 const runAgainstOptions = [
-  { label: "Agent", value: "agent" },
-  { label: "Site", value: "site" },
-  { label: "Client", value: "client" },
-  { label: "None", value: "none" },
+  { label: t("Agent"), value: "agent" },
+  { label: t("Site"), value: "site" },
+  { label: t("Client"), value: "client" },
+  { label: t("None"), value: "none" },
 ];
 const loading = ref(false);
 

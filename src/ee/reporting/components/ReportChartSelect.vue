@@ -7,9 +7,7 @@ For details, see: https://license.tacticalrmm.com/ee
 <template>
   <q-dialog ref="dialogRef" @hide="unloadEditor" @show="loadEditor">
     <q-card style="width: 600px">
-      <q-bar>
-        Add Chart
-        <q-space />
+      <q-bar>{{ $t("Add Chart") }}<q-space />
         <q-btn v-close-popup dense flat icon="close">
           <q-tooltip class="bg-white text-primary">{{ $t("Close") }}</q-tooltip>
         </q-btn>
@@ -55,6 +53,7 @@ For details, see: https://license.tacticalrmm.com/ee
 import { ref, computed } from "vue";
 import { useDialogPluginComponent, useQuasar } from "quasar";
 import * as monaco from "monaco-editor";
+import { t } from "@/i18n";
 
 // setup quasar
 const $q = useQuasar();
@@ -66,14 +65,14 @@ defineEmits([...useDialogPluginComponent.emits]);
 const { dialogRef, onDialogHide, onDialogOK } = useDialogPluginComponent();
 
 const chartOptions = [
-  { value: "bar", label: "Bar" },
-  { value: "pie", label: "Pie" },
-  { value: "line", label: "Line" },
+  { value: "bar", label: t("Bar") },
+  { value: "pie", label: t("Pie") },
+  { value: "line", label: t("Line") },
 ];
 
 const outputOptions = [
-  { value: "image", label: "Image" },
-  { value: "html", label: "Html" },
+  { value: "image", label: t("Image") },
+  { value: "html", label: t("Html") },
 ];
 
 const chartName = ref("");
