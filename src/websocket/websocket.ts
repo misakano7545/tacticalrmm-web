@@ -13,10 +13,7 @@ export function getWSUrl(
 
   const url = getBaseUrl().split("://")[1];
 
-  const proto =
-    process.env.NODE_ENV === "production" || process.env.DOCKER_BUILD
-      ? "wss"
-      : "ws";
+  const proto = getBaseUrl().startsWith("https") ? "wss" : "ws";
   return `${proto}://${url}/ws/${path}/?access_token=${token}`;
 }
 
