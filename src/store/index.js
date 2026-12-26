@@ -241,7 +241,7 @@ export default function () {
           commit("SET_CLIENT_TREE_SORT", data.client_tree_sort);
           commit("SET_CLIENT_SPLITTER", data.client_tree_splitter);
         }
-        Dark.set(data.dark_mode);
+        Dark.set(data.dark_mode === null ? "auto" : data.dark_mode);
         commit("setCurrentTRMMVersion", data.trmm_version);
         commit("setLatestTRMMVersion", data.latest_trmm_ver);
         commit("SET_AGENT_DBLCLICK_ACTION", data.dbl_click_action);

@@ -130,7 +130,7 @@ import {
 
 // setup quasar
 const $q = useQuasar();
-$q.dark.set(true);
+$q.dark.set("auto");
 
 // setup auth store
 const auth = useAuthStore();

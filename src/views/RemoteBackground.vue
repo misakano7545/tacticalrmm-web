@@ -204,7 +204,7 @@ export default {
 
     async function getDashInfo() {
       const { dark_mode } = await fetchDashboardInfo();
-      $q.dark.set(dark_mode);
+      $q.dark.set(dark_mode === null ? "auto" : dark_mode);
       $q.loadingBar.setDefaults({ size: "0px" });
     }
 
