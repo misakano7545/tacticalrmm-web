@@ -153,7 +153,7 @@ async function checkCreds() {
     const { totp } = await auth.checkCredentials(credentials);
 
     if (!totp) {
-      router.push({ name: "TOTPSetup" });
+      router.push({ name: "Dashboard" });
     } else {
       twofactor.value = "";
       prompt.value = true;
